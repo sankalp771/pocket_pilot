@@ -1,0 +1,268 @@
+# PocketPilot — Build Plan / PRD
+
+Status key used across this repo: **[PLANNED]** = not started, **[BUILT]** = code exists and runs, **[VERIFIED]** = evidence file exists in `evidence/` and a row exists in `EVIDENCE.md`. Nothing may be called done without **[VERIFIED]**.
+
+Current overall status: **[PLANNED]**. No code in `src/` has been run against a real service. No real txid or invoice id exists yet.
+
+---
+
+## 1. What we are building
+
+A user sends a tiny shielded TAZ payment on the public Zcash NU7 testnet whose encrypted memo carries a purchase instruction. A local agent detects it, validates it with deterministic guardrails, resolves a private alias to a phone number, buys ₹10 Airtel talktime through Bitrefill's **official hosted MCP** from a pre-funded balance, and writes a private receipt linking the public txid to the real invoice id.
+
+Zcash is the **private, pre-authorised command rail**. Bitrefill is the **fulfilment rail**. We never claim Zcash settles the invoice.
+
+Tracks: Privacy (Zcash) + Agentic Commerce (Bitrefill) + Best Feedback + Ecosystem Prize + Bonus (Noir Wallet).
+
+---
+
+## 2. Verified facts the design depends on
+
+Checked against primary sources before writing this plan. If a Phase 0 schema dump contradicts any row, the dump wins and this table gets corrected.
+
+| Topic | Fact | Design consequence |
+|---|---|---|
+| Hosted MCP | Endpoint `https://api.bitrefill.com/mcp`. API-key auth is `https://api.bitrefill.com/mcp/<API_KEY>` (no Bearer header). Transport is MCP Streamable HTTP (needs `initialize` handshake). 7 tools: `search-products`, `get-product-details`, `buy-products`, `submit-prepayment-step`, `list-invoices`, `get-invoice-by-id`, `update-order`. Most tools return **TOON** text; `buy-products` returns JSON with `agent_instructions`. | Use `@modelcontextprotocol/sdk` client + `StreamableHTTPClientTransport`; decode with `@toon-format/toon`. |
+| `buy-products` | `cart_items[]` = `{ product_id, package_id, refill_input?, bill_payment_id?, gift? }`. `package_id` is the bare `package_value` string (`"10"`), not `product<&>10`. `refill_input` carries the phone number when `recipient_type` requires it. `payment_method: "balance"` confirms automatically. There is **no** `auto_pay` parameter on the MCP tool. | Current scaffold sends wrong fields; must be rewritten. |
+| Invoice statuses | `unpaid` → `payment_detected` → `payment_confirmed` → `pending` → `complete` (delivered). Errors: `blocked`, `denied`, `payment_error`. Phone top-up orders show order `status: delivered` and have **no PIN/code**. | Poll until `complete`. Receipt says "talktime delivered"; no masked-PIN theatre. |
+| `search-products` | Builder pack and Bitrefill CLI 0.3 state `intent` is required by the live schema. | Always send `intent`. Confirm in schema dump. |
+| Limits | 5 phone top-ups per account per day (builder pack). | Total real purchase budget = 5. Code caps purchases/day. |
+| Other Bitrefill surfaces | CLI `npm i -g @bitrefill/cli` → `bitrefill --json get-invoice-by-id --invoice_id <id>`; Agent Skills `npx skills add bitrefill/agents` (ships `.mcp.json`, `references/safeguards.md`); REST v2 `POST /invoices` with `products[]{product_id, package_id:"<product><&><value>", phone_number}`, `payment_method:"balance"`, `auto_pay:true`; x402 for agent-paid USDC on Base. | MCP primary; CLI for independent verification; skill installed in repo; REST documented as fallback; x402 out of scope. |
+| Stadium txid check | Must be 64 hex. Server calls lightwalletd `testnet.zec.rocks` `GetTransaction`, checks Sapling/Orchard/Ironwood parts. Badge: verified / not found or not shielded / could not check. Explorer link `https://testnet.zcashexplorer.app/transactions/<txid>`. Check never blocks submission. | Send to the agent's `utest1…` UA so the tx has an Ironwood output. |
+| Privacy rubric | Works, Private, Easy, Needed, Continuing: 0–3 each; Bonus 0/1; max 16. **Works = 0 disables any prize.** Ties: Continuing, then Needed. Privacy note = 4 questions, ≤3000 chars. 30-day milestone sentence + link. Demo video **required** when entering Both tracks. Bitrefill feedback never shown publicly. | Works is the gate; invest in Continuing/Needed as tie-breakers. |
+| Bitrefill rubric | Each criterion 0–5: use of Bitrefill stack; followed requirements (real invoice id, README runnable <15 min, guardrails, FEEDBACK.md); innovation (tie-break). | README timed from a fresh clone. |
+| NU7 testnet | NU7 active since height 4,465,026; 25 s blocks; Ironwood pool live; no new value may enter Orchard; UAs route automatically. | Wallet birthday near tip → sync in seconds. |
+| `zcash-devtool` | Only verified CLI that both **sends a memo** and **prints received memos** on public testnet. `wallet init --name X -i <age-identity> -n test -s zecrocks [--birthday H]`; `wallet sync -s zecrocks`; `wallet list-addresses`; `wallet balance`; `wallet send -i <identity> --address <utest1…> --value <zatoshis> --memo "<text>"` prints txid; `wallet list-tx` (text mode) prints `Memo: …` per output (`--json` omits memos). Built with `cargo build --release --all-features`. `-s` accepts `zecrocks` or `host:port`. | Build in Docker (no Rust on dev box); wrap with `child_process.spawn`. |
+| Faucets | Valar `https://faucet.testnet.valargroup.dev` (0.125 TAZ/IP/day); `npx zcash-faucet <address>`; Jino `https://zcashfaucet.jinolabs.xyz` (uptime varies); venue mentors. | Fund one sender wallet in Phase 0. |
+| Noir Wallet | `@noir-wallet/sdk` wraps `window.noirwallet`; `zcash.connect()`, `zcash.sendTransaction({ to, amount, memo, fundingSource: "shielded" })` → txid; memo ≤512 bytes; testnet is a separate extension build (`noir-wallet-v1.0.40-testnet.zip`, load unpacked). | Bonus page. Claimed only with a real txid produced through it. |
+| Nym | Only grant-level lightwalletd work exists; no usable SDK. | Roadmap item only. Never claim integration. |
+| Dev box | Node 22.20, npm 10.9, Docker 29, git 2.46. No Rust. | Node ESM, zero native deps, JSON-file state. |
+
+---
+
+## 3. Non-negotiable rules
+
+1. **Evidence or it didn't happen.** Every "works" claim maps to a file in `evidence/` and a row in `EVIDENCE.md`. `LOGS/DEV_LOG.md` lists only items with an evidence link.
+2. **Mock mode is loud and non-scoring.** Offline runs require `MOCK=1`; every mock line is prefixed `[MOCK — NOT EVIDENCE]`; receipts in mock mode print `NOT SUBMITTABLE`. Live tests exit non-zero when a key or wallet is missing instead of silently mocking.
+3. **No hard-coded txids or invoice ids in `src/`.** `scripts/lint-no-fake.mjs` fails `npm test` if a 64-hex literal or `inv_` literal appears in `src/`.
+4. **No PII or codes in logs.** Phone numbers masked to last 2 digits. Redemption data never printed. `.env`, `wallets/`, `state/` git-ignored.
+5. **Docs describe what exists.** Sections carry `[PLANNED]/[BUILT]/[VERIFIED]`. Final pass deletes anything not shipped.
+6. **Purchase budget = 5.** 1 go/no-go (Phase 1), 1 e2e (Phase 4), 1 video (Phase 8), 1 reserve, 1 live stage demo. Default `MAX_PURCHASES_PER_DAY=3`; raise to 5 only on demo day via env.
+7. **Repo is created on hack day.** Judges inspect commit history. Prepare locally; first commit after hacking starts; then commit small and often.
+
+---
+
+## 4. Requirements
+
+**R1 Watch.** Poll the agent wallet (`sync` + `list-tx`) for new incoming shielded txs and extract memos.
+**R2 Parse.** PP1 memo schema; reject malformed, wrong version, oversize, unknown alias, bad auth tag.
+**R3 Guardrails (pure code, no LLM):** daily INR cap (default 50), per-purchase max (default 50), purchases/day max, cooldown seconds, txid + nonce replay rejection, allow-listed products/package values, persisted JSON ledger with atomic writes.
+**R4 Fulfil via hosted MCP:** `search-products(query, country:"IN", intent)` → `get-product-details(product_id)` (assert exact `package_value`, `recipient_type` requires phone) → `buy-products({ cart_items:[{product_id, package_id, refill_input}], payment_method:"balance" })` → poll `get-invoice-by-id` every 3 s up to 60 s until `complete`.
+**R5 Receipt:** txid, explorer link, invoice id, invoice status, order status, INR amount, remaining cap. No PII. Written to `evidence/receipts/<txid>.json`.
+**R6 Sender CLI:** `npm run send-intent -- --alias family_1 --pv 10` builds memo, computes auth tag, sends 10,000 zatoshis + memo from the user wallet to the agent UA, prints txid + explorer link.
+**R7 Rejection proofs on-chain:** over-cap, unknown alias, bad auth tag, replay (restart watcher) — each logged with its real txid.
+**R8 Easy:** `npm run setup`, `npm run doctor`, `npm run demo`; README path to first detected memo in <15 min.
+**B1 Bonus:** static Noir Wallet "Intent Composer" page.
+**P2 Optional:** `PP1-NL` natural-language memo interpreted by Claude into PP1 fields; guardrails unchanged; show an injected "ignore limits" memo rejected by code.
+
+Memo (≤512 bytes, ASCII, ~80 bytes):
+```json
+{"v":"PP1","p":"airtel","pv":"10","to":"family_1","n":1730635200,"a":"9f3c1a7b2e4d5f60"}
+```
+`a` = first 16 hex of `HMAC-SHA256(INTENT_SECRET, "PP1|airtel|10|family_1|1730635200")`. The secret lives only in the user's `.env` and the agent's `.env` (same machine in the demo). Purpose: strangers who learn the agent UA cannot trigger purchases with dust.
+
+---
+
+## 5. Target layout
+
+```
+package.json                 "type":"module"; deps: @modelcontextprotocol/sdk, @toon-format/toon, dotenv; devDeps: esbuild (bonus only)
+.env.example                 see file
+.gitignore                   node_modules, .env, wallets/, state/, web/bundle.js
+.mcp.json                    hosted Bitrefill MCP entry (from the official skill)
+.claude/skills/bitrefill/    `npx skills add bitrefill/agents`
+docker/zcash-devtool.Dockerfile
+scripts/zdt.ps1, zdt.sh      docker run wrapper for zcash-devtool
+scripts/setup.mjs            npm i → docker build → init wallets → print UA + faucet links
+scripts/doctor.mjs           PASS/FAIL table: key, MCP reachable, tools present, balance, image, wallets synced, TAZ balance
+scripts/mcp-dump-tools.mjs   writes docs/mcp-tools-schema.json
+scripts/lint-no-fake.mjs
+src/config.js                env load + fail-fast validation
+src/bitrefill/mcpClient.js   connect, listTools, callTool, TOON/JSON decode, backoff on 429/5xx, 15 s timeout
+src/bitrefill/fulfil.js      search → details → buy → poll
+src/bitrefill/restFallback.js
+src/zcash/devtool.js         spawn wrapper: sync, listAddresses, balance, send, listTxRaw
+src/zcash/memoParser.js      list-tx text → [{txid, height, value, memo}]
+src/intent/schema.js         encode/decode/validate PP1
+src/intent/auth.js           HMAC tag
+src/policy/guardrails.js     pure evaluate(ledger, intent, nowMs, cfg) → {allowed, code, reason}
+src/policy/ledger.js         state/ledger.json, atomic write
+src/agent/watcher.js         30 s loop
+src/agent/handleIntent.js
+src/agent/receipt.js
+src/cli/agent.js             npm start / npm run demo
+src/cli/send-intent.js
+tests/unit/*.test.js         node:test, offline
+tests/fixtures/list-tx.txt   real captured output
+tests/live/test1_bitrefill.mjs  LIVE=1, consumes 1 purchase
+tests/live/test2_memo.mjs       LIVE=1, no purchase
+tests/live/test3_e2e.mjs        LIVE=1, consumes 1 purchase + 3 rejection memos
+evidence/                    raw outputs <phase>-<what>.txt/.png (masked)
+web/index.html, web/app.js   bonus Noir composer
+docs/                        this plan + corrected docs + EVIDENCE.md + VALIDATION.md + DEMO_SCRIPT.md
+```
+
+Remove from the old scaffold: `src/agent.py`, `src/guardrails.py` (old fake-settlement story — removed), `src/zcashClient.js` (docker-exec `ths` with a fake fallback txid), `src/zcashWatcher.js` (simulation). Keep the guardrail check order and the step-by-step console narration style from the old `src/guardrails.js` / `src/agent.js`.
+
+---
+
+## 6. Phases
+
+Each phase ends with a gate and named evidence files. Phases are ordered by risk, not by effort.
+
+### Phase 0 — Unblock external dependencies (run in parallel)
+1. Bitrefill: confirm API key + balance/event credits. Run `scripts/mcp-dump-tools.mjs` → `docs/mcp-tools-schema.json` + `evidence/0-mcp-tools.txt`. Reconcile §2 with the real schemas.
+2. `get-product-details` for Airtel India prepaid → exact `product_id`, `package_value` list, `recipient_type`, price → `evidence/0-airtel-details.txt`. Validate the demo phone's operator (REST `GET /check_phone_number?phone_number=%2B91…` or details response).
+3. Start `docker build -f docker/zcash-devtool.Dockerfile -t pocketpilot/zcash-devtool .` in the background immediately (20–40 min). If `--all-features` fails, retry without it. Fallback: WSL Ubuntu + rustup. → `evidence/0-docker-build.txt`.
+4. Current testnet height from the explorer → `--birthday <height-100>`. Init `wallets/user` and `wallets/agent`; `list-addresses` → agent `utest1…` into `.env` → `evidence/0-wallets.txt`.
+5. Fund the user wallet (Valar, `npx zcash-faucet`, Jino, mentor). `sync` + `balance` until > 0 → `evidence/0-funding.txt`.
+6. Install Noir Wallet testnet extension and fund it (bonus prep, ≤10 min, abandon if blocked).
+7. `git init` + first commit only after hacking starts.
+**Gate:** tools listed, Airtel `"10"` confirmed, `zdt --help` works, user wallet has TAZ.
+
+### Phase 1 — Bitrefill rail (purchase 1 of 5)
+- Build `mcpClient.js` and `fulfil.js` exactly as R4. Never return redemption data.
+- `tests/live/test1_bitrefill.mjs`: real ₹10 top-up to `DEMO_PHONE_E164`; save masked raw responses → `evidence/1-invoice.txt`.
+- Cross-verify with the CLI: `npx -y @bitrefill/cli --json get-invoice-by-id --invoice_id <id>` → `evidence/1-cli-verify.txt`.
+**Gate:** real invoice id with `status: complete`.
+
+### Phase 2 — Zcash rail (txid 1, no purchase)
+- `devtool.js` spawn wrapper around the Docker image.
+- Capture a real `list-tx` output to `tests/fixtures/list-tx.txt`; write `memoParser.js` against it (txid line, `Mined:` height, `Value:`, `Memo:` with Rust Debug quoting unescaped).
+- `schema.js`, `auth.js`, `cli/send-intent.js`.
+- `tests/live/test2_memo.mjs`: send intent → poll agent wallet until the memo decodes → assert fields → `evidence/2-txid.txt` + explorer screenshot `evidence/2-explorer.png`.
+**Gate:** memo round-trips on public testnet; note detection latency.
+
+### Phase 3 — Policy engine (offline)
+- `guardrails.js` pure; `ledger.js` persisted; unit tests for every rejection code, replay, and persistence across restart → `evidence/3-unit-tests.txt`.
+**Gate:** `npm test` green.
+
+### Phase 4 — Connected agent (purchase 2 of 5) + rejection proofs
+- `watcher.js`, `handleIntent.js`, `receipt.js`.
+- `tests/live/test3_e2e.mjs`: (a) real memo → real purchase → receipt links txid↔invoice; (b) three cheap rejection memos (over-cap `pv:"500"`, unknown alias, bad auth); (c) restart → replay skipped → `evidence/4-e2e.txt`, `evidence/4-rejections.txt`, `evidence/receipts/*.json`.
+**Gate:** one paired (txid, invoice id) + three on-chain rejections.
+
+### Phase 5 — Easy
+- `setup.mjs`, `doctor.mjs`, `npm run demo`, `docs/DEMO_SCRIPT.md`.
+- README quickstart timed from a fresh clone into `D:\tmp\pp-judge` → `evidence/5-fresh-clone-timing.txt`.
+- `lint-no-fake.mjs` wired into `npm test`.
+
+### Phase 6 — Bitrefill breadth + Bonus
+- Install the official skill in-repo; cite which `safeguards.md` rules we follow (dedicated low-balance account; cryptographic pre-authorisation + code caps instead of chat confirmation; codes never logged).
+- `restFallback.js` documented, unused unless MCP is down.
+- B1 Noir composer: `web/` bundled with esbuild; connect → agent UA → compose PP1 (auth tag computed in-browser from a pasted secret, never stored) → `sendTransaction` → txid + explorer link. Tick the bonus only with `evidence/6-noir-txid.txt` + `evidence/6-noir.png`.
+
+### Phase 7 — Continuing + Needed (tie-breakers)
+- Upstream PR to `zcash/zcash-devtool` `doc/walkthrough.md`: add "send with `--memo`" and "read incoming memos with `list-tx`" (the walkthrough currently lacks both). → `evidence/7-pr-url.txt`.
+- One real issue on `bitrefill/agents` or `bitrefill-mcp-server` for a friction point actually hit in Phase 1.
+- `docs/VALIDATION.md`: 3+ conversations with attendees/mentors (role, quote, what changed).
+- 30-day milestone sentence + link (view-only UFVK agent, Noir composer polish, Nym-routed lightwalletd when ECC libs expose it).
+
+### Phase 8 — Docs, privacy note, video, submission
+- Apply §7 doc corrections; fill `EVIDENCE.md`; rewrite `FEEDBACK.md` strictly from `evidence/`.
+- `PRIVACY_NOTE.md` ≤3000 chars, 4 questions.
+- Record 2–3 min video per `DEMO_SCRIPT.md` (purchase 3 of 5). No PII on screen.
+- Stadium draft before the evening batch cutoff; finalize; keep editable until code freeze.
+
+### Phase 9 — Optional NL memo (only after Phase 8 is submitted)
+- `PP1-NL` → Claude → strict JSON → same guardrails. Load the `claude-api` skill before writing it.
+
+---
+
+## 7. Documentation corrections applied in this repo
+
+| File | Change |
+|---|---|
+| `README.md` | Honest status, no "tests passing" claims, planned quickstart, evidence table, explorer link slot. |
+| `docs/TECH_STACK.md` | Node 22 ESM; MCP SDK + TOON; JSON ledger (no SQLite); zcash-devtool in Docker; no Next.js. |
+| `docs/ARCHITECTURE.md` | PP1 memo with HMAC tag; correct `buy-products` fields; correct statuses; no PIN for top-ups; failure table matches implemented checks. |
+| `docs/HACKATHON_INFO.md` | Stadium verification mechanics; Works-0 gate; tie-breaks; video required for Both; statuses; faucets. |
+| `docs/IDEA_ANALYSIS.md` | Removed false "all tests passing". |
+| `docs/SUBMISSION.md` | Stadium fields; placeholders point to evidence files. |
+| `docs/FEEDBACK.md` | Fabricated content removed; template that may only be filled from evidence. |
+| `docs/PRIVACY_NOTE.md` | ≤3000 chars; honest; no "encrypted SQLite"/"zeroize" claims. |
+| `docs/*.dot`, `context_graph.html` | `auto_pay` → `payment_method: balance`; `refill_input`; faucets; ths optional. |
+| `LOGS/DEV_LOG.md` | Evidence-linked done-list; no hourly schedule. |
+| `LOGS/DECISIONS.md` | ADR 009–012 added. |
+| `src/agent.py`, `src/guardrails.py` | Deleted (old fake-settlement story). |
+| `.env.example` | New variables. |
+| `docker/zcash-devtool.Dockerfile` | Added so Phase 0 can start immediately. |
+
+---
+
+## 8. Ready-to-use snippets (verified against docs; adjust after schema dump)
+
+**MCP client**
+```js
+import { Client } from "@modelcontextprotocol/sdk/client/index.js";
+import { StreamableHTTPClientTransport } from "@modelcontextprotocol/sdk/client/streamableHttp.js";
+import { decode } from "@toon-format/toon";
+
+const url = new URL(`https://api.bitrefill.com/mcp/${process.env.BITREFILL_API_KEY}`);
+const client = new Client({ name: "pocketpilot", version: "0.1.0" });
+await client.connect(new StreamableHTTPClientTransport(url));
+const { tools } = await client.listTools();
+const res = await client.callTool({ name: "search-products", arguments: { query: "Airtel", country: "IN", intent: "private family top-up demo" } });
+const text = res.content.find(c => c.type === "text")?.text ?? "";
+let data; try { data = JSON.parse(text); } catch { data = decode(text); }
+```
+
+**zcash-devtool via Docker** (`scripts/zdt.ps1` → `docker run --rm -v "${PWD}\wallets:/wallets" pocketpilot/zcash-devtool @args`)
+```
+zdt wallet -w /wallets/user  init --name user  -i /wallets/user/key.txt  -n test -s zecrocks --birthday <H>
+zdt wallet -w /wallets/agent init --name agent -i /wallets/agent/key.txt -n test -s zecrocks --birthday <H>
+zdt wallet -w /wallets/agent list-addresses
+zdt wallet -w /wallets/user  sync -s zecrocks
+zdt wallet -w /wallets/user  balance
+zdt wallet -w /wallets/user  send -i /wallets/user/key.txt -s zecrocks --address <utest1...> --value 10000 --memo '{"v":"PP1",...}'
+zdt wallet -w /wallets/agent sync -s zecrocks
+zdt wallet -w /wallets/agent list-tx
+```
+Pass the memo as a single argv element from Node (`spawn` without a shell) to avoid Windows quoting problems.
+
+**Guardrail evaluation order** (first failure wins; each has a stable code):
+`BAD_VERSION`, `BAD_AUTH`, `UNKNOWN_ALIAS`, `PRODUCT_NOT_ALLOWED`, `REPLAY_TXID`, `REPLAY_NONCE`, `COOLDOWN`, `OVER_PER_PURCHASE`, `OVER_PURCHASES_PER_DAY`, `OVER_DAILY_CAP`, then `ALLOWED`.
+
+---
+
+## 9. Rubric → evidence map (must be complete before finalize)
+
+| Criterion | Proof | Artifact |
+|---|---|---|
+| Works (3) | Real Ironwood txid detected by our watcher + real invoice `complete`, linked in a receipt | `evidence/4-e2e.txt`, receipt JSON, explorer link |
+| Private (3) | Encrypted memo; alias not phone; no PII in logs; honest note | `PRIVACY_NOTE.md`, log samples |
+| Easy (3) | Fresh clone timed <15 min; `doctor`; one-command demo | `evidence/5-fresh-clone-timing.txt` |
+| Needed (3) | Validation conversations; concrete Indian use case | `docs/VALIDATION.md` |
+| Continuing (3) | Upstream PR; issue; 30-day milestone; mentor conversation | PR/issue URLs |
+| Bonus (+1) | Noir composer produced a real testnet txid | `evidence/6-noir-txid.txt` |
+| Bitrefill stack | Hosted MCP + CLI verification + skill installed + REST fallback documented | schema dump, CLI output, `.mcp.json` |
+| Requirements | Real invoice id; <15-min README; code guardrails; FEEDBACK.md | as above |
+| Innovation | Private pre-authorised command rail + deterministic policy + on-chain rejection proofs | video |
+
+---
+
+## 10. Verification order
+
+1. `npm test` (unit + lint-no-fake).
+2. `npm run doctor` all PASS.
+3. `LIVE=1 npm run test:memo` → real txid with memo.
+4. `LIVE=1 npm run test:bitrefill` → real invoice `complete`.
+5. `LIVE=1 npm run test:e2e` → paired txid↔invoice + 3 rejections + replay-safe restart.
+6. Fresh clone into `D:\tmp\pp-judge`; follow README only; time it.
+7. Explorer page for the submission txid shows a shielded action; paste into Stadium; wait for badge.
+8. `EVIDENCE.md` has a row for every ✓ in §9.
+
+## 11. Assumptions
+- A Bitrefill API key with pre-funded balance or event credits is available at hack start. If not, ask the Bitrefill mentor first thing; Phase 1 is blocked until then.
+- Demo top-up recipient is the team's own Airtel number.
+- If time runs short, drop Phases 9 then 6, never Phases 1–5 and 8.

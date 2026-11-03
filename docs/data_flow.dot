@@ -1,0 +1,41 @@
+digraph PocketPilotDataFlow {
+    rankdir=TB;
+    node [shape=rect, style="rounded,filled", fontname="Helvetica", fontsize=10, fillcolor="#ffffff", color="#333333"];
+    edge [fontname="Helvetica", fontsize=9, color="#555555"];
+
+    Start [label="START: User Sends Shielded Intent\nUser broadcasts Ironwood shielded TAZ on Public NU7 Testnet\nEncrypted Memo: { v:'PP1', p:'airtel', pv:'10', to:'family_1', n, a }", shape=oval, fillcolor="#dae8fc", color="#6c8ebf"];
+    
+    DetectTx [label="Step 1: Zcash Memo Watcher\nDetects incoming transaction on agent's Unified Address (utest1...)\nDecrypts memo payload and extracts JSON intent", fillcolor="#e1d5e7", color="#9673a6"];
+
+    VerifyIntent [label="Step 2: Auth & Replay Verification\nCheck HMAC auth tag; check txid and nonce against local ledger\nReject duplicates before any network call", fillcolor="#fff2cc", color="#d6b656"];
+
+    ResolveAlias [label="Step 3: Private Alias Resolution\nResolve alias 'family_1' -> local phone number via secure registry\nPhone number is NEVER exposed in the Zcash memo or sent to LLMs", fillcolor="#fff2cc", color="#d6b656"];
+
+    CheckBudget [label="Step 4: Deterministic Guardrail Check\nAssert order cost (₹10) <= Remaining daily cap (₹50)\nCheck minimum cooldown velocity limit", fillcolor="#fff2cc", color="#d6b656"];
+
+    BudgetDecision [label="Guardrail Approved?", shape=diamond, fillcolor="#ffe6cc", color="#d79b00"];
+    BudgetReject [label="ABORT INTENT & RECORD AUDIT\n'Transaction rejected: Exceeds daily cap or velocity limit.'", fillcolor="#f8cecc", color="#b85450"];
+
+    BitrefillSearch [label="Step 5: Official Bitrefill Hosted MCP Discovery\nCall 'search-products' (q: 'Airtel', country: 'IN', intent: 'topup')\nCall 'get-product-details' to verify exact package_value ('10')", fillcolor="#ffe6cc", color="#d79b00"];
+
+    BitrefillBuy [label="Step 6: Official Bitrefill Hosted MCP Purchase\nCall 'buy-products' with cart_items [{product_id, package_id:'10', refill_input}]\npayment_method: 'balance' (confirms automatically from pre-funded balance)", fillcolor="#ffe6cc", color="#d79b00"];
+
+    PollComplete [label="Step 7: Poll to Complete Status\nCall 'get-invoice-by-id' every 3s until status == 'complete'\nTop-up orders report 'delivered'; no code is returned or logged", fillcolor="#d5e8d4", color="#82b366"];
+
+    AuditReceipt [label="Step 8: Private Execution Receipt\nStore mapping: (Shielded TxID <-> Bitrefill Invoice ID)\nWrite evidence/receipts/<txid>.json (no PII)", fillcolor="#d5e8d4", color="#82b366"];
+
+    Finish [label="SUCCESS: Autonomous Fulfillment Complete\nReal Public TxID + Real Bitrefill Invoice ID Linked Privately", shape=oval, fillcolor="#d5e8d4", color="#82b366"];
+
+    // Flow
+    Start -> DetectTx;
+    DetectTx -> VerifyIntent;
+    VerifyIntent -> ResolveAlias;
+    ResolveAlias -> CheckBudget;
+    CheckBudget -> BudgetDecision;
+    BudgetDecision -> BudgetReject [label="NO (Over limit)"];
+    BudgetDecision -> BitrefillSearch [label="YES (Approved)"];
+    BitrefillSearch -> BitrefillBuy;
+    BitrefillBuy -> PollComplete;
+    PollComplete -> AuditReceipt;
+    AuditReceipt -> Finish;
+}

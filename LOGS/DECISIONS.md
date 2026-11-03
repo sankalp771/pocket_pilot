@@ -1,0 +1,37 @@
+# Architectural Decision Records
+
+## ADR 001 — Dual-track entry
+Accepted. One project enters Privacy (Zcash) and Agentic Commerce (Bitrefill). Both rubrics are satisfied by the same loop.
+
+## ADR 002 — Public NU7 testnet for evidence, regtest optional
+Accepted. Stadium verifies txids via lightwalletd `testnet.zec.rocks` and checks for shielded (Ironwood) parts. Local regtest (`ths`) is optional for offline iteration; its txids are never evidence.
+
+## ADR 003 — Guardrails in code, not prompts
+Accepted. Caps, cooldown, replay and auth checks are pure functions in `src/policy/guardrails.js`, evaluated before any Bitrefill call. An LLM, if used at all, only translates free text into the same schema and never decides.
+
+## ADR 004 — Zcash as command rail, not settlement
+Accepted. Bitrefill does not accept ZEC/TAZ; the invoice is paid from a pre-funded Bitrefill balance. The shielded memo is the private, pre-authorised instruction. Docs must never say Zcash "settles" the invoice.
+
+## ADR 005 — Official hosted MCP as the primary Bitrefill surface
+Accepted. `https://api.bitrefill.com/mcp/<API_KEY>` via `@modelcontextprotocol/sdk`. CLI for verification, Agent Skill installed, REST v2 documented as fallback, x402 out of scope.
+
+## ADR 006 — Private alias registry
+Accepted. Memo carries `to:"family_1"`; the phone number lives only in the local ledger file and is passed to Bitrefill as `refill_input`.
+
+## ADR 007 — zcash-devtool in Docker instead of `ths` or a JS wallet
+Accepted. `zcash-devtool` is the only verified CLI that sends memos and prints received memos on public testnet. No Rust toolchain on the dev box, so it is built once in Docker (`docker/zcash-devtool.Dockerfile`) and wrapped with `child_process.spawn`. Fallback: WSL + rustup.
+
+## ADR 008 — JSON-file ledger instead of SQLite
+Accepted. Avoids native modules on Windows and keeps setup under 15 minutes. Atomic temp-file rename; single process.
+
+## ADR 009 — HMAC auth tag instead of ed25519 signatures
+Accepted. A 16-hex HMAC-SHA256 tag over the canonical fields fits easily in the memo, needs no key distribution beyond one shared secret in `.env`, and blocks strangers from triggering purchases. Ed25519 can replace it later without changing the flow.
+
+## ADR 010 — No-fake-progress policy
+Accepted. Mock mode requires `MOCK=1` and is labelled `[MOCK — NOT EVIDENCE]`; live tests fail loudly without credentials; `lint-no-fake` blocks hard-coded txids/invoice ids in `src/`; docs carry `[PLANNED]/[BUILT]/[VERIFIED]`; `docs/EVIDENCE.md` is the only source of "done".
+
+## ADR 011 — Purchase budget
+Accepted. Bitrefill allows 5 phone top-ups per account per day. Allocation: Phase 1 go/no-go, Phase 4 e2e, video, reserve, stage demo. Default code cap 3/day; raised to 5 only on demo day.
+
+## ADR 012 — Noir Wallet as bonus, Nym as roadmap
+Accepted. Noir Wallet has a testnet extension build and an SDK `sendTransaction` with memo, so a composer page is feasible and claimed only with a real txid. Nym has no usable SDK for this; it stays in the 30-day roadmap.

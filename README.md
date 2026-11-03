@@ -1,0 +1,69 @@
+# PocketPilot — Shielded Intent-to-Commerce Agent
+
+> Free Society Hackathon (Zcash + Bitrefill), Mumbai. Tracks: Privacy (Zcash) + Agentic Commerce (Bitrefill).
+
+**Status: [PLANNED].** Planning and doc corrections are complete. Implementation has not started. No real txid or invoice id exists yet. See [docs/PLAN.md](docs/PLAN.md) for the build plan and [docs/EVIDENCE.md](docs/EVIDENCE.md) for what has actually been verified.
+
+## What it does
+
+1. The user sends a tiny shielded TAZ payment on the **public Zcash NU7 testnet** to the agent's unified address. The encrypted memo carries a purchase instruction: product, denomination, a private recipient alias, a nonce and an auth tag.
+2. The local agent detects the transaction, decodes the memo, and runs **deterministic guardrails** in code: daily cap, per-purchase cap, purchases/day, cooldown, replay rejection, auth check.
+3. The alias (`family_1`) is resolved to a phone number **locally**. The phone number is never on-chain and never sent to an LLM.
+4. The agent buys ₹10 Airtel talktime through **Bitrefill's official hosted MCP** (`search-products` → `get-product-details` → `buy-products` → `get-invoice-by-id` until `complete`), paid from a pre-funded Bitrefill balance.
+5. A private receipt links the public txid to the real invoice id.
+
+Zcash is the private, pre-authorised **command rail**. Bitrefill is the **fulfilment rail**. We do not claim Zcash settles the invoice.
+
+## Evidence (filled only from real runs)
+
+| Item | Value |
+|---|---|
+| Public testnet txid (Ironwood) | _not yet_ |
+| Explorer link | _not yet_ (`https://testnet.zcashexplorer.app/transactions/<txid>`) |
+| Bitrefill invoice id (`complete`) | _not yet_ |
+| Demo video | _not yet_ |
+
+## Quickstart [PLANNED]
+
+Target: a judge with a Bitrefill API key reaches a detected memo in under 15 minutes.
+
+```bash
+git clone <repo> && cd <repo>
+cp .env.example .env            # fill BITREFILL_API_KEY, INTENT_SECRET, DEMO_PHONE_E164
+npm run setup                   # installs deps, builds zcash-devtool image, inits wallets, prints agent UA + faucet links
+npm run doctor                  # PASS/FAIL table for every dependency
+npm run demo                    # terminal 1: watcher
+npm run send-intent -- --alias family_1 --pv 10   # terminal 2: user sends the shielded intent
+```
+
+Offline exploration requires `MOCK=1` and is clearly labelled `[MOCK — NOT EVIDENCE]`.
+
+## Tests [PLANNED]
+
+```bash
+npm test                        # unit tests + lint-no-fake (offline)
+LIVE=1 npm run test:memo        # real testnet send + detect (no purchase)
+LIVE=1 npm run test:bitrefill   # real ₹10 purchase via hosted MCP (consumes 1 of 5 daily top-ups)
+LIVE=1 npm run test:e2e         # real memo → real purchase + 3 on-chain rejections + replay-safe restart
+```
+
+## Guardrails (code, not prompts)
+
+Daily INR cap (default ₹50), per-purchase max, purchases/day max, cooldown, txid + nonce replay rejection, product/package allow-list, HMAC auth tag on every memo. All enforced in `src/policy/guardrails.js` before any Bitrefill call. Ledger persisted to `state/ledger.json`.
+
+## Docs
+
+- [docs/PLAN.md](docs/PLAN.md) — build plan / PRD, verified facts, phases, rubric map
+- [docs/EVIDENCE.md](docs/EVIDENCE.md) — evidence ledger
+- [docs/HACKATHON_INFO.md](docs/HACKATHON_INFO.md) — rules, rubrics, Stadium mechanics
+- [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) — flow, memo protocol, failure modes
+- [docs/TECH_STACK.md](docs/TECH_STACK.md)
+- [docs/PRIVACY_NOTE.md](docs/PRIVACY_NOTE.md) — 4-question privacy & trust note
+- [docs/FEEDBACK.md](docs/FEEDBACK.md) — Bitrefill developer feedback (real observations only)
+- [docs/SUBMISSION.md](docs/SUBMISSION.md) — Stadium form copy
+- [docs/DEMO_SCRIPT.md](docs/DEMO_SCRIPT.md), [docs/VALIDATION.md](docs/VALIDATION.md)
+- [LOGS/DECISIONS.md](LOGS/DECISIONS.md), [LOGS/DEV_LOG.md](LOGS/DEV_LOG.md)
+
+## License
+
+MIT.

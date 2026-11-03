@@ -1,0 +1,75 @@
+digraph PocketPilotArchitecture {
+    rankdir=LR;
+    node [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=10];
+    edge [fontname="Helvetica", fontsize=9];
+
+    subgraph cluster_user {
+        label = "User Environment";
+        style = "dashed";
+        color = "#2b5797";
+        bgcolor = "#f0f4f8";
+
+        User [label="User / Principal\n(Holds Spending Key)", shape=ellipse, fillcolor="#dae8fc", color="#6c8ebf"];
+        UserWallet [label="Zcash Client / Wallet\n(Sends to utest1...)", fillcolor="#e1d5e7", color="#9673a6"];
+    end
+
+    subgraph cluster_zcash_network {
+        label = "Public Zcash Network (NU7 Testnet)";
+        style = "filled";
+        fillcolor = "#fdfaff";
+        color = "#9673a6";
+
+        NU7Testnet [label="Public NU7 Testnet\n• Block height > 4,465,026\n• Ironwood Shielded Pool\n• testnet.zec.rocks:443", shape=cylinder, fillcolor="#e1d5e7", color="#9673a6"];
+    end
+
+    subgraph cluster_pocketpilot_server {
+        label = "PocketPilot Agent Infrastructure (Local/Private Server)";
+        style = "dashed";
+        color = "#82b366";
+        bgcolor = "#f5faf5";
+
+        MemoWatcher [label="Zcash Intent Watcher\n• Viewing key detection\n• Decrypts encrypted memo\n• Extracts structured JSON", fillcolor="#e1d5e7", color="#9673a6"];
+        
+        LocalDB [label="Local Ledger (state/ledger.json)\n• Alias Map: 'family_1' -> '+91…'\n• Processed TxIDs & Nonces\n• TxID <-> Invoice Mapping", shape=cylinder, fillcolor="#fff2cc", color="#d6b656"];
+
+        PolicyEngine [label="Deterministic Policy Engine\n• Daily Cap (₹50), per-purchase, purchases/day\n• Cooldown\n• HMAC auth tag", fillcolor="#d5e8d4", color="#82b366"];
+
+        AgentCore [label="PocketPilot Agent Core\n(Node.js ESM Orchestrator)", fillcolor="#d5e8d4", color="#82b366"];
+    end
+
+    subgraph cluster_bitrefill_mcp {
+        label = "Official Bitrefill Infrastructure";
+        style = "filled";
+        fillcolor = "#fffbf0";
+        color = "#d79b00";
+
+        HostedMCP [label="Official Hosted MCP\n(https://api.bitrefill.com/mcp)\n• search-products\n• get-product-details\n• buy-products\n• get-invoice-by-id", shape=cylinder, fillcolor="#ffe6cc", color="#d79b00"];
+
+        BitrefillBackend [label="Bitrefill Settlement & Fulfillment\n(Settled via Balance / Event Credits)", fillcolor="#ffe6cc", color="#d79b00"];
+        Carrier [label="Indian Mobile Carrier\n(Airtel / Jio Talktime)", shape=ellipse, fillcolor="#ffe6cc", color="#d79b00"];
+    end
+
+    // Sequence Connections
+    User -> UserWallet [label="1. Issue Intent Command"];
+    UserWallet -> NU7Testnet [label="2. Send Ironwood Shielded Tx\n(Encrypted JSON Memo)"];
+    NU7Testnet -> MemoWatcher [label="3. Watcher detects payment"];
+    MemoWatcher -> AgentCore [label="4. Decrypted Intent"];
+    
+    AgentCore -> LocalDB [label="5. Nonce check & alias lookup"];
+    LocalDB -> AgentCore [label="Target verified"];
+
+    AgentCore -> PolicyEngine [label="6. Validate against daily cap"];
+    PolicyEngine -> AgentCore [label="Approved (<= ₹50)"];
+
+    AgentCore -> HostedMCP [label="7. search-products & details\n(package_value: '10')"];
+    HostedMCP -> AgentCore [label="Pricing & packages"];
+
+    AgentCore -> HostedMCP [label="8. buy-products\n(cart_items: package_id '10', refill_input; payment_method: balance)"];
+    HostedMCP -> BitrefillBackend [label="Execute purchase"];
+    BitrefillBackend -> Carrier [label="Apply talktime"];
+    BitrefillBackend -> HostedMCP [label="Invoice: complete"];
+
+    HostedMCP -> AgentCore [label="9. Invoice complete (no code for top-ups)"];
+    AgentCore -> LocalDB [label="10. Store TxID <-> Invoice link"];
+    AgentCore -> User [label="11. Private execution receipt"];
+}

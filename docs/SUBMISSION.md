@@ -1,0 +1,27 @@
+# Stadium Submission Copy
+
+Fill every `<…>` only from a file in `evidence/`. Do not submit with placeholders.
+
+## Common fields
+- **Project name:** PocketPilot — Shielded Intent-to-Commerce Agent
+- **Tracks:** Both (Privacy + Agentic Commerce)
+- **Themes:** Private payment rails; Privacy beyond the transaction
+- **Pitch (one line):** A shielded Zcash memo is the private, pre-authorised command that makes a guarded local agent buy a real Indian mobile top-up through Bitrefill's hosted MCP — no phone number ever touches the chain or an LLM.
+- **Repo:** `<repo URL>`
+- **Demo video (required for Both):** `<URL>` (2–3 min)
+- **Technologies:** Zcash NU7 testnet (Ironwood), zcash-devtool, Bitrefill hosted MCP, @bitrefill/cli, Bitrefill Agent Skill, Node.js, Noir Wallet (if bonus verified)
+
+## Privacy track
+- **Txid (64 hex, Ironwood output):** `<from evidence/4-e2e.txt>` — explorer `https://testnet.zcashexplorer.app/transactions/<txid>`
+- **Privacy note:** paste `docs/PRIVACY_NOTE.md` (≤3000 chars).
+- **30-day milestone (one sentence):** Run the agent on a view-only wallet (UFVK) with the Noir Wallet composer as the default sender, and publish the memo-intent spec plus the zcash-devtool docs PR for other builders.
+- **Supporting links:** `<PR URL from evidence/7-pr-url.txt>`, `<issue URL>`, `docs/VALIDATION.md`
+
+## Agentic Commerce track
+- **Real Bitrefill invoice id (status complete):** `<from evidence/4-e2e.txt>`
+- **What we reused vs built:** Reused Bitrefill's hosted MCP tools (`search-products`, `get-product-details`, `buy-products`, `get-invoice-by-id`), the official Agent Skill, and the CLI for verification. Built the Zcash intent watcher, the PP1 memo protocol with HMAC authorisation, the deterministic guardrail engine with persisted ledger, the private alias registry, and the receipt linkage.
+- **Guardrails:** daily cap, per-purchase cap, purchases/day cap, cooldown, txid + nonce replay rejection, product/package allow-list, HMAC auth — all in code before any Bitrefill call.
+- **Feedback:** paste `docs/FEEDBACK.md` (real observations only).
+
+## Bonus
+- Noir Wallet composer txid: `<from evidence/6-noir-txid.txt>` — leave blank if not verified.

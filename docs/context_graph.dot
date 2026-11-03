@@ -1,0 +1,81 @@
+digraph FreeSocietyHackContext {
+    rankdir=TB;
+    compound=true;
+    newrank=true;
+    node [shape=box, style="rounded,filled", fontname="Arial", fontsize=10];
+    edge [fontname="Arial", fontsize=9];
+
+    subgraph cluster_logistics {
+        label = "Free Society Hackathon (Devcon Mumbai) - Logistics & Deadlines";
+        style = "filled,rounded";
+        fillcolor = "#f0f4f8";
+        color = "#6c8ebf";
+
+        Venue [label="Venue: True Tramm Trunk BKC\nWiFi: Zcash4eva (pwd: gethacking)\nCheck-in: Luma QR Code", fillcolor="#dae8fc", color="#6c8ebf"];
+        DraftDeadline [label="⭐ CRITICAL: Submit Draft by 20:00 IST\n(Wed 4 Nov) - Privacy Judges Start Scoring!", fillcolor="#f8cecc", color="#b85450", shape=record];
+        FinalDeadline [label="Finalize by 00:00 IST (Thu 5 Nov)\nDemo Day: Thu 5 Nov 12:00 IST", fillcolor="#dae8fc", color="#6c8ebf"];
+        Prizes [label="Prizes: $5,000+ USD\n• Privacy: $1300 + 2x$300 + 2x$200\n• Commerce: $1000 + $800 + $600\n• Feedback: $100 | MVP: ZKSnarks NFT\n• Ecosystem: $100 + 30-day Partner", fillcolor="#fff2cc", color="#d6b656"];
+    }
+
+    subgraph cluster_zcash_track {
+        label = "Track A: Privacy Track (Zcash) - Total $2,300+ in Prizes";
+        style = "filled,rounded";
+        fillcolor = "#f5f0fa";
+        color = "#9673a6";
+
+        PublicTestnet [label="Public NU7 Testnet (REQUIRED FOR SUBMISSION):\n• Active height > 4,465,026\n• Ironwood shielded pool (NU6.3+)\n• Addresses: utest1...\n• Server: testnet.zec.rocks:443\n• Faucets: Valar, Jino, npx zcash-faucet, Mentors\n• Stadium checks txid via lightwalletd GetTransaction", fillcolor="#e1d5e7", color="#9673a6"];
+
+        LocalRegtest [label="Optional Local Regtest:\nThus Spoke Zakura (ths)\n• Instant blocks • Disposable dev keys\n• NOTE: ths TxID is for local dev, NOT public evidence!", fillcolor="#fff2cc", color="#d6b656"];
+
+        Zcash_Requirements [label="Submission Requirements:\n1. One-line pitch\n2. Real Public Shielded TxID (Stadium verified!)\n3. 4-Question Privacy & Trust Note\n4. 30-day next step (Ecosystem)", fillcolor="#e1d5e7", color="#9673a6"];
+
+        BonusPartners [label="Bonus Point Integrations (+1):\n• Noir Wallet (Web/Extension dApp)\n• Nym SDK (Network/IP mixnet privacy)", fillcolor="#fff2cc", color="#d6b656"];
+    }
+
+    subgraph cluster_bitrefill_track {
+        label = "Track B: Agentic Commerce Track (Bitrefill) - Total $2,500 in Prizes";
+        style = "filled,rounded";
+        fillcolor = "#fffbf0";
+        color = "#d79b00";
+
+        Bitrefill_Surfaces [label="Official Hosted MCP Surface:\n• https://api.bitrefill.com/mcp/<API_KEY>\n• search-products (intent)\n• get-product-details\n• buy-products (cart_items, refill_input, balance)\n• get-invoice-by-id (poll to 'complete')\n• Also: CLI, Agent Skill, REST v2 fallback", fillcolor="#ffe6cc", color="#d79b00"];
+        
+        IndiaCatalog [label="India Catalog (Best Demos):\n• Airtel Talktime from ₹10 (Cheapest!)\n• Jio Bundles (from ₹12 data)\n• 190 Gift Cards (Swiggy, Flipkart ₹50)\n• Bitrefill Travel eSIM India ($3.88)", fillcolor="#ffe6cc", color="#d79b00"];
+        
+        Bitrefill_Gotchas [label="⚠️ Gotchas to Avoid:\n• package_id = exact package_value string ('10')\n• search needs intent!\n• 5 phone top-ups/day limit\n• Only status 'complete' = delivered\n• Codes are cash: never log", fillcolor="#f8cecc", color="#b85450"];
+        
+        Bitrefill_Requirements [label="Submission Requirements:\n1. Public Repo & README (<15 min run)\n2. 2-3 min video showing real loop\n3. Real Bitrefill Invoice ID (status: complete)\n4. Guardrails definition (Lane 1)\n5. FEEDBACK.md ($100 Prize!)", fillcolor="#ffe6cc", color="#d79b00"];
+    }
+
+    subgraph cluster_pocketpilot_project {
+        label = "PocketPilot: Shielded Intent-to-Commerce Agent";
+        style = "filled,rounded";
+        fillcolor = "#f0faf0";
+        color = "#82b366";
+
+        IntentWatcher [label="Zcash Intent Watcher\n(zcash-devtool sync + list-tx; decodes PP1 memo:\n{ v, p, pv, to, n, a })", fillcolor="#d5e8d4", color="#82b366"];
+        
+        Guardrail_Engine [label="Guardrail & Alias Engine (Lane 1):\n• Daily Cap: ₹50 max\n• Anti-replay nonces\n• Alias resolution: 'family_1' -> phone\n• Zero phone numbers on chain or LLM", fillcolor="#d5e8d4", color="#82b366"];
+        
+        Fulfillment_Loop [label="Official Hosted MCP Fulfillment:\n• Search & inspect exact denomination\n• buy-products with event balance\n• Poll until status == complete\n• Map TxID <-> Invoice ID privately", fillcolor="#d5e8d4", color="#82b366"];
+    }
+
+    // Connections
+    Venue -> DraftDeadline [label="Hacking Starts 11:00"];
+    DraftDeadline -> FinalDeadline [label="Round 1 Scoring at 20:00!"];
+    FinalDeadline -> Prizes;
+
+    PublicTestnet -> IntentWatcher [label="Shielded Intent Memo"];
+    LocalRegtest -> IntentWatcher [label="Used for fast local iterations"];
+
+    IntentWatcher -> Guardrail_Engine [label="Parsed Intent"];
+    Guardrail_Engine -> Fulfillment_Loop [label="Approved (Under ₹50 cap)"];
+    Fulfillment_Loop -> Bitrefill_Surfaces [label="Calls Official MCP"];
+    Bitrefill_Surfaces -> IndiaCatalog [label="Purchases Airtel ₹10"];
+    Bitrefill_Gotchas -> Fulfillment_Loop [label="Handled Gracefully"];
+
+    Zcash_Requirements -> IntentWatcher [label="Satisfies Privacy Track"];
+    Bitrefill_Requirements -> Fulfillment_Loop [label="Satisfies Commerce Track"];
+
+    BonusPartners -> Guardrail_Engine [label="Roadmap for 30-day milestone"];
+}

@@ -1,0 +1,1383 @@
+#0 building with "desktop-linux" instance using docker driver
+
+#1 [internal] load build definition from zcash-devtool.Dockerfile
+#1 transferring dockerfile: 996B 0.1s done
+#1 DONE 0.2s
+
+#2 [internal] load metadata for docker.io/library/debian:bookworm-slim
+#2 DONE 3.6s
+
+#3 [internal] load metadata for docker.io/library/rust:1-bookworm
+#3 DONE 4.0s
+
+#4 [internal] load .dockerignore
+#4 transferring context: 2B done
+#4 DONE 0.0s
+
+#5 [stage-1 1/4] FROM docker.io/library/debian:bookworm-slim@sha256:99c0b25c46d0214d5a2091092e7908907dcaecd6a962cde0ac700acee222b6f3
+#5 resolve docker.io/library/debian:bookworm-slim@sha256:99c0b25c46d0214d5a2091092e7908907dcaecd6a962cde0ac700acee222b6f3 0.0s done
+#5 DONE 0.1s
+
+#6 [build 1/5] FROM docker.io/library/rust:1-bookworm@sha256:9181b56c2a21ab1d5e73cffe04fc762426d30aa7fac3c91141dd033f49a7fc8b
+#6 resolve docker.io/library/rust:1-bookworm@sha256:9181b56c2a21ab1d5e73cffe04fc762426d30aa7fac3c91141dd033f49a7fc8b 0.0s done
+#6 DONE 0.2s
+
+#5 [stage-1 1/4] FROM docker.io/library/debian:bookworm-slim@sha256:99c0b25c46d0214d5a2091092e7908907dcaecd6a962cde0ac700acee222b6f3
+#5 sha256:3c5439d0ae62993af4cc4e21b8c777297e81bc40e200d4633c85a3e0f977a3bc 0B / 28.25MB 0.2s
+#5 sha256:3c5439d0ae62993af4cc4e21b8c777297e81bc40e200d4633c85a3e0f977a3bc 2.10MB / 28.25MB 2.0s
+#5 sha256:3c5439d0ae62993af4cc4e21b8c777297e81bc40e200d4633c85a3e0f977a3bc 4.19MB / 28.25MB 3.2s
+#5 sha256:3c5439d0ae62993af4cc4e21b8c777297e81bc40e200d4633c85a3e0f977a3bc 6.29MB / 28.25MB 4.5s
+#5 sha256:3c5439d0ae62993af4cc4e21b8c777297e81bc40e200d4633c85a3e0f977a3bc 8.39MB / 28.25MB 6.0s
+#5 ...
+
+#6 [build 1/5] FROM docker.io/library/rust:1-bookworm@sha256:9181b56c2a21ab1d5e73cffe04fc762426d30aa7fac3c91141dd033f49a7fc8b
+#6 sha256:971f3cc89072bb77f8c077f52f42b5eefc75f50ae5036047ab02e4ec0b2654a9 9.44MB / 221.85MB 6.6s
+#6 sha256:c28c2f6c340d2f618d807e99ea6dd05b7cdc0cb80f44a32ef2511370286752fe 2.10MB / 211.82MB 6.5s
+#6 sha256:661ef7e1e7b1a9919ab256de1deb5be9107b28a15fea74b39921bec95b713038 3.15MB / 64.43MB 6.5s
+#6 sha256:661ef7e1e7b1a9919ab256de1deb5be9107b28a15fea74b39921bec95b713038 7.34MB / 64.43MB 11.3s
+#6 sha256:971f3cc89072bb77f8c077f52f42b5eefc75f50ae5036047ab02e4ec0b2654a9 14.68MB / 221.85MB 11.7s
+#6 sha256:c28c2f6c340d2f618d807e99ea6dd05b7cdc0cb80f44a32ef2511370286752fe 4.19MB / 211.82MB 11.6s
+#6 sha256:661ef7e1e7b1a9919ab256de1deb5be9107b28a15fea74b39921bec95b713038 11.53MB / 64.43MB 14.6s
+#6 ...
+
+#5 [stage-1 1/4] FROM docker.io/library/debian:bookworm-slim@sha256:99c0b25c46d0214d5a2091092e7908907dcaecd6a962cde0ac700acee222b6f3
+#5 sha256:3c5439d0ae62993af4cc4e21b8c777297e81bc40e200d4633c85a3e0f977a3bc 28.25MB / 28.25MB 16.6s done
+#5 extracting sha256:3c5439d0ae62993af4cc4e21b8c777297e81bc40e200d4633c85a3e0f977a3bc
+#5 ...
+
+#6 [build 1/5] FROM docker.io/library/rust:1-bookworm@sha256:9181b56c2a21ab1d5e73cffe04fc762426d30aa7fac3c91141dd033f49a7fc8b
+#6 sha256:c28c2f6c340d2f618d807e99ea6dd05b7cdc0cb80f44a32ef2511370286752fe 8.39MB / 211.82MB 16.7s
+#6 sha256:a4aa977c0d0eb2336dad68941e458308ebf32a717c19ea72e475b9eda8035506 0B / 48.52MB 0.3s
+#6 sha256:971f3cc89072bb77f8c077f52f42b5eefc75f50ae5036047ab02e4ec0b2654a9 22.02MB / 221.85MB 16.8s
+#6 sha256:661ef7e1e7b1a9919ab256de1deb5be9107b28a15fea74b39921bec95b713038 15.73MB / 64.43MB 17.0s
+#6 sha256:661ef7e1e7b1a9919ab256de1deb5be9107b28a15fea74b39921bec95b713038 19.92MB / 64.43MB 18.8s
+#6 sha256:a4aa977c0d0eb2336dad68941e458308ebf32a717c19ea72e475b9eda8035506 3.15MB / 48.52MB 4.2s
+#6 sha256:661ef7e1e7b1a9919ab256de1deb5be9107b28a15fea74b39921bec95b713038 24.12MB / 64.43MB 21.4s
+#6 sha256:c28c2f6c340d2f618d807e99ea6dd05b7cdc0cb80f44a32ef2511370286752fe 14.68MB / 211.82MB 21.8s
+#6 sha256:971f3cc89072bb77f8c077f52f42b5eefc75f50ae5036047ab02e4ec0b2654a9 31.46MB / 221.85MB 22.1s
+#6 sha256:a4aa977c0d0eb2336dad68941e458308ebf32a717c19ea72e475b9eda8035506 6.29MB / 48.52MB 6.1s
+#6 ...
+
+#5 [stage-1 1/4] FROM docker.io/library/debian:bookworm-slim@sha256:99c0b25c46d0214d5a2091092e7908907dcaecd6a962cde0ac700acee222b6f3
+#5 extracting sha256:3c5439d0ae62993af4cc4e21b8c777297e81bc40e200d4633c85a3e0f977a3bc 6.8s done
+#5 DONE 23.5s
+
+#6 [build 1/5] FROM docker.io/library/rust:1-bookworm@sha256:9181b56c2a21ab1d5e73cffe04fc762426d30aa7fac3c91141dd033f49a7fc8b
+#6 sha256:661ef7e1e7b1a9919ab256de1deb5be9107b28a15fea74b39921bec95b713038 28.31MB / 64.43MB 23.7s
+#6 sha256:661ef7e1e7b1a9919ab256de1deb5be9107b28a15fea74b39921bec95b713038 32.51MB / 64.43MB 25.6s
+#6 sha256:c28c2f6c340d2f618d807e99ea6dd05b7cdc0cb80f44a32ef2511370286752fe 20.97MB / 211.82MB 26.8s
+#6 sha256:971f3cc89072bb77f8c077f52f42b5eefc75f50ae5036047ab02e4ec0b2654a9 35.65MB / 221.85MB 27.1s
+#6 sha256:a4aa977c0d0eb2336dad68941e458308ebf32a717c19ea72e475b9eda8035506 9.44MB / 48.52MB 11.1s
+#6 sha256:661ef7e1e7b1a9919ab256de1deb5be9107b28a15fea74b39921bec95b713038 36.70MB / 64.43MB 30.7s
+#6 sha256:c28c2f6c340d2f618d807e99ea6dd05b7cdc0cb80f44a32ef2511370286752fe 26.21MB / 211.82MB 31.9s
+#6 sha256:971f3cc89072bb77f8c077f52f42b5eefc75f50ae5036047ab02e4ec0b2654a9 37.75MB / 221.85MB 32.3s
+#6 sha256:a4aa977c0d0eb2336dad68941e458308ebf32a717c19ea72e475b9eda8035506 11.53MB / 48.52MB 16.2s
+#6 ...
+
+#7 [stage-1 2/4] RUN apt-get update && apt-get install -y --no-install-recommends ca-certificates libssl3     && rm -rf /var/lib/apt/lists/*
+#7 2.498 Get:1 http://deb.debian.org/debian bookworm InRelease [151 kB]
+#7 3.893 Get:2 http://deb.debian.org/debian bookworm-updates InRelease [55.4 kB]
+#7 4.210 Get:3 http://deb.debian.org/debian-security bookworm-security InRelease [34.8 kB]
+#7 4.332 Get:4 http://deb.debian.org/debian bookworm/main amd64 Packages [8790 kB]
+#7 ...
+
+#6 [build 1/5] FROM docker.io/library/rust:1-bookworm@sha256:9181b56c2a21ab1d5e73cffe04fc762426d30aa7fac3c91141dd033f49a7fc8b
+#6 sha256:661ef7e1e7b1a9919ab256de1deb5be9107b28a15fea74b39921bec95b713038 39.85MB / 64.43MB 35.8s
+#6 sha256:c28c2f6c340d2f618d807e99ea6dd05b7cdc0cb80f44a32ef2511370286752fe 29.36MB / 211.82MB 37.0s
+#6 sha256:971f3cc89072bb77f8c077f52f42b5eefc75f50ae5036047ab02e4ec0b2654a9 38.80MB / 221.85MB 37.3s
+#6 sha256:a4aa977c0d0eb2336dad68941e458308ebf32a717c19ea72e475b9eda8035506 13.63MB / 48.52MB 21.3s
+#6 sha256:661ef7e1e7b1a9919ab256de1deb5be9107b28a15fea74b39921bec95b713038 41.94MB / 64.43MB 40.9s
+#6 sha256:a4aa977c0d0eb2336dad68941e458308ebf32a717c19ea72e475b9eda8035506 16.78MB / 48.52MB 25.5s
+#6 sha256:c28c2f6c340d2f618d807e99ea6dd05b7cdc0cb80f44a32ef2511370286752fe 31.46MB / 211.82MB 42.1s
+#6 sha256:971f3cc89072bb77f8c077f52f42b5eefc75f50ae5036047ab02e4ec0b2654a9 39.85MB / 221.85MB 42.4s
+#6 sha256:661ef7e1e7b1a9919ab256de1deb5be9107b28a15fea74b39921bec95b713038 46.14MB / 64.43MB 43.9s
+#6 sha256:661ef7e1e7b1a9919ab256de1deb5be9107b28a15fea74b39921bec95b713038 50.33MB / 64.43MB 46.5s
+#6 sha256:a4aa977c0d0eb2336dad68941e458308ebf32a717c19ea72e475b9eda8035506 19.92MB / 48.52MB 30.4s
+#6 sha256:c28c2f6c340d2f618d807e99ea6dd05b7cdc0cb80f44a32ef2511370286752fe 34.60MB / 211.82MB 47.2s
+#6 sha256:971f3cc89072bb77f8c077f52f42b5eefc75f50ae5036047ab02e4ec0b2654a9 42.99MB / 221.85MB 47.5s
+#6 sha256:661ef7e1e7b1a9919ab256de1deb5be9107b28a15fea74b39921bec95b713038 54.53MB / 64.43MB 48.7s
+#6 sha256:a4aa977c0d0eb2336dad68941e458308ebf32a717c19ea72e475b9eda8035506 22.02MB / 48.52MB 35.5s
+#6 sha256:c28c2f6c340d2f618d807e99ea6dd05b7cdc0cb80f44a32ef2511370286752fe 37.75MB / 211.82MB 52.3s
+#6 sha256:661ef7e1e7b1a9919ab256de1deb5be9107b28a15fea74b39921bec95b713038 58.72MB / 64.43MB 52.5s
+#6 sha256:971f3cc89072bb77f8c077f52f42b5eefc75f50ae5036047ab02e4ec0b2654a9 46.14MB / 221.85MB 52.6s
+#6 ...
+
+#7 [stage-1 2/4] RUN apt-get update && apt-get install -y --no-install-recommends ca-certificates libssl3     && rm -rf /var/lib/apt/lists/*
+#7 20.60 Get:5 http://deb.debian.org/debian bookworm-updates/main amd64 Packages [6924 B]
+#7 20.69 Get:6 http://deb.debian.org/debian-security bookworm-security/main amd64 Packages [360 kB]
+#7 23.26 Fetched 9398 kB in 22s (425 kB/s)
+#7 23.26 Reading package lists...
+#7 24.95 Reading package lists...
+#7 27.04 Building dependency tree...
+#7 27.67 Reading state information...
+#7 28.31 The following additional packages will be installed:
+#7 28.31   openssl
+#7 28.36 The following NEW packages will be installed:
+#7 28.37   ca-certificates libssl3 openssl
+#7 29.76 0 upgraded, 3 newly installed, 0 to remove and 1 not upgraded.
+#7 29.76 Need to get 3643 kB of archives.
+#7 29.76 After this operation, 8955 kB of additional disk space will be used.
+#7 29.76 Get:1 http://deb.debian.org/debian-security bookworm-security/main amd64 libssl3 amd64 3.0.22-1~deb12u2 [2040 kB]
+#7 ...
+
+#6 [build 1/5] FROM docker.io/library/rust:1-bookworm@sha256:9181b56c2a21ab1d5e73cffe04fc762426d30aa7fac3c91141dd033f49a7fc8b
+#6 sha256:a4aa977c0d0eb2336dad68941e458308ebf32a717c19ea72e475b9eda8035506 24.12MB / 48.52MB 40.6s
+#6 sha256:c28c2f6c340d2f618d807e99ea6dd05b7cdc0cb80f44a32ef2511370286752fe 38.80MB / 211.82MB 57.4s
+#6 sha256:661ef7e1e7b1a9919ab256de1deb5be9107b28a15fea74b39921bec95b713038 59.77MB / 64.43MB 57.6s
+#6 sha256:971f3cc89072bb77f8c077f52f42b5eefc75f50ae5036047ab02e4ec0b2654a9 48.23MB / 221.85MB 57.7s
+#6 sha256:a4aa977c0d0eb2336dad68941e458308ebf32a717c19ea72e475b9eda8035506 24.12MB / 48.52MB 45.7s
+#6 sha256:c28c2f6c340d2f618d807e99ea6dd05b7cdc0cb80f44a32ef2511370286752fe 39.85MB / 211.82MB 62.5s
+#6 sha256:661ef7e1e7b1a9919ab256de1deb5be9107b28a15fea74b39921bec95b713038 60.82MB / 64.43MB 62.7s
+#6 sha256:971f3cc89072bb77f8c077f52f42b5eefc75f50ae5036047ab02e4ec0b2654a9 49.28MB / 221.85MB 62.8s
+#6 sha256:a4aa977c0d0eb2336dad68941e458308ebf32a717c19ea72e475b9eda8035506 27.26MB / 48.52MB 50.1s
+#6 sha256:c28c2f6c340d2f618d807e99ea6dd05b7cdc0cb80f44a32ef2511370286752fe 41.94MB / 211.82MB 67.6s
+#6 sha256:971f3cc89072bb77f8c077f52f42b5eefc75f50ae5036047ab02e4ec0b2654a9 51.38MB / 221.85MB 68.0s
+#6 sha256:661ef7e1e7b1a9919ab256de1deb5be9107b28a15fea74b39921bec95b713038 63.96MB / 64.43MB 67.8s
+#6 sha256:661ef7e1e7b1a9919ab256de1deb5be9107b28a15fea74b39921bec95b713038 64.43MB / 64.43MB 68.1s done
+#6 sha256:49dd0ae7831394e9635b737d684810716dadcb662b5b9b80eefd89cee1d65395 0B / 23.87MB 0.2s
+#6 sha256:a4aa977c0d0eb2336dad68941e458308ebf32a717c19ea72e475b9eda8035506 30.41MB / 48.52MB 54.4s
+#6 ...
+
+#7 [stage-1 2/4] RUN apt-get update && apt-get install -y --no-install-recommends ca-certificates libssl3     && rm -rf /var/lib/apt/lists/*
+#7 39.33 Get:2 http://deb.debian.org/debian-security bookworm-security/main amd64 openssl amd64 3.0.22-1~deb12u2 [1442 kB]
+#7 41.14 Get:3 http://deb.debian.org/debian-security bookworm-security/main amd64 ca-certificates all 20250419~deb12u2 [161 kB]
+#7 42.12 debconf: delaying package configuration, since apt-utils is not installed
+#7 42.32 Fetched 3643 kB in 13s (282 kB/s)
+#7 42.46 Selecting previously unselected package libssl3:amd64.
+#7 42.46 (Reading database ... (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%(Reading database ... 65%(Reading database ... 70%(Reading database ... 75%(Reading database ... 80%(Reading database ... 85%(Reading database ... 90%(Reading database ... 95%(Reading database ... 100%(Reading database ... 6096 files and directories currently installed.)
+#7 42.49 Preparing to unpack .../libssl3_3.0.22-1~deb12u2_amd64.deb ...
+#7 42.56 Unpacking libssl3:amd64 (3.0.22-1~deb12u2) ...
+#7 44.17 Selecting previously unselected package openssl.
+#7 44.17 Preparing to unpack .../openssl_3.0.22-1~deb12u2_amd64.deb ...
+#7 44.34 Unpacking openssl (3.0.22-1~deb12u2) ...
+#7 46.04 Selecting previously unselected package ca-certificates.
+#7 46.04 Preparing to unpack .../ca-certificates_20250419~deb12u2_all.deb ...
+#7 46.18 Unpacking ca-certificates (20250419~deb12u2) ...
+#7 47.13 Setting up libssl3:amd64 (3.0.22-1~deb12u2) ...
+#7 47.28 Setting up openssl (3.0.22-1~deb12u2) ...
+#7 47.69 Setting up ca-certificates (20250419~deb12u2) ...
+#7 48.44 debconf: unable to initialize frontend: Dialog
+#7 48.44 debconf: (TERM is not set, so the dialog frontend is not usable.)
+#7 48.44 debconf: falling back to frontend: Readline
+#7 48.44 debconf: unable to initialize frontend: Readline
+#7 48.45 debconf: (Can't locate Term/ReadLine.pm in @INC (you may need to install the Term::ReadLine module) (@INC contains: /etc/perl /usr/local/lib/x86_64-linux-gnu/perl/5.36.0 /usr/local/share/perl/5.36.0 /usr/lib/x86_64-linux-gnu/perl5/5.36 /usr/share/perl5 /usr/lib/x86_64-linux-gnu/perl-base /usr/lib/x86_64-linux-gnu/perl/5.36 /usr/share/perl/5.36 /usr/local/lib/site_perl) at /usr/share/perl5/Debconf/FrontEnd/Readline.pm line 7.)
+#7 48.45 debconf: falling back to frontend: Teletype
+#7 ...
+
+#6 [build 1/5] FROM docker.io/library/rust:1-bookworm@sha256:9181b56c2a21ab1d5e73cffe04fc762426d30aa7fac3c91141dd033f49a7fc8b
+#6 sha256:c28c2f6c340d2f618d807e99ea6dd05b7cdc0cb80f44a32ef2511370286752fe 47.19MB / 211.82MB 72.7s
+#6 sha256:971f3cc89072bb77f8c077f52f42b5eefc75f50ae5036047ab02e4ec0b2654a9 55.57MB / 221.85MB 73.0s
+#6 sha256:49dd0ae7831394e9635b737d684810716dadcb662b5b9b80eefd89cee1d65395 2.10MB / 23.87MB 5.1s
+#6 sha256:a4aa977c0d0eb2336dad68941e458308ebf32a717c19ea72e475b9eda8035506 33.55MB / 48.52MB 57.9s
+#6 sha256:49dd0ae7831394e9635b737d684810716dadcb662b5b9b80eefd89cee1d65395 4.19MB / 23.87MB 7.4s
+#6 sha256:c28c2f6c340d2f618d807e99ea6dd05b7cdc0cb80f44a32ef2511370286752fe 50.33MB / 211.82MB 77.8s
+#6 sha256:971f3cc89072bb77f8c077f52f42b5eefc75f50ae5036047ab02e4ec0b2654a9 59.77MB / 221.85MB 78.1s
+#6 sha256:a4aa977c0d0eb2336dad68941e458308ebf32a717c19ea72e475b9eda8035506 36.70MB / 48.52MB 61.9s
+#6 sha256:49dd0ae7831394e9635b737d684810716dadcb662b5b9b80eefd89cee1d65395 6.29MB / 23.87MB 11.1s
+#6 sha256:49dd0ae7831394e9635b737d684810716dadcb662b5b9b80eefd89cee1d65395 8.39MB / 23.87MB 14.7s
+#6 sha256:c28c2f6c340d2f618d807e99ea6dd05b7cdc0cb80f44a32ef2511370286752fe 54.53MB / 211.82MB 82.9s
+#6 ...
+
+#7 [stage-1 2/4] RUN apt-get update && apt-get install -y --no-install-recommends ca-certificates libssl3     && rm -rf /var/lib/apt/lists/*
+#7 51.36 Updating certificates in /etc/ssl/certs...
+#7 55.64 148 added, 0 removed; done.
+#7 55.88 Processing triggers for libc-bin (2.36-9+deb12u14) ...
+#7 56.04 Processing triggers for ca-certificates (20250419~deb12u2) ...
+#7 56.07 Updating certificates in /etc/ssl/certs...
+#7 59.37 0 added, 0 removed; done.
+#7 59.37 Running hooks in /etc/ca-certificates/update.d...
+#7 59.37 done.
+#7 DONE 59.8s
+
+#6 [build 1/5] FROM docker.io/library/rust:1-bookworm@sha256:9181b56c2a21ab1d5e73cffe04fc762426d30aa7fac3c91141dd033f49a7fc8b
+#6 sha256:971f3cc89072bb77f8c077f52f42b5eefc75f50ae5036047ab02e4ec0b2654a9 63.96MB / 221.85MB 83.2s
+#6 sha256:a4aa977c0d0eb2336dad68941e458308ebf32a717c19ea72e475b9eda8035506 38.80MB / 48.52MB 67.0s
+#6 sha256:49dd0ae7831394e9635b737d684810716dadcb662b5b9b80eefd89cee1d65395 10.49MB / 23.87MB 16.8s
+#6 sha256:49dd0ae7831394e9635b737d684810716dadcb662b5b9b80eefd89cee1d65395 12.58MB / 23.87MB 19.2s
+#6 sha256:a4aa977c0d0eb2336dad68941e458308ebf32a717c19ea72e475b9eda8035506 41.94MB / 48.52MB 71.1s
+#6 sha256:c28c2f6c340d2f618d807e99ea6dd05b7cdc0cb80f44a32ef2511370286752fe 57.67MB / 211.82MB 88.0s
+#6 sha256:971f3cc89072bb77f8c077f52f42b5eefc75f50ae5036047ab02e4ec0b2654a9 68.16MB / 221.85MB 88.3s
+#6 sha256:49dd0ae7831394e9635b737d684810716dadcb662b5b9b80eefd89cee1d65395 14.68MB / 23.87MB 21.3s
+#6 sha256:49dd0ae7831394e9635b737d684810716dadcb662b5b9b80eefd89cee1d65395 16.78MB / 23.87MB 22.9s
+#6 sha256:a4aa977c0d0eb2336dad68941e458308ebf32a717c19ea72e475b9eda8035506 44.69MB / 48.52MB 76.0s
+#6 sha256:49dd0ae7831394e9635b737d684810716dadcb662b5b9b80eefd89cee1d65395 18.87MB / 23.87MB 24.4s
+#6 sha256:c28c2f6c340d2f618d807e99ea6dd05b7cdc0cb80f44a32ef2511370286752fe 61.87MB / 211.82MB 93.1s
+#6 sha256:971f3cc89072bb77f8c077f52f42b5eefc75f50ae5036047ab02e4ec0b2654a9 72.35MB / 221.85MB 93.4s
+#6 sha256:49dd0ae7831394e9635b737d684810716dadcb662b5b9b80eefd89cee1d65395 20.97MB / 23.87MB 26.7s
+#6 sha256:49dd0ae7831394e9635b737d684810716dadcb662b5b9b80eefd89cee1d65395 23.07MB / 23.87MB 28.2s
+#6 sha256:49dd0ae7831394e9635b737d684810716dadcb662b5b9b80eefd89cee1d65395 23.87MB / 23.87MB 28.6s done
+#6 sha256:a4aa977c0d0eb2336dad68941e458308ebf32a717c19ea72e475b9eda8035506 47.19MB / 48.52MB 80.5s
+#6 sha256:a4aa977c0d0eb2336dad68941e458308ebf32a717c19ea72e475b9eda8035506 48.52MB / 48.52MB 81.5s done
+#6 extracting sha256:a4aa977c0d0eb2336dad68941e458308ebf32a717c19ea72e475b9eda8035506
+#6 sha256:c28c2f6c340d2f618d807e99ea6dd05b7cdc0cb80f44a32ef2511370286752fe 66.06MB / 211.82MB 98.2s
+#6 sha256:971f3cc89072bb77f8c077f52f42b5eefc75f50ae5036047ab02e4ec0b2654a9 77.59MB / 221.85MB 98.5s
+#6 sha256:971f3cc89072bb77f8c077f52f42b5eefc75f50ae5036047ab02e4ec0b2654a9 89.13MB / 221.85MB 103.2s
+#6 sha256:c28c2f6c340d2f618d807e99ea6dd05b7cdc0cb80f44a32ef2511370286752fe 74.45MB / 211.82MB 103.3s
+#6 sha256:c28c2f6c340d2f618d807e99ea6dd05b7cdc0cb80f44a32ef2511370286752fe 85.98MB / 211.82MB 107.5s
+#6 extracting sha256:a4aa977c0d0eb2336dad68941e458308ebf32a717c19ea72e475b9eda8035506 9.7s done
+#6 extracting sha256:49dd0ae7831394e9635b737d684810716dadcb662b5b9b80eefd89cee1d65395
+#6 sha256:971f3cc89072bb77f8c077f52f42b5eefc75f50ae5036047ab02e4ec0b2654a9 100.66MB / 221.85MB 108.1s
+#6 extracting sha256:49dd0ae7831394e9635b737d684810716dadcb662b5b9b80eefd89cee1d65395 2.4s done
+#6 extracting sha256:661ef7e1e7b1a9919ab256de1deb5be9107b28a15fea74b39921bec95b713038
+#6 sha256:c28c2f6c340d2f618d807e99ea6dd05b7cdc0cb80f44a32ef2511370286752fe 97.52MB / 211.82MB 112.5s
+#6 sha256:971f3cc89072bb77f8c077f52f42b5eefc75f50ae5036047ab02e4ec0b2654a9 110.10MB / 221.85MB 113.2s
+#6 sha256:c28c2f6c340d2f618d807e99ea6dd05b7cdc0cb80f44a32ef2511370286752fe 105.91MB / 211.82MB 117.6s
+#6 sha256:971f3cc89072bb77f8c077f52f42b5eefc75f50ae5036047ab02e4ec0b2654a9 119.54MB / 221.85MB 118.5s
+#6 sha256:c28c2f6c340d2f618d807e99ea6dd05b7cdc0cb80f44a32ef2511370286752fe 114.29MB / 211.82MB 122.7s
+#6 sha256:971f3cc89072bb77f8c077f52f42b5eefc75f50ae5036047ab02e4ec0b2654a9 127.93MB / 221.85MB 123.6s
+#6 extracting sha256:661ef7e1e7b1a9919ab256de1deb5be9107b28a15fea74b39921bec95b713038 15.6s done
+#6 sha256:c28c2f6c340d2f618d807e99ea6dd05b7cdc0cb80f44a32ef2511370286752fe 123.73MB / 211.82MB 127.8s
+#6 sha256:971f3cc89072bb77f8c077f52f42b5eefc75f50ae5036047ab02e4ec0b2654a9 137.36MB / 221.85MB 128.7s
+#6 sha256:c28c2f6c340d2f618d807e99ea6dd05b7cdc0cb80f44a32ef2511370286752fe 130.02MB / 211.82MB 132.9s
+#6 sha256:971f3cc89072bb77f8c077f52f42b5eefc75f50ae5036047ab02e4ec0b2654a9 146.80MB / 221.85MB 133.8s
+#6 sha256:c28c2f6c340d2f618d807e99ea6dd05b7cdc0cb80f44a32ef2511370286752fe 135.27MB / 211.82MB 138.0s
+#6 sha256:971f3cc89072bb77f8c077f52f42b5eefc75f50ae5036047ab02e4ec0b2654a9 156.24MB / 221.85MB 138.9s
+#6 sha256:c28c2f6c340d2f618d807e99ea6dd05b7cdc0cb80f44a32ef2511370286752fe 141.56MB / 211.82MB 143.1s
+#6 sha256:971f3cc89072bb77f8c077f52f42b5eefc75f50ae5036047ab02e4ec0b2654a9 162.53MB / 221.85MB 144.0s
+#6 sha256:c28c2f6c340d2f618d807e99ea6dd05b7cdc0cb80f44a32ef2511370286752fe 149.95MB / 211.82MB 148.2s
+#6 sha256:971f3cc89072bb77f8c077f52f42b5eefc75f50ae5036047ab02e4ec0b2654a9 171.97MB / 221.85MB 149.1s
+#6 sha256:c28c2f6c340d2f618d807e99ea6dd05b7cdc0cb80f44a32ef2511370286752fe 159.38MB / 211.82MB 153.3s
+#6 sha256:971f3cc89072bb77f8c077f52f42b5eefc75f50ae5036047ab02e4ec0b2654a9 181.40MB / 221.85MB 154.2s
+#6 sha256:c28c2f6c340d2f618d807e99ea6dd05b7cdc0cb80f44a32ef2511370286752fe 168.82MB / 211.82MB 158.4s
+#6 sha256:971f3cc89072bb77f8c077f52f42b5eefc75f50ae5036047ab02e4ec0b2654a9 190.84MB / 221.85MB 159.3s
+#6 sha256:c28c2f6c340d2f618d807e99ea6dd05b7cdc0cb80f44a32ef2511370286752fe 176.16MB / 211.82MB 163.5s
+#6 sha256:971f3cc89072bb77f8c077f52f42b5eefc75f50ae5036047ab02e4ec0b2654a9 198.18MB / 221.85MB 164.4s
+#6 sha256:c28c2f6c340d2f618d807e99ea6dd05b7cdc0cb80f44a32ef2511370286752fe 184.55MB / 211.82MB 168.6s
+#6 sha256:971f3cc89072bb77f8c077f52f42b5eefc75f50ae5036047ab02e4ec0b2654a9 206.57MB / 221.85MB 169.5s
+#6 sha256:c28c2f6c340d2f618d807e99ea6dd05b7cdc0cb80f44a32ef2511370286752fe 193.99MB / 211.82MB 173.7s
+#6 sha256:971f3cc89072bb77f8c077f52f42b5eefc75f50ae5036047ab02e4ec0b2654a9 211.81MB / 221.85MB 174.6s
+#6 sha256:c28c2f6c340d2f618d807e99ea6dd05b7cdc0cb80f44a32ef2511370286752fe 195.04MB / 211.82MB 178.8s
+#6 sha256:971f3cc89072bb77f8c077f52f42b5eefc75f50ae5036047ab02e4ec0b2654a9 212.86MB / 221.85MB 179.7s
+#6 sha256:c28c2f6c340d2f618d807e99ea6dd05b7cdc0cb80f44a32ef2511370286752fe 199.23MB / 211.82MB 183.9s
+#6 sha256:971f3cc89072bb77f8c077f52f42b5eefc75f50ae5036047ab02e4ec0b2654a9 214.96MB / 221.85MB 184.8s
+#6 sha256:c28c2f6c340d2f618d807e99ea6dd05b7cdc0cb80f44a32ef2511370286752fe 209.72MB / 211.82MB 189.0s
+#6 sha256:c28c2f6c340d2f618d807e99ea6dd05b7cdc0cb80f44a32ef2511370286752fe 211.82MB / 211.82MB 189.8s done
+#6 sha256:971f3cc89072bb77f8c077f52f42b5eefc75f50ae5036047ab02e4ec0b2654a9 219.15MB / 221.85MB 190.0s
+#6 extracting sha256:c28c2f6c340d2f618d807e99ea6dd05b7cdc0cb80f44a32ef2511370286752fe
+#6 sha256:971f3cc89072bb77f8c077f52f42b5eefc75f50ae5036047ab02e4ec0b2654a9 221.85MB / 221.85MB 191.4s done
+#6 extracting sha256:c28c2f6c340d2f618d807e99ea6dd05b7cdc0cb80f44a32ef2511370286752fe 29.5s done
+#6 DONE 219.7s
+
+#6 [build 1/5] FROM docker.io/library/rust:1-bookworm@sha256:9181b56c2a21ab1d5e73cffe04fc762426d30aa7fac3c91141dd033f49a7fc8b
+#6 extracting sha256:971f3cc89072bb77f8c077f52f42b5eefc75f50ae5036047ab02e4ec0b2654a9
+#6 extracting sha256:971f3cc89072bb77f8c077f52f42b5eefc75f50ae5036047ab02e4ec0b2654a9 16.4s done
+#6 DONE 236.1s
+
+#8 [build 2/5] RUN apt-get update && apt-get install -y --no-install-recommends       git clang libclang-dev pkg-config protobuf-compiler libssl-dev     && rm -rf /var/lib/apt/lists/*
+#8 3.549 Get:1 http://deb.debian.org/debian bookworm InRelease [151 kB]
+#8 3.680 Get:2 http://deb.debian.org/debian bookworm-updates InRelease [55.4 kB]
+#8 3.754 Get:3 http://deb.debian.org/debian-security bookworm-security InRelease [34.8 kB]
+#8 3.908 Get:4 http://deb.debian.org/debian bookworm/main amd64 Packages [8790 kB]
+#8 7.165 Get:5 http://deb.debian.org/debian bookworm-updates/main amd64 Packages [6924 B]
+#8 7.165 Get:6 http://deb.debian.org/debian-security bookworm-security/main amd64 Packages [360 kB]
+#8 9.092 Fetched 9398 kB in 6s (1548 kB/s)
+#8 9.092 Reading package lists...
+#8 9.993 Reading package lists...
+#8 11.50 Building dependency tree...
+#8 11.78 Reading state information...
+#8 12.14 git is already the newest version (1:2.39.5-0+deb12u3).
+#8 12.14 pkg-config is already the newest version (1.8.1-1).
+#8 12.14 pkg-config set to manually installed.
+#8 12.14 libssl-dev is already the newest version (3.0.22-1~deb12u2).
+#8 12.14 The following additional packages will be installed:
+#8 12.14   clang-14 libclang-14-dev libclang-common-14-dev libclang-cpp14 libclang1-14
+#8 12.14   libgc1 libllvm14 libobjc-12-dev libobjc4 libprotobuf32 libprotoc32 libz3-4
+#8 12.14   llvm-14-linker-tools
+#8 12.14 Suggested packages:
+#8 12.14   clang-14-doc wasi-libc protobuf-mode-el
+#8 12.14 Recommended packages:
+#8 12.14   llvm-14-dev libclang-rt-14-dev libprotobuf-dev
+#8 12.35 The following NEW packages will be installed:
+#8 12.35   clang clang-14 libclang-14-dev libclang-common-14-dev libclang-cpp14
+#8 12.35   libclang-dev libclang1-14 libgc1 libllvm14 libobjc-12-dev libobjc4
+#8 12.36   libprotobuf32 libprotoc32 libz3-4 llvm-14-linker-tools protobuf-compiler
+#8 12.51 0 upgraded, 16 newly installed, 0 to remove and 16 not upgraded.
+#8 12.51 Need to get 74.0 MB of archives.
+#8 12.51 After this operation, 502 MB of additional disk space will be used.
+#8 12.51 Get:1 http://deb.debian.org/debian bookworm/main amd64 libz3-4 amd64 4.8.12-3.1 [7216 kB]
+#8 15.78 Get:2 http://deb.debian.org/debian bookworm/main amd64 libllvm14 amd64 1:14.0.6-12 [21.8 MB]
+#8 24.12 Get:3 http://deb.debian.org/debian bookworm/main amd64 libclang-cpp14 amd64 1:14.0.6-12 [11.1 MB]
+#8 27.69 Get:4 http://deb.debian.org/debian bookworm/main amd64 libgc1 amd64 1:8.2.2-3 [245 kB]
+#8 27.80 Get:5 http://deb.debian.org/debian bookworm/main amd64 libobjc4 amd64 12.2.0-14+deb12u1 [43.2 kB]
+#8 27.80 Get:6 http://deb.debian.org/debian bookworm/main amd64 libobjc-12-dev amd64 12.2.0-14+deb12u1 [170 kB]
+#8 27.81 Get:7 http://deb.debian.org/debian bookworm/main amd64 libclang-common-14-dev all 1:14.0.6-12 [890 kB]
+#8 28.11 Get:8 http://deb.debian.org/debian bookworm/main amd64 llvm-14-linker-tools amd64 1:14.0.6-12 [1288 kB]
+#8 28.46 Get:9 http://deb.debian.org/debian bookworm/main amd64 libclang1-14 amd64 1:14.0.6-12 [6157 kB]
+#8 30.06 Get:10 http://deb.debian.org/debian bookworm/main amd64 clang-14 amd64 1:14.0.6-12 [102 kB]
+#8 30.09 Get:11 http://deb.debian.org/debian bookworm/main amd64 clang amd64 1:14.0-55.7~deb12u1 [5144 B]
+#8 30.19 Get:12 http://deb.debian.org/debian bookworm/main amd64 libclang-14-dev amd64 1:14.0.6-12 [23.1 MB]
+#8 39.52 Get:13 http://deb.debian.org/debian bookworm/main amd64 libclang-dev amd64 1:14.0-55.7~deb12u1 [4728 B]
+#8 39.52 Get:14 http://deb.debian.org/debian bookworm/main amd64 libprotobuf32 amd64 3.21.12-3+deb12u1 [932 kB]
+#8 39.87 Get:15 http://deb.debian.org/debian bookworm/main amd64 libprotoc32 amd64 3.21.12-3+deb12u1 [830 kB]
+#8 40.13 Get:16 http://deb.debian.org/debian bookworm/main amd64 protobuf-compiler amd64 3.21.12-3+deb12u1 [84.2 kB]
+#8 40.59 debconf: delaying package configuration, since apt-utils is not installed
+#8 40.67 Fetched 74.0 MB in 28s (2663 kB/s)
+#8 40.74 Selecting previously unselected package libz3-4:amd64.
+#8 40.74 (Reading database ... (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%(Reading database ... 65%(Reading database ... 70%(Reading database ... 75%(Reading database ... 80%(Reading database ... 85%(Reading database ... 90%(Reading database ... 95%(Reading database ... 100%(Reading database ... 23259 files and directories currently installed.)
+#8 40.84 Preparing to unpack .../00-libz3-4_4.8.12-3.1_amd64.deb ...
+#8 40.85 Unpacking libz3-4:amd64 (4.8.12-3.1) ...
+#8 42.06 Selecting previously unselected package libllvm14:amd64.
+#8 42.06 Preparing to unpack .../01-libllvm14_1%3a14.0.6-12_amd64.deb ...
+#8 42.07 Unpacking libllvm14:amd64 (1:14.0.6-12) ...
+#8 45.19 Selecting previously unselected package libclang-cpp14.
+#8 45.19 Preparing to unpack .../02-libclang-cpp14_1%3a14.0.6-12_amd64.deb ...
+#8 45.21 Unpacking libclang-cpp14 (1:14.0.6-12) ...
+#8 46.80 Selecting previously unselected package libgc1:amd64.
+#8 46.81 Preparing to unpack .../03-libgc1_1%3a8.2.2-3_amd64.deb ...
+#8 46.81 Unpacking libgc1:amd64 (1:8.2.2-3) ...
+#8 46.92 Selecting previously unselected package libobjc4:amd64.
+#8 46.93 Preparing to unpack .../04-libobjc4_12.2.0-14+deb12u1_amd64.deb ...
+#8 46.93 Unpacking libobjc4:amd64 (12.2.0-14+deb12u1) ...
+#8 47.01 Selecting previously unselected package libobjc-12-dev:amd64.
+#8 47.02 Preparing to unpack .../05-libobjc-12-dev_12.2.0-14+deb12u1_amd64.deb ...
+#8 47.03 Unpacking libobjc-12-dev:amd64 (12.2.0-14+deb12u1) ...
+#8 47.13 Selecting previously unselected package libclang-common-14-dev.
+#8 47.14 Preparing to unpack .../06-libclang-common-14-dev_1%3a14.0.6-12_all.deb ...
+#8 47.15 Unpacking libclang-common-14-dev (1:14.0.6-12) ...
+#8 47.46 Selecting previously unselected package llvm-14-linker-tools.
+#8 47.46 Preparing to unpack .../07-llvm-14-linker-tools_1%3a14.0.6-12_amd64.deb ...
+#8 47.47 Unpacking llvm-14-linker-tools (1:14.0.6-12) ...
+#8 47.70 Selecting previously unselected package libclang1-14.
+#8 47.70 Preparing to unpack .../08-libclang1-14_1%3a14.0.6-12_amd64.deb ...
+#8 47.73 Unpacking libclang1-14 (1:14.0.6-12) ...
+#8 48.40 Selecting previously unselected package clang-14.
+#8 48.41 Preparing to unpack .../09-clang-14_1%3a14.0.6-12_amd64.deb ...
+#8 48.41 Unpacking clang-14 (1:14.0.6-12) ...
+#8 48.50 Selecting previously unselected package clang.
+#8 48.50 Preparing to unpack .../10-clang_1%3a14.0-55.7~deb12u1_amd64.deb ...
+#8 48.51 Unpacking clang (1:14.0-55.7~deb12u1) ...
+#8 48.56 Selecting previously unselected package libclang-14-dev.
+#8 48.56 Preparing to unpack .../11-libclang-14-dev_1%3a14.0.6-12_amd64.deb ...
+#8 48.57 Unpacking libclang-14-dev (1:14.0.6-12) ...
+#8 52.59 Selecting previously unselected package libclang-dev.
+#8 52.60 Preparing to unpack .../12-libclang-dev_1%3a14.0-55.7~deb12u1_amd64.deb ...
+#8 52.61 Unpacking libclang-dev (1:14.0-55.7~deb12u1) ...
+#8 52.69 Selecting previously unselected package libprotobuf32:amd64.
+#8 52.69 Preparing to unpack .../13-libprotobuf32_3.21.12-3+deb12u1_amd64.deb ...
+#8 52.70 Unpacking libprotobuf32:amd64 (3.21.12-3+deb12u1) ...
+#8 53.32 Selecting previously unselected package libprotoc32:amd64.
+#8 53.32 Preparing to unpack .../14-libprotoc32_3.21.12-3+deb12u1_amd64.deb ...
+#8 53.34 Unpacking libprotoc32:amd64 (3.21.12-3+deb12u1) ...
+#8 53.66 Selecting previously unselected package protobuf-compiler.
+#8 53.67 Preparing to unpack .../15-protobuf-compiler_3.21.12-3+deb12u1_amd64.deb ...
+#8 53.68 Unpacking protobuf-compiler (3.21.12-3+deb12u1) ...
+#8 53.87 Setting up libz3-4:amd64 (4.8.12-3.1) ...
+#8 54.17 Setting up libgc1:amd64 (1:8.2.2-3) ...
+#8 54.34 Setting up libllvm14:amd64 (1:14.0.6-12) ...
+#8 54.38 Setting up libprotobuf32:amd64 (3.21.12-3+deb12u1) ...
+#8 54.42 Setting up llvm-14-linker-tools (1:14.0.6-12) ...
+#8 54.47 Setting up libprotoc32:amd64 (3.21.12-3+deb12u1) ...
+#8 54.54 Setting up protobuf-compiler (3.21.12-3+deb12u1) ...
+#8 54.57 Setting up libclang1-14 (1:14.0.6-12) ...
+#8 54.61 Setting up libobjc4:amd64 (12.2.0-14+deb12u1) ...
+#8 54.74 Setting up libclang-common-14-dev (1:14.0.6-12) ...
+#8 54.99 Setting up libclang-cpp14 (1:14.0.6-12) ...
+#8 55.12 Setting up libobjc-12-dev:amd64 (12.2.0-14+deb12u1) ...
+#8 55.28 Setting up libclang-14-dev (1:14.0.6-12) ...
+#8 55.42 Setting up clang-14 (1:14.0.6-12) ...
+#8 55.47 Setting up libclang-dev (1:14.0-55.7~deb12u1) ...
+#8 55.51 Setting up clang (1:14.0-55.7~deb12u1) ...
+#8 55.64 Processing triggers for libc-bin (2.36-9+deb12u14) ...
+#8 DONE 59.4s
+
+#9 [build 3/5] WORKDIR /src
+#9 DONE 0.1s
+
+#10 [build 4/5] RUN git clone --depth 1 https://github.com/zcash/zcash-devtool .
+#10 0.472 Cloning into '.'...
+#10 DONE 2.1s
+
+#11 [build 5/5] RUN cargo build --release --all-features
+#11 0.431 info: syncing channel updates for stable-x86_64-unknown-linux-gnu
+#11 0.953 info: latest update on 2026-10-15 for version 1.99.1 (58cf8f9c3 2026-10-13)
+#11 0.954 info: downloading 5 components
+#11 78.43 warn: the missing active toolchain `stable-x86_64-unknown-linux-gnu` has been auto-installed
+#11 78.43 warn: this might cause rustup commands to take longer time to finish than expected
+#11 78.43 info: you may opt out with `RUSTUP_AUTO_INSTALL=0` or `rustup set auto-install disable`
+#11 78.95     Updating git repository `https://github.com/zcash/librustzcash.git`
+#11 99.50     Updating crates.io index
+#11 114.6  Downloading crates ...
+#11 114.8   Downloaded foldhash v0.2.0
+#11 114.9   Downloaded addchain v0.3.0
+#11 114.9   Downloaded fluent-syntax v0.12.0
+#11 114.9   Downloaded g2p v1.2.2
+#11 114.9   Downloaded fnv v1.0.7
+#11 114.9   Downloaded form_urlencoded v1.2.2
+#11 114.9   Downloaded fluid-let v1.0.0
+#11 114.9   Downloaded futures-macro v0.3.34
+#11 114.9   Downloaded phf_shared v0.13.1
+#11 115.0   Downloaded funty v2.0.0
+#11 115.0   Downloaded phf_codegen v0.13.1
+#11 115.0   Downloaded io_tee v0.1.1
+#11 115.0   Downloaded futures-io v0.3.34
+#11 115.0   Downloaded fslock-guard v0.7.0
+#11 115.0   Downloaded futures-sink v0.3.34
+#11 115.0   Downloaded futures-task v0.3.34
+#11 115.0   Downloaded httpdate v1.0.3
+#11 115.0   Downloaded pbkdf2 v0.12.2
+#11 115.0   Downloaded pastey v0.1.1
+#11 115.0   Downloaded generic-array v0.14.7
+#11 115.0   Downloaded getset v0.1.7
+#11 115.1   Downloaded g2poly v1.2.2
+#11 115.1   Downloaded phf_codegen v0.11.3
+#11 115.1   Downloaded glob-match v0.2.1
+#11 115.1   Downloaded phf_generator v0.13.1
+#11 115.1   Downloaded ghash v0.5.1
+#11 115.1   Downloaded peeking_take_while v0.1.2
+#11 115.1   Downloaded halo2_legacy_pdqsort v0.1.0
+#11 115.1   Downloaded phf_generator v0.11.3
+#11 115.1   Downloaded hostname-validator v1.1.1
+#11 115.2   Downloaded percent-encoding v2.3.2
+#11 115.3   Downloaded humantime-serde v1.1.1
+#11 115.3   Downloaded hex v0.4.3
+#11 115.3   Downloaded potential_utf v0.1.6
+#11 115.3   Downloaded proc-macro-crate v3.5.0
+#11 115.3   Downloaded intl-memoizer v0.5.3
+#11 115.3   Downloaded home v0.5.12
+#11 115.3   Downloaded ident_case v1.0.1
+#11 115.4   Downloaded instability v0.3.10
+#11 115.4   Downloaded phf_shared v0.11.3
+#11 115.4   Downloaded proc-macro-error-attr3 v3.0.3
+#11 115.4   Downloaded i18n-config v0.4.8
+#11 115.4   Downloaded inotify-sys v0.1.8
+#11 115.4   Downloaded inout v0.1.4
+#11 115.4   Downloaded intl_pluralrules v7.0.2
+#11 115.4   Downloaded profiling v1.0.18
+#11 115.5   Downloaded quick-error v1.2.3
+#11 115.5   Downloaded g2gen v1.2.2
+#11 115.5   Downloaded profiling-procmacros v1.0.18
+#11 115.5   Downloaded heck v0.5.0
+#11 115.5   Downloaded rand_xorshift v0.5.0
+#11 115.5   Downloaded quick-error v2.0.1
+#11 115.6   Downloaded i18n-embed-impl v0.8.4
+#11 115.6   Downloaded idna_adapter v1.2.2
+#11 115.6   Downloaded aead v0.5.2
+#11 115.7   Downloaded http-body v1.1.0
+#11 115.7   Downloaded rand_chacha v0.3.1
+#11 115.7   Downloaded inventory v0.3.25
+#11 115.7   Downloaded approx v0.5.1
+#11 115.7   Downloaded adler2 v2.0.1
+#11 115.7   Downloaded crypto-common v0.1.7
+#11 115.8   Downloaded darling_macro v0.21.3
+#11 115.8   Downloaded dunce v1.0.5
+#11 115.8   Downloaded aligned-vec v0.6.4
+#11 115.8   Downloaded pulp-wasm-simd-flag v0.1.1
+#11 115.8   Downloaded anstyle-query v1.1.5
+#11 115.9   Downloaded foldhash v0.1.5
+#11 115.9   Downloaded futures-executor v0.3.34
+#11 115.9   Downloaded hyper-timeout v0.5.2
+#11 115.9   Downloaded aligned v0.4.3
+#11 115.9   Downloaded pastey v0.2.3
+#11 115.9   Downloaded pem-rfc7468 v0.7.0
+#11 115.9   Downloaded phf v0.11.3
+#11 115.9   Downloaded group v0.14.0
+#11 115.9   Downloaded defmt-parser v1.0.0
+#11 115.9   Downloaded embedded-io v0.6.1
+#11 115.9   Downloaded filedescriptor v0.8.3
+#11 116.0   Downloaded group v0.13.0
+#11 116.0   Downloaded http-body-util v0.1.5
+#11 116.0   Downloaded fixedbitset v0.4.2
+#11 116.0   Downloaded reborrow v0.5.5
+#11 116.0   Downloaded glob v0.3.3
+#11 116.0   Downloaded inout v0.2.3
+#11 116.0   Downloaded sanitize-filename v0.6.0
+#11 116.0   Downloaded serde-value v0.7.0
+#11 116.0   Downloaded hybrid-array v0.2.3
+#11 116.0   Downloaded i18n-embed-fl v0.10.1
+#11 116.0   Downloaded pest_generator v2.8.8
+#11 116.1   Downloaded phf_macros v0.11.3
+#11 116.1   Downloaded phf_macros v0.13.1
+#11 116.1   Downloaded polyval v0.6.2
+#11 116.1   Downloaded primeorder v0.13.6
+#11 116.1   Downloaded powerfmt v0.2.1
+#11 116.1   Downloaded pin-project-internal v1.1.13
+#11 116.1   Downloaded pin-project-lite v0.2.17
+#11 116.1   Downloaded pkcs8 v0.10.2
+#11 116.1   Downloaded pkg-config v0.3.34
+#11 116.1   Downloaded prost-derive v0.14.4
+#11 116.1   Downloaded ppv-lite86 v0.2.21
+#11 116.2   Downloaded amplify_syn v2.0.1
+#11 116.2   Downloaded rand_chacha v0.10.0
+#11 116.2   Downloaded radium v0.7.0
+#11 116.2   Downloaded rand_xoshiro v0.8.1
+#11 116.2   Downloaded ref-cast-impl v1.0.27
+#11 116.2   Downloaded reseeding_rng v0.10.7
+#11 116.2   Downloaded rustc-hash v1.1.0
+#11 116.2   Downloaded scrypt v0.11.0
+#11 116.2   Downloaded secrecy v0.8.0
+#11 116.2   Downloaded futures-core v0.3.34
+#11 116.3   Downloaded rand_core v0.9.5
+#11 116.3   Downloaded inotify v0.11.5
+#11 116.3   Downloaded rand_chacha v0.9.0
+#11 116.3   Downloaded rand_jitter v0.6.1
+#11 116.3   Downloaded age-core v0.12.0
+#11 116.3   Downloaded arg_enum_proc_macro v0.3.4
+#11 116.3   Downloaded anstyle-parse v1.0.0
+#11 116.3   Downloaded rand_core v0.6.4
+#11 116.3   Downloaded anstyle v1.0.14
+#11 116.3   Downloaded amplify_num v0.5.4
+#11 116.4   Downloaded aead v0.6.1
+#11 116.4   Downloaded anstream v1.0.0
+#11 116.4   Downloaded tap v1.0.1
+#11 116.4   Downloaded ecdsa v0.16.9
+#11 116.4   Downloaded fast-srgb8 v1.0.0
+#11 116.4   Downloaded indoc v2.0.7
+#11 116.4   Downloaded deranged v0.5.9
+#11 116.4   Downloaded humantime v2.4.0
+#11 116.4   Downloaded rpassword v7.5.4
+#11 116.5   Downloaded incrementalmerkletree v0.9.0
+#11 116.5   Downloaded daggy v0.9.0
+#11 116.5   Downloaded critical-section v1.2.0
+#11 116.6   Downloaded tower-service v0.3.3
+#11 116.6   Downloaded universal-hash v0.6.1
+#11 116.6   Downloaded pest_derive v2.8.8
+#11 116.6   Downloaded phf v0.13.1
+#11 116.6   Downloaded pest_meta v2.8.8
+#11 116.6   Downloaded dynosaur_derive v0.3.1
+#11 116.6   Downloaded enumset v1.1.14
+#11 116.6   Downloaded pkcs1 v0.7.5
+#11 116.6   Downloaded enumset_derive v0.15.0
+#11 116.6   Downloaded poly1305 v0.8.0
+#11 116.6   Downloaded poly1305 v0.9.1
+#11 116.7   Downloaded postcard v1.1.3
+#11 116.7   Downloaded proc-macro-error3 v3.0.3
+#11 116.7   Downloaded rand_core v0.10.1
+#11 116.7   Downloaded pwd-grp v1.0.2
+#11 116.7   Downloaded amplify_derive v4.0.1
+#11 116.7   Downloaded fpe v0.7.0
+#11 116.7   Downloaded futures-rustls v0.26.0
+#11 116.7   Downloaded amplify v4.9.0
+#11 116.7   Downloaded ambassador v0.4.2
+#11 116.8   Downloaded getrandom v0.2.17
+#11 116.8   Downloaded quote v1.0.47
+#11 116.8   Downloaded gif v0.14.2
+#11 116.8   Downloaded hmac v0.12.1
+#11 116.8   Downloaded hashlink v0.10.0
+#11 116.8   Downloaded anyhow v1.0.104
+#11 116.8   Downloaded hybrid-array v0.4.15
+#11 116.8   Downloaded httparse v1.10.1
+#11 116.8   Downloaded wagyu-zcash-parameters v0.2.0
+#11 116.8   Downloaded wezterm-color-types v0.3.0
+#11 116.8   Downloaded slab v0.4.12
+#11 116.9   Downloaded static_assertions v1.1.0
+#11 116.9   Downloaded iana-time-zone v0.1.65
+#11 116.9   Downloaded y4m v0.8.0
+#11 116.9   Downloaded xdg v3.0.0
+#11 116.9   Downloaded zeroize_derive v1.5.0
+#11 116.9   Downloaded fs-mistrust v0.14.2
+#11 116.9   Downloaded ratatui-termwiz v0.1.2
+#11 116.9   Downloaded thiserror v2.0.21
+#11 116.9   Downloaded ff v0.13.1
+#11 117.0   Downloaded toml_datetime v1.1.2+spec-1.1.0
+#11 117.0   Downloaded tor-protover v0.43.0
+#11 117.0   Downloaded matchers v0.2.0
+#11 117.0   Downloaded merlin v3.0.0
+#11 117.0   Downloaded memuse v0.2.2
+#11 117.0   Downloaded multimap v0.10.1
+#11 117.0   Downloaded tonic-prost v0.14.6
+#11 117.0   Downloaded tonic-prost-build v0.14.6
+#11 117.1   Downloaded nonany v0.3.0
+#11 117.1   Downloaded opaque-debug v0.3.1
+#11 117.1   Downloaded priority-queue v2.7.0
+#11 117.1   Downloaded proc-macro2 v1.0.107
+#11 117.1   Downloaded pin-project v1.1.13
+#11 117.1   Downloaded prost v0.14.4
+#11 117.1   Downloaded prost-types v0.14.4
+#11 117.2   Downloaded keccak v0.1.6
+#11 117.2   Downloaded version_check v0.9.5
+#11 117.2   Downloaded allocator-api2 v0.2.21
+#11 117.2   Downloaded futures-channel v0.3.34
+#11 117.3   Downloaded num-derive v0.4.2
+#11 117.3   Downloaded simd-adler32 v0.3.10
+#11 117.3   Downloaded writeable v0.6.4
+#11 117.3   Downloaded which v4.4.2
+#11 117.3   Downloaded zip32 v0.3.0
+#11 117.3   Downloaded halo2_poseidon v0.2.0
+#11 117.4   Downloaded atomic v0.6.1
+#11 117.4   Downloaded blanket v0.3.0
+#11 117.4   Downloaded by_address v1.2.1
+#11 117.4   Downloaded castaway v0.2.4
+#11 117.4   Downloaded ryu v1.0.23
+#11 117.5   Downloaded tor-error v0.43.0
+#11 117.5   Downloaded tor-socksproto v0.43.0
+#11 117.5   Downloaded parking_lot_core v0.9.12
+#11 117.5   Downloaded mac_address v1.1.8
+#11 117.5   Downloaded nanorand v0.7.0
+#11 117.5   Downloaded nokhwa-bindings-macos v0.2.4
+#11 117.5   Downloaded digest v0.10.7
+#11 117.5   Downloaded derive_builder_fork_arti v0.11.2
+#11 117.6   Downloaded sha2 v0.11.1
+#11 117.6   Downloaded incrementalmerkletree-testing v0.4.0
+#11 117.6   Downloaded jiff-static v0.2.35
+#11 117.7   Downloaded lazy_static v1.5.1
+#11 117.7   Downloaded lab v0.11.0
+#11 117.7   Downloaded darling_macro v0.20.11
+#11 117.7   Downloaded dyn-clone v1.0.20
+#11 117.7   Downloaded getrandom v0.4.3
+#11 117.7   Downloaded prettyplease v0.2.37
+#11 117.8   Downloaded groth16 v0.2.0
+#11 117.8   Downloaded prost-build v0.14.4
+#11 117.8   Downloaded qrcode v0.14.1
+#11 117.8   Downloaded rand_distr v0.6.0
+#11 117.8   Downloaded num-integer v0.1.47
+#11 117.8   Downloaded strum_macros v0.28.0
+#11 117.8   Downloaded embedded-io v0.4.0
+#11 117.8   Downloaded half v2.7.1
+#11 117.8   Downloaded find-crate v0.6.3
+#11 117.8   Downloaded imgref v1.12.2
+#11 117.8   Downloaded async-trait v0.1.92
+#11 117.9   Downloaded zstd-safe v8.1.0
+#11 117.9   Downloaded zune-inflate v0.2.54
+#11 117.9   Downloaded indexmap v1.9.3
+#11 117.9   Downloaded avif-serialize v0.8.9
+#11 117.9   Downloaded bs58 v0.5.1
+#11 117.9   Downloaded tokio-rustls v0.26.6
+#11 117.9   Downloaded num_threads v0.1.7
+#11 117.9   Downloaded fluent v0.17.0
+#11 117.9   Downloaded rdrand v0.8.3
+#11 117.9   Downloaded saturating-time v0.3.0
+#11 117.9   Downloaded asn1-rs-derive v0.6.0
+#11 117.9   Downloaded scopeguard v1.2.0
+#11 117.9   Downloaded bitcoin-consensus-encoding v1.1.0
+#11 117.9   Downloaded tinystr v0.8.4
+#11 117.9   Downloaded toml v0.5.11
+#11 118.0   Downloaded tor-hscrypto v0.43.0
+#11 118.0   Downloaded rustls-pki-types v1.15.1
+#11 118.0   Downloaded tor-checkable v0.43.0
+#11 118.0   Downloaded chacha20 v0.9.1
+#11 118.0   Downloaded colorchoice v1.0.5
+#11 118.0   Downloaded tracing-log v0.2.0
+#11 118.0   Downloaded defmt-macros v1.1.1
+#11 118.1   Downloaded lazycell v1.3.0
+#11 118.1   Downloaded signature v2.2.0
+#11 118.1   Downloaded sponge-cursor v0.1.0
+#11 118.1   Downloaded cpufeatures v0.2.17
+#11 118.1   Downloaded stable_deref_trait v1.2.1
+#11 118.1   Downloaded typed-index-collections v3.3.0
+#11 118.1   Downloaded qoi v0.4.1
+#11 118.1   Downloaded curve25519-dalek-derive v0.1.1
+#11 118.1   Downloaded rand v0.8.8
+#11 118.1   Downloaded dirs-sys v0.5.0
+#11 118.1   Downloaded equator v0.4.2
+#11 118.2   Downloaded arc-swap v1.9.2
+#11 118.2   Downloaded rfc6979 v0.4.0
+#11 118.2   Downloaded futures v0.3.34
+#11 118.2   Downloaded getrandom v0.3.4
+#11 118.2   Downloaded time-core v0.1.9
+#11 118.3   Downloaded tokio-macros v2.7.2
+#11 118.4   Downloaded i18n-embed v0.16.0
+#11 118.4   Downloaded av1-grain v0.2.5
+#11 118.4   Downloaded blake2s_simd v1.0.5
+#11 118.4   Downloaded darling v0.24.1
+#11 118.4   Downloaded ratatui-crossterm v0.1.2
+#11 118.4   Downloaded serde_spanned v0.6.9
+#11 118.4   Downloaded darling_core v0.24.1
+#11 118.4   Downloaded icu_normalizer_data v2.3.0
+#11 118.5   Downloaded toml_edit v0.22.27
+#11 118.5   Downloaded clap_derive v4.6.7
+#11 118.5   Downloaded ed25519-zebra v4.2.0
+#11 118.5   Downloaded secrecy v0.10.3
+#11 118.5   Downloaded icu_provider v2.3.1
+#11 118.5   Downloaded image-webp v0.2.4
+#11 118.5   Downloaded universal-hash v0.5.1
+#11 118.5   Downloaded password-hash v0.5.0
+#11 118.5   Downloaded ml-kem v0.2.3
+#11 118.6   Downloaded aes v0.9.2
+#11 118.6   Downloaded bitflags v1.3.2
+#11 118.6   Downloaded subtle v2.6.1
+#11 118.6   Downloaded trait-variant v0.1.3
+#11 118.6   Downloaded uncased v0.9.10
+#11 118.7   Downloaded utf8_iter v1.0.4
+#11 118.7   Downloaded thiserror-impl v1.0.69
+#11 118.7   Downloaded lebe v0.5.3
+#11 118.7   Downloaded known-folders v1.4.2
+#11 118.7   Downloaded loop9 v0.1.5
+#11 118.7   Downloaded memmem v0.1.1
+#11 118.7   Downloaded nokhwa-bindings-linux v0.1.4
+#11 118.7   Downloaded zune-jpeg v0.4.21
+#11 118.8   Downloaded unicode-ident v1.0.27
+#11 118.8   Downloaded tonic-build v0.14.6
+#11 118.8   Downloaded cipher v0.4.4
+#11 118.8   Downloaded tor-config-path v0.43.0
+#11 118.8   Downloaded new_debug_unreachable v1.0.6
+#11 118.8   Downloaded noop_proc_macro v0.3.0
+#11 118.8   Downloaded ff v0.14.0
+#11 118.8   Downloaded num-conv v0.2.2
+#11 118.9   Downloaded parking v2.2.1
+#11 118.9   Downloaded atomic-waker v1.1.2
+#11 118.9   Downloaded iso_country v0.1.4
+#11 118.9   Downloaded line-clipping v0.3.7
+#11 118.9   Downloaded bit_field v0.10.3
+#11 118.9   Downloaded bounded-vec v0.9.0
+#11 118.9   Downloaded cfg_aliases v0.2.2
+#11 118.9   Downloaded tor-hsclient v0.43.0
+#11 118.9   Downloaded nonempty v0.11.0
+#11 118.9   Downloaded url v2.5.8
+#11 119.0   Downloaded num_cpus v1.17.0
+#11 119.0   Downloaded oneshot-fused-workaround v0.6.0
+#11 119.0   Downloaded const-oid v0.10.2
+#11 119.0   Downloaded v_frame v0.3.9
+#11 119.0   Downloaded flume v0.11.1
+#11 119.0   Downloaded unicode-truncate v2.0.1
+#11 119.0   Downloaded hmac v0.13.0
+#11 119.0   Downloaded rand v0.9.5
+#11 119.1   Downloaded icu_locale_core v2.3.0
+#11 119.1   Downloaded zeroize v1.9.1
+#11 119.1   Downloaded pest v2.8.8
+#11 119.2   Downloaded signal-hook v0.3.18
+#11 119.2   Downloaded spin v0.9.9
+#11 119.2   Downloaded socket2 v0.6.5
+#11 119.2   Downloaded terminfo v0.9.0
+#11 119.2   Downloaded zune-core v0.4.12
+#11 119.2   Downloaded toml v0.8.23
+#11 119.2   Downloaded bytemuck v1.25.2
+#11 119.2   Downloaded rqrr v0.10.1
+#11 119.3   Downloaded toml_parser v1.1.5+spec-1.1.0
+#11 119.3   Downloaded ordered-float v4.6.0
+#11 119.3   Downloaded tor-consdiff v0.43.0
+#11 119.3   Downloaded base16ct v0.2.0
+#11 119.3   Downloaded icu_collections v2.3.0
+#11 119.3   Downloaded block-buffer v0.10.4
+#11 119.3   Downloaded shlex v1.3.0
+#11 119.3   Downloaded synstructure v0.13.2
+#11 119.3   Downloaded crunchy v0.2.4
+#11 119.3   Downloaded dynosaur v0.3.1
+#11 119.3   Downloaded byteorder-lite v0.1.0
+#11 119.3   Downloaded darling_macro v0.24.1
+#11 119.3   Downloaded equator-macro v0.4.2
+#11 119.3   Downloaded clap_lex v1.1.1
+#11 119.4   Downloaded os_str_bytes v6.6.1
+#11 119.4   Downloaded weezl v0.1.12
+#11 119.4   Downloaded fluent-langneg v0.13.1
+#11 119.5   Downloaded png v0.18.1
+#11 119.5   Downloaded finl_unicode v1.4.0
+#11 119.6   Downloaded rand v0.10.3
+#11 119.7   Downloaded rust-embed-utils v8.11.0
+#11 119.7   Downloaded shardtree v0.8.0
+#11 119.7   Downloaded slotmap v1.1.1
+#11 119.7   Downloaded sha1 v0.10.7
+#11 119.7   Downloaded aes v0.8.4
+#11 119.7   Downloaded const-oid v0.9.6
+#11 119.7   Downloaded iso_currency v0.5.3
+#11 119.7   Downloaded crc32fast v1.5.2
+#11 119.7   Downloaded slotmap-careful v0.7.0
+#11 119.8   Downloaded ssh-encoding-fork-arti v0.2.0
+#11 119.8   Downloaded basic-toml v0.1.10
+#11 119.8   Downloaded zcash_spec v0.2.1
+#11 119.8   Downloaded lock_api v0.4.14
+#11 119.8   Downloaded crossbeam-queue v0.3.14
+#11 119.8   Downloaded ff_derive v0.14.0
+#11 119.9   Downloaded try-lock v0.2.5
+#11 119.9   Downloaded safelog v0.8.2
+#11 119.9   Downloaded utf8parse v0.2.2
+#11 119.9   Downloaded typenum v1.20.1
+#11 119.9   Downloaded log v0.4.34
+#11 120.0   Downloaded wezterm-dynamic-derive v0.1.1
+#11 120.0   Downloaded yoke v0.8.3
+#11 120.0   Downloaded pulp v0.22.3
+#11 120.0   Downloaded crossbeam-channel v0.5.17
+#11 120.0   Downloaded crypto-bigint v0.5.5
+#11 120.1   Downloaded constant_time_eq v0.4.2
+#11 120.1   Downloaded corez v0.1.1
+#11 120.1   Downloaded palette_derive v0.7.6
+#11 120.1   Downloaded strum v0.28.0
+#11 120.1   Downloaded fancy-regex v0.11.0
+#11 120.1   Downloaded toml_write v0.1.2
+#11 120.1   Downloaded http v1.5.0
+#11 120.1   Downloaded icu_properties v2.3.0
+#11 120.2   Downloaded signal-hook-registry v1.4.8
+#11 120.2   Downloaded byteorder v1.5.0
+#11 120.2   Downloaded cipher v0.5.2
+#11 120.2   Downloaded cmov v0.5.4
+#11 120.2   Downloaded tor-memquota-cost v0.43.0
+#11 120.2   Downloaded rsa v0.9.10
+#11 120.2   Downloaded unty v0.0.4
+#11 120.2   Downloaded visibility v0.1.1
+#11 120.2   Downloaded rustls-webpki v0.103.15
+#11 120.3   Downloaded wsl v0.1.0
+#11 120.3   Downloaded event-listener v5.4.2
+#11 120.3   Downloaded synstructure v0.14.0
+#11 120.3   Downloaded tor-cert v0.43.0
+#11 120.3   Downloaded tokio-socks v0.5.3
+#11 120.3   Downloaded tor-units v0.43.0
+#11 120.3   Downloaded tracing-attributes v0.1.31
+#11 120.3   Downloaded ucd-trie v0.1.7
+#11 120.4   Downloaded zerofrom-derive v0.1.8
+#11 120.4   Downloaded block-buffer v0.12.1
+#11 120.4   Downloaded as-slice v0.2.1
+#11 120.4   Downloaded asn1-rs-impl v0.2.0
+#11 120.5   Downloaded schemars v0.9.0
+#11 120.5   Downloaded bellman v0.15.0
+#11 120.5   Downloaded weak-table v0.3.2
+#11 120.5   Downloaded cobs v0.3.0
+#11 120.5   Downloaded uuid v1.26.1
+#11 120.5   Downloaded derive-deftly v1.11.5
+#11 120.6   Downloaded crossbeam-utils v0.8.23
+#11 120.6   Downloaded aes-gcm v0.10.3
+#11 120.6   Downloaded darling_core v0.14.4
+#11 120.6   Downloaded zcash_note_encryption v0.5.1
+#11 120.6   Downloaded compression-core v0.4.33
+#11 120.6   Downloaded crc-catalog v2.5.0
+#11 120.6   Downloaded zmij v1.0.23
+#11 120.6   Downloaded displaydoc v0.2.7
+#11 120.6   Downloaded fdeflate v0.3.7
+#11 120.6   Downloaded env_filter v0.1.4
+#11 120.7   Downloaded ripemd v0.2.0
+#11 120.7   Downloaded caret v0.9.0
+#11 120.7   Downloaded cfg-if v1.0.5
+#11 120.7   Downloaded euclid v0.22.14
+#11 120.7   Downloaded serde_with_macros v3.24.0
+#11 120.7   Downloaded cpubits v0.1.1
+#11 120.7   Downloaded wasm-bindgen-macro-support v0.2.129
+#11 120.7   Downloaded kasuari v0.4.12
+#11 120.7   Downloaded mozjpeg v0.10.13
+#11 120.8   Downloaded rustc-hash v2.1.3
+#11 120.8   Downloaded derive_more-impl v2.1.1
+#11 120.8   Downloaded async_executors v0.7.0
+#11 120.8   Downloaded serde_derive v1.0.229
+#11 120.8   Downloaded elliptic-curve v0.13.8
+#11 120.8   Downloaded document-features v0.2.12
+#11 120.8   Downloaded tokio-stream v0.1.19
+#11 120.9   Downloaded fallible-streaming-iterator v0.1.9
+#11 120.9   Downloaded ref-cast v1.0.27
+#11 120.9   Downloaded tor-relay-selection v0.43.0
+#11 120.9   Downloaded num-rational v0.4.2
+#11 120.9   Downloaded base64ct v1.8.3
+#11 121.0   Downloaded simd_helpers v0.1.0
+#11 121.0   Downloaded bincode v2.0.1
+#11 121.1   Downloaded bitstream-io v4.10.0
+#11 121.1   Downloaded libloading v0.8.9
+#11 121.1   Downloaded strsim v0.11.1
+#11 121.1   Downloaded lru v0.16.4
+#11 121.2   Downloaded aho-corasick v1.1.5
+#11 121.2   Downloaded ctr v0.9.2
+#11 121.2   Downloaded ctutils v0.4.3
+#11 121.2   Downloaded darling v0.21.3
+#11 121.2   Downloaded serde v1.0.229
+#11 121.2   Downloaded downcast-rs v2.0.2
+#11 121.3   Downloaded num-bigint v0.5.1
+#11 121.3   Downloaded itoa v1.0.18
+#11 121.3   Downloaded unic-langid-impl v0.9.6
+#11 121.3   Downloaded filetime v0.2.29
+#11 121.3   Downloaded ravif v0.12.0
+#11 121.3   Downloaded minimal-lexical v0.2.1
+#11 121.3   Downloaded serde_core v1.0.229
+#11 121.4   Downloaded memmap2 v0.9.11
+#11 121.4   Downloaded no_std_io2 v0.9.4
+#11 121.4   Downloaded type-map v0.5.1
+#11 121.4   Downloaded unic-langid v0.9.6
+#11 121.4   Downloaded maybe-rayon v0.1.1
+#11 121.4   Downloaded web-time-compat v0.1.0
+#11 121.4   Downloaded ordered-float v2.10.1
+#11 121.4   Downloaded zerofrom v0.1.8
+#11 121.4   Downloaded nasm-rs v0.3.2
+#11 121.4   Downloaded der-parser v10.0.0
+#11 121.5   Downloaded zerocopy-derive v0.8.63
+#11 121.5   Downloaded tor-persist v0.43.0
+#11 121.5   Downloaded notify v8.2.0
+#11 121.6   Downloaded hashbrown v0.12.3
+#11 121.6   Downloaded color_quant v1.1.0
+#11 121.6   Downloaded spki v0.7.3
+#11 121.6   Downloaded ripemd v0.1.3
+#11 121.7   Downloaded clang-sys v1.8.1
+#11 121.7   Downloaded toml_writer v1.1.3+spec-1.1.0
+#11 121.7   Downloaded rtoolbox v0.0.5
+#11 121.7   Downloaded rustc_version v0.4.1
+#11 121.7   Downloaded crossbeam-epoch v0.9.21
+#11 121.8   Downloaded rustversion v1.0.23
+#11 121.8   Downloaded enum-ordinalize v3.1.15
+#11 121.8   Downloaded signal-hook-mio v0.2.5
+#11 121.8   Downloaded fluent-bundle v0.16.0
+#11 121.9   Downloaded wait-timeout v0.2.1
+#11 121.9   Downloaded asn1-rs v0.7.2
+#11 122.0   Downloaded liblzma v0.4.8
+#11 122.0   Downloaded num-traits v0.2.19
+#11 122.0   Downloaded p256 v0.13.2
+#11 122.0   Downloaded bip32 v0.6.0
+#11 122.0   Downloaded bit-vec v0.10.1
+#11 122.0   Downloaded same-file v1.0.6
+#11 122.0   Downloaded tor-circmgr v0.43.0
+#11 122.1   Downloaded nom v8.0.0
+#11 122.1   Downloaded crossbeam-deque v0.8.8
+#11 122.1   Downloaded crossterm v0.29.0
+#11 122.1   Downloaded derive-deftly-macros v1.11.5
+#11 122.2   Downloaded reddsa v0.6.1
+#11 122.2   Downloaded thread_local v1.1.10
+#11 122.2   Downloaded tower-layer v0.3.3
+#11 122.2   Downloaded tor-netdir v0.43.0
+#11 122.2   Downloaded fallible-iterator v0.3.0
+#11 122.3   Downloaded ascii v1.1.0
+#11 122.3   Downloaded mime v0.3.17
+#11 122.3   Downloaded assert_matches v1.5.0
+#11 122.3   Downloaded portable-atomic v1.14.0
+#11 122.3   Downloaded self_cell v1.3.0
+#11 122.3   Downloaded ssh-cipher-fork-arti v0.2.0
+#11 122.3   Downloaded p521 v0.13.3
+#11 122.4   Downloaded itertools v0.10.5
+#11 122.4   Downloaded walkdir v2.5.0
+#11 122.4   Downloaded wezterm-input-types v0.1.0
+#11 122.4   Downloaded dirs v6.0.0
+#11 122.4   Downloaded salsa20 v0.10.2
+#11 122.4   Downloaded sync_wrapper v1.0.2
+#11 122.4   Downloaded tor-config v0.43.0
+#11 122.5   Downloaded sharded-slab v0.1.7
+#11 122.5   Downloaded tor-general-addr v0.43.0
+#11 122.5   Downloaded void v1.0.2
+#11 122.5   Downloaded indexmap v2.14.2
+#11 122.5   Downloaded zune-core v0.5.1
+#11 122.6   Downloaded crc v3.4.0
+#11 122.6   Downloaded bech32 v0.11.1
+#11 122.6   Downloaded sha2 v0.10.9
+#11 122.7   Downloaded autocfg v1.5.1
+#11 122.7   Downloaded bitcoin-internals v0.6.0
+#11 122.7   Downloaded paste v1.0.15
+#11 122.7   Downloaded cookie-factory v0.3.3
+#11 122.7   Downloaded ed25519 v2.2.3
+#11 122.8   Downloaded find-msvc-tools v0.1.14
+#11 122.8   Downloaded ratatui-macros v0.7.2
+#11 122.8   Downloaded age v0.12.1
+#11 122.9   Downloaded tor-async-utils v0.43.0
+#11 122.9   Downloaded enum_dispatch v0.3.13
+#11 123.0   Downloaded rust-embed-impl v8.11.0
+#11 123.0   Downloaded shellexpand v3.1.2
+#11 123.0   Downloaded tor-memquota v0.43.0
+#11 123.0   Downloaded regex v1.13.1
+#11 123.0   Downloaded v4l v0.14.0
+#11 123.1   Downloaded tempfile v3.27.0
+#11 123.1   Downloaded coarsetime v0.1.38
+#11 123.1   Downloaded crypto-common v0.2.2
+#11 123.1   Downloaded wasm-bindgen-shared v0.2.129
+#11 123.1   Downloaded raw-cpuid v11.6.0
+#11 123.2   Downloaded toml_edit v0.25.17+spec-1.1.0
+#11 123.2   Downloaded serde_with v3.24.0
+#11 123.4   Downloaded tor-rtmock v0.43.0
+#11 123.4   Downloaded uint v0.9.5
+#11 123.4   Downloaded serde_ignored v0.1.14
+#11 123.4   Downloaded derive_more v2.1.1
+#11 123.5   Downloaded num_enum_derive v0.7.6
+#11 123.6   Downloaded compression-codecs v0.4.45
+#11 123.6   Downloaded zerovec-derive v0.11.6
+#11 123.6   Downloaded jobserver v0.1.35
+#11 123.7   Downloaded hashbrown v0.15.5
+#11 123.7   Downloaded unarray v0.1.4
+#11 123.7   Downloaded proptest v1.12.0
+#11 123.8   Downloaded hyper-util v0.1.21
+#11 123.9   Downloaded miniz_oxide v0.8.9
+#11 123.9   Downloaded semver v1.0.28
+#11 123.9   Downloaded tor-llcrypto v0.43.0
+#11 123.9   Downloaded idna v1.1.0
+#11 123.9   Downloaded option-ext v0.2.0
+#11 124.0   Downloaded equivalent v1.0.3
+#11 124.0   Downloaded notify-types v2.1.0
+#11 124.0   Downloaded tor-keymgr v0.43.0
+#11 124.0   Downloaded unicode-segmentation v1.13.3
+#11 124.0   Downloaded schemerz v0.3.0
+#11 124.0   Downloaded hashbrown v0.16.1
+#11 124.1   Downloaded arrayvec v0.7.8
+#11 124.1   Downloaded blake2b_simd v1.0.5
+#11 124.1   Downloaded cexpr v0.6.0
+#11 124.1   Downloaded cpufeatures v0.3.1
+#11 124.2   Downloaded csscolorparser v0.6.2
+#11 124.2   Downloaded asynchronous-codec v0.7.0
+#11 124.2   Downloaded darling v0.20.11
+#11 124.2   Downloaded litrs v1.0.1
+#11 124.2   Downloaded termios v0.3.3
+#11 124.3   Downloaded either v1.19.0
+#11 124.3   Downloaded v4l2-sys-mit v0.3.0
+#11 124.3   Downloaded vtparse v0.6.2
+#11 124.3   Downloaded bit-set v0.5.3
+#11 124.3   Downloaded hashbrown v0.17.1
+#11 124.4   Downloaded tor-dircommon v0.43.0
+#11 124.4   Downloaded tor-linkspec v0.43.0
+#11 124.4   Downloaded x25519-dalek v2.0.1
+#11 124.5   Downloaded bitflags v2.13.2
+#11 124.5   Downloaded thiserror-impl v2.0.21
+#11 124.5   Downloaded matchit v0.8.4
+#11 124.5   Downloaded wyz v0.5.1
+#11 124.6   Downloaded untrusted v0.9.0
+#11 124.6   Downloaded memchr v2.8.3
+#11 124.7   Downloaded serde_spanned v1.1.2
+#11 124.7   Downloaded siphasher v1.0.4
+#11 124.7   Downloaded pairing v0.24.0
+#11 124.7   Downloaded secp256k1 v0.33.1
+#11 124.8   Downloaded nokhwa-core v0.1.9
+#11 124.8   Downloaded once_cell v1.21.4
+#11 124.8   Downloaded parking_lot v0.12.5
+#11 124.8   Downloaded der v0.7.10
+#11 124.9   Downloaded memoffset v0.9.1
+#11 124.9   Downloaded bit-set v0.11.1
+#11 124.9   Downloaded tinyvec v1.13.3
+#11 124.9   Downloaded schemars v1.2.3
+#11 125.0   Downloaded imara-diff v0.2.0
+#11 125.1   Downloaded derive_builder_macro_fork_arti v0.11.2
+#11 125.1   Downloaded darling_core v0.20.11
+#11 125.1   Downloaded nu-ansi-term v0.50.3
+#11 125.1   Downloaded fixedbitset v0.5.7
+#11 125.1   Downloaded termina v0.3.3
+#11 125.1   Downloaded tracing-test-macro v0.2.6
+#11 125.1   Downloaded rusticata-macros v4.1.0
+#11 125.1   Downloaded derive_builder_core_fork_arti v0.11.2
+#11 125.2   Downloaded futures-util v0.3.34
+#11 125.2   Downloaded smallvec v1.16.3
+#11 125.2   Downloaded clap v4.6.7
+#11 125.3   Downloaded fastrand v2.5.0
+#11 125.3   Downloaded yoke-derive v0.8.4
+#11 125.3   Downloaded wasm-bindgen-macro v0.2.129
+#11 125.3   Downloaded tor-cell v0.43.0
+#11 125.3   Downloaded minicbor v2.3.0
+#11 125.3   Downloaded tor-bytes v0.43.0
+#11 125.3   Downloaded which v8.0.6
+#11 125.3   Downloaded zune-jpeg v0.5.15
+#11 125.4   Downloaded num-complex v0.4.6
+#11 125.4   Downloaded tracing-core v0.1.36
+#11 125.4   Downloaded tor-dirclient v0.43.0
+#11 125.4   Downloaded errno v0.3.14
+#11 125.4   Downloaded core_detect v1.0.0
+#11 125.4   Downloaded wezterm-blob-leases v0.1.1
+#11 125.4   Downloaded is_terminal_polyfill v1.70.2
+#11 125.4   Downloaded built v0.8.1
+#11 125.4   Downloaded webpki-roots v1.0.9
+#11 125.4   Downloaded nom v7.1.3
+#11 125.5   Downloaded bip0039 v0.14.0
+#11 125.5   Downloaded unicode-xid v0.2.6
+#11 125.5   Downloaded roaring v0.11.3
+#11 125.5   Downloaded bitcoin_hashes v1.1.0
+#11 125.5   Downloaded toml v1.1.8+spec-1.1.0
+#11 125.5   Downloaded keccak v0.2.2
+#11 125.5   Downloaded retry-error v0.12.0
+#11 125.5   Downloaded kem v0.3.0-pre.0
+#11 125.6   Downloaded schemerz-rusqlite v0.371.0
+#11 125.6   Downloaded num-iter v0.1.46
+#11 125.6   Downloaded strsim v0.10.0
+#11 125.6   Downloaded wezterm-dynamic v0.2.1
+#11 125.6   Downloaded h2 v0.4.20
+#11 125.6   Downloaded hkdf v0.12.4
+#11 125.7   Downloaded defmt v1.1.1
+#11 125.7   Downloaded hyper v1.12.0
+#11 125.7   Downloaded tracing-test v0.2.6
+#11 125.7   Downloaded toml_datetime v0.6.11
+#11 125.7   Downloaded data-encoding v2.11.1
+#11 125.7   Downloaded ratatui-termina v0.1.0
+#11 125.7   Downloaded tor-log-ratelim v0.43.0
+#11 125.7   Downloaded ur v0.5.2
+#11 125.7   Downloaded want v0.3.2
+#11 125.8   Downloaded wasm-bindgen v0.2.129
+#11 125.8   Downloaded fax v0.2.7
+#11 125.8   Downloaded darling_macro v0.14.4
+#11 125.8   Downloaded digest v0.11.3
+#11 125.8   Downloaded directories v6.0.0
+#11 125.8   Downloaded chacha20poly1305 v0.11.0
+#11 125.8   Downloaded figment v0.10.19
+#11 125.8   Downloaded tor-dirmgr v0.43.0
+#11 125.8   Downloaded tor-rtcompat v0.43.0
+#11 125.8   Downloaded nokhwa-bindings-windows v0.4.6
+#11 125.8   Downloaded arti-client v0.43.0
+#11 125.8   Downloaded lru v0.18.1
+#11 125.8   Downloaded wezterm-bidi v0.2.3
+#11 125.9   Downloaded shlex v2.0.1
+#11 125.9   Downloaded uint v0.10.2
+#11 125.9   Downloaded thiserror v1.0.69
+#11 125.9   Downloaded tor-key-forge v0.43.0
+#11 125.9   Downloaded convert_case v0.10.0
+#11 125.9   Downloaded darling v0.14.4
+#11 125.9   Downloaded unicode-normalization v0.1.25
+#11 125.9   Downloaded tor-basic-utils v0.43.0
+#11 125.9   Downloaded num_enum v0.7.6
+#11 126.0   Downloaded rust_decimal v1.43.0
+#11 126.0   Downloaded zerotrie v0.2.5
+#11 126.1   Downloaded time-macros v0.2.32
+#11 126.1   Downloaded atomic v0.5.3
+#11 126.1   Downloaded sec1 v0.7.3
+#11 126.1   Downloaded icu_properties_data v2.3.0
+#11 126.1   Downloaded itertools v0.15.0
+#11 126.1   Downloaded borsh-derive v1.8.1
+#11 126.2   Downloaded rgb v0.8.53
+#11 126.2   Downloaded bit-vec v0.6.3
+#11 126.2   Downloaded chacha20poly1305 v0.10.1
+#11 126.2   Downloaded axum-core v0.5.6
+#11 126.2   Downloaded darling_core v0.21.3
+#11 126.2   Downloaded cbc v0.2.1
+#11 126.2   Downloaded rusty-fork v0.3.1
+#11 126.2   Downloaded jubjub v0.11.1
+#11 126.2   Downloaded chacha20 v0.10.2
+#11 126.2   Downloaded zcash_script v0.6.0
+#11 126.3   Downloaded educe v0.4.23
+#11 126.3   Downloaded zstd v0.14.2
+#11 126.3   Downloaded rusqlite v0.37.0
+#11 126.4   Downloaded cc v1.8.0
+#11 126.4   Downloaded bytes v1.12.1
+#11 126.4   Downloaded litemap v0.8.3
+#11 126.4   Downloaded ed25519-dalek v2.2.0
+#11 126.5   Downloaded base64 v0.22.1
+#11 126.5   Downloaded redjubjub v0.9.0
+#11 126.5   Downloaded serde_json v1.0.154
+#11 126.5   Downloaded libm v0.2.16
+#11 126.6   Downloaded flate2 v1.1.10
+#11 126.6   Downloaded ratatui-core v0.1.2
+#11 126.6   Downloaded bumpalo v3.20.3
+#11 126.6   Downloaded base64 v0.23.1
+#11 126.7   Downloaded ratatui v0.30.2
+#11 126.7   Downloaded tor-chanmgr v0.43.0
+#11 126.7   Downloaded miniz_oxide v0.9.1
+#11 126.8   Downloaded halo2_proofs v0.4.0
+#11 126.8   Downloaded sapling-crypto v0.9.0
+#11 126.8   Downloaded rayon-core v1.13.0
+#11 126.9   Downloaded syn v3.0.9
+#11 126.9   Downloaded moxcms v0.7.11
+#11 127.0   Downloaded num-bigint-dig v0.8.6
+#11 127.0   Downloaded jiff-core v0.1.0
+#11 127.0   Downloaded num-bigint v0.4.8
+#11 127.1   Downloaded nokhwa v0.10.11
+#11 127.1   Downloaded tower v0.5.3
+#11 127.2   Downloaded tonic v0.14.6
+#11 127.3   Downloaded borsh v1.8.1
+#11 127.3   Downloaded tracing-subscriber v0.3.23
+#11 127.4   Downloaded sinsemilla v0.2.0
+#11 127.4   Downloaded compact_str v0.9.1
+#11 127.4   Downloaded palette v0.7.6
+#11 127.5   Downloaded winnow v1.0.4
+#11 127.6   Downloaded async-compression v0.4.50
+#11 127.6   Downloaded itertools v0.14.0
+#11 127.7   Downloaded mio v1.2.4
+#11 127.7   Downloaded sysinfo v0.38.4
+#11 127.8   Downloaded bindgen v0.65.1
+#11 127.8   Downloaded zerovec v0.11.8
+#11 127.8   Downloaded ssh-key-fork-arti v0.6.7
+#11 127.8   Downloaded zlib-rs v0.6.8
+#11 127.9   Downloaded halo2_gadgets v0.6.0
+#11 127.9   Downloaded axum v0.8.9
+#11 128.0   Downloaded time v0.3.55
+#11 128.3   Downloaded chrono v0.4.45
+#11 128.4   Downloaded image v0.25.9
+#11 128.4   Downloaded bitvec v1.1.1
+#11 128.5   Downloaded tokio-util v0.7.20
+#11 128.5   Downloaded winnow v0.7.15
+#11 128.6   Downloaded exr v1.74.2
+#11 128.6   Downloaded tor-guardmgr v0.43.0
+#11 128.7   Downloaded rayon v1.12.0
+#11 128.7   Downloaded postage v0.5.0
+#11 128.7   Downloaded ratatui-widgets v0.3.2
+#11 128.8   Downloaded sha3 v0.12.0
+#11 128.9   Downloaded curve25519-dalek v4.1.3
+#11 128.9   Downloaded p384 v0.13.1
+#11 128.9   Downloaded clap_builder v4.6.7
+#11 129.0   Downloaded vcpkg v0.2.15
+#11 129.2   Downloaded unicode-width v0.2.0
+#11 129.3   Downloaded rustls v0.23.46
+#11 129.4   Downloaded regex-syntax v0.8.11
+#11 129.4   Downloaded bstr v1.13.1
+#11 129.5   Downloaded zerocopy v0.8.63
+#11 129.7   Downloaded syn v1.0.109
+#11 129.8   Downloaded syn v2.0.119
+#11 129.9   Downloaded nix v0.29.0
+#11 130.1   Downloaded rustix v0.38.44
+#11 130.3   Downloaded tor-netdoc v0.43.0
+#11 130.3   Downloaded termwiz v0.23.3
+#11 130.4   Downloaded icu_normalizer v2.3.0
+#11 130.6   Downloaded pasta_curves v0.6.1
+#11 130.7   Downloaded rustix v1.1.5
+#11 131.1   Downloaded tor-proto v0.43.0
+#11 131.3   Downloaded tracing v0.1.44
+#11 131.5   Downloaded av-scenechange v0.14.1
+#11 131.7   Downloaded regex-automata v0.4.18
+#11 131.9   Downloaded bls12_381 v0.9.0
+#11 132.2   Downloaded orchard v0.16.0
+#11 132.3   Downloaded zstd-sys v2.1.1+zstd.1.5.7
+#11 132.5   Downloaded jiff v0.2.35
+#11 132.6   Downloaded libc v0.2.190
+#11 133.1   Downloaded tokio v1.53.3
+#11 133.3   Downloaded petgraph v0.8.3
+#11 133.6   Downloaded pxfm v0.1.30
+#11 133.9   Downloaded sha3 v0.10.9
+#11 133.9   Downloaded tiff v0.10.3
+#11 134.1   Downloaded mozjpeg-sys v2.2.3
+#11 134.6   Downloaded hpke v0.12.0
+#11 135.4   Downloaded secp256k1-sys v0.14.1
+#11 136.1   Downloaded rust-embed v8.11.0
+#11 137.9   Downloaded wagyu-zcash-parameters-3 v0.2.0
+#11 138.4   Downloaded ring v0.17.14
+#11 139.2   Downloaded rav1e v0.8.1
+#11 140.1   Downloaded liblzma-sys v0.4.9
+#11 140.6   Downloaded deltae v0.3.2
+#11 141.0   Downloaded linux-raw-sys v0.4.15
+#11 142.4   Downloaded linux-raw-sys v0.12.1
+#11 143.2   Downloaded wagyu-zcash-parameters-6 v0.2.0
+#11 146.6   Downloaded libsqlite3-sys v0.35.0
+#11 149.1   Downloaded tui-logger v0.18.3
+#11 152.1   Downloaded wagyu-zcash-parameters-5 v0.2.0
+#11 152.6   Downloaded wagyu-zcash-parameters-1 v0.2.0
+#11 152.7   Downloaded wagyu-zcash-parameters-4 v0.2.0
+#11 152.7   Downloaded wagyu-zcash-parameters-2 v0.2.0
+#11 154.1    Compiling proc-macro2 v1.0.107
+#11 154.1    Compiling quote v1.0.47
+#11 154.1    Compiling unicode-ident v1.0.27
+#11 154.1    Compiling libc v0.2.190
+#11 154.8    Compiling cfg-if v1.0.5
+#11 155.1    Compiling typenum v1.20.1
+#11 155.7    Compiling version_check v0.9.5
+#11 156.7    Compiling subtle v2.6.1
+#11 158.7    Compiling autocfg v1.5.1
+#11 159.1    Compiling syn v2.0.119
+#11 159.8    Compiling syn v3.0.9
+#11 159.9    Compiling getrandom v0.2.17
+#11 160.5    Compiling thiserror v2.0.21
+#11 161.1    Compiling memchr v2.8.3
+#11 161.2    Compiling rand_core v0.6.4
+#11 161.7    Compiling generic-array v0.14.7
+#11 161.9    Compiling rand_core v0.10.1
+#11 162.2    Compiling libm v0.2.16
+#11 163.0    Compiling num-traits v0.2.19
+#11 163.3    Compiling pin-project-lite v0.2.17
+#11 163.5    Compiling serde_core v1.0.229
+#11 175.3    Compiling hybrid-array v0.4.15
+#11 175.8    Compiling jobserver v0.1.35
+#11 176.0    Compiling zeroize_derive v1.5.0
+#11 176.4    Compiling once_cell v1.21.4
+#11 176.6    Compiling log v0.4.34
+#11 176.8    Compiling shlex v2.0.1
+#11 176.9    Compiling zeroize v1.9.1
+#11 177.1    Compiling find-msvc-tools v0.1.14
+#11 177.1    Compiling crypto-common v0.2.2
+#11 177.4    Compiling cc v1.8.0
+#11 178.0    Compiling thiserror-impl v2.0.21
+#11 178.8    Compiling serde_derive v1.0.229
+#11 180.6    Compiling crypto-common v0.1.7
+#11 180.7    Compiling either v1.19.0
+#11 180.7    Compiling const-oid v0.9.6
+#11 181.2    Compiling block-buffer v0.12.1
+#11 181.2    Compiling smallvec v1.16.3
+#11 181.4    Compiling futures-core v0.3.34
+#11 181.5    Compiling block-buffer v0.10.4
+#11 181.7    Compiling getrandom v0.4.3
+#11 181.8    Compiling bitflags v2.13.2
+#11 182.1    Compiling scopeguard v1.2.0
+#11 182.3    Compiling lock_api v0.4.14
+#11 182.5    Compiling digest v0.10.7
+#11 183.4    Compiling inout v0.2.3
+#11 183.4    Compiling cpufeatures v0.3.1
+#11 183.6    Compiling serde v1.0.229
+#11 183.8    Compiling cipher v0.5.2
+#11 184.0    Compiling cpufeatures v0.2.17
+#11 184.1    Compiling allocator-api2 v0.2.21
+#11 184.2    Compiling foldhash v0.2.0
+#11 184.7    Compiling futures-sink v0.3.34
+#11 184.7    Compiling equivalent v1.0.3
+#11 184.8    Compiling displaydoc v0.2.7
+#11 184.8    Compiling static_assertions v1.1.0
+#11 184.9    Compiling futures-io v0.3.34
+#11 185.5    Compiling chacha20 v0.10.2
+#11 186.1    Compiling tracing-core v0.1.36
+#11 186.4    Compiling slab v0.4.12
+#11 186.4    Compiling tracing-attributes v0.1.31
+#11 186.8    Compiling heck v0.5.0
+#11 187.1    Compiling ident_case v1.0.1
+#11 187.2    Compiling rand v0.10.3
+#11 189.0    Compiling futures-channel v0.3.34
+#11 189.5    Compiling tracing v0.1.44
+#11 189.5    Compiling bytes v1.12.1
+#11 189.6    Compiling crossbeam-utils v0.8.23
+#11 189.7    Compiling hashbrown v0.17.1
+#11 189.9    Compiling futures-macro v0.3.34
+#11 190.3    Compiling futures-task v0.3.34
+#11 191.6    Compiling futures-util v0.3.34
+#11 192.6    Compiling spin v0.9.9
+#11 193.0    Compiling paste v1.0.15
+#11 193.3    Compiling zerocopy v0.8.63
+#11 193.8    Compiling zerocopy-derive v0.8.63
+#11 194.0    Compiling num-integer v0.1.47
+#11 194.1    Compiling hex v0.4.3
+#11 195.1    Compiling lazy_static v1.5.1
+#11 195.3    Compiling sha2 v0.10.9
+#11 195.9    Compiling strum_macros v0.28.0
+#11 201.5    Compiling itertools v0.14.0
+#11 202.4    Compiling fnv v1.0.7
+#11 202.5    Compiling regex-syntax v0.8.11
+#11 202.9    Compiling syn v1.0.109
+#11 203.2    Compiling stable_deref_trait v1.2.1
+#11 208.8    Compiling arrayvec v0.7.8
+#11 212.6    Compiling indexmap v2.14.2
+#11 221.1    Compiling errno v0.3.14
+#11 221.4    Compiling base64ct v1.8.3
+#11 221.4    Compiling signal-hook-registry v1.4.8
+#11 222.6    Compiling mio v1.2.4
+#11 223.1    Compiling unicode-segmentation v1.13.3
+#11 224.5    Compiling unicode-xid v0.2.6
+#11 224.7    Compiling futures-executor v0.3.34
+#11 225.2    Compiling convert_case v0.10.0
+#11 226.4    Compiling derive_more-impl v2.1.1
+#11 226.7    Compiling semver v1.0.28
+#11 227.1    Compiling futures v0.3.34
+#11 227.3    Compiling byteorder v1.5.0
+#11 227.7    Compiling rustc_version v0.4.1
+#11 228.1    Compiling winnow v1.0.4
+#11 228.5    Compiling pem-rfc7468 v0.7.0
+#11 231.0    Compiling strum v0.28.0
+#11 231.7    Compiling toml_datetime v1.1.2+spec-1.1.0
+#11 232.7    Compiling toml_parser v1.1.5+spec-1.1.0
+#11 234.2    Compiling toml_edit v0.25.17+spec-1.1.0
+#11 234.8    Compiling void v1.0.2
+#11 237.4    Compiling proc-macro-crate v3.5.0
+#11 238.2    Compiling ppv-lite86 v0.2.21
+#11 238.2    Compiling inout v0.1.4
+#11 238.4    Compiling tokio-macros v2.7.2
+#11 239.4    Compiling synstructure v0.14.0
+#11 240.0    Compiling socket2 v0.6.5
+#11 240.2    Compiling parking_lot_core v0.9.12
+#11 240.6    Compiling const-oid v0.10.2
+#11 241.0    Compiling digest v0.11.3
+#11 241.4    Compiling tokio v1.53.3
+#11 242.8    Compiling cipher v0.4.4
+#11 243.6    Compiling der v0.7.10
+#11 244.1    Compiling keccak v0.2.2
+#11 244.4    Compiling derive-deftly-macros v1.11.5
+#11 244.7    Compiling sponge-cursor v0.1.0
+#11 244.9    Compiling sha3 v0.12.0
+#11 244.9    Compiling derive_more v2.1.1
+#11 245.6    Compiling num-bigint v0.4.8
+#11 245.7    Compiling zerofrom-derive v0.1.8
+#11 249.2    Compiling itertools v0.15.0
+#11 250.5    Compiling humantime v2.4.0
+#11 251.6    Compiling enum-ordinalize v3.1.15
+#11 252.4    Compiling zerofrom v0.1.8
+#11 252.6    Compiling yoke-derive v0.8.4
+#11 254.3    Compiling thiserror v1.0.69
+#11 254.9    Compiling web-time-compat v0.1.0
+#11 255.1    Compiling yoke v0.8.3
+#11 255.8    Compiling educe v0.4.23
+#11 258.6    Compiling retry-error v0.12.0
+#11 259.6    Compiling aho-corasick v1.1.5
+#11 262.7    Compiling strsim v0.11.1
+#11 263.6    Compiling strsim v0.10.0
+#11 264.1    Compiling darling_core v0.14.4
+#11 270.5    Compiling regex-automata v0.4.18
+#11 270.9    Compiling derive-deftly v1.11.5
+#11 271.1    Compiling tor-error v0.43.0
+#11 271.8    Compiling ring v0.17.14
+#11 272.5    Compiling zerovec-derive v0.11.6
+#11 274.3    Compiling thiserror-impl v1.0.69
+#11 276.2    Compiling zerovec v0.11.8
+#11 278.8    Compiling darling_macro v0.14.4
+#11 279.1    Compiling tokio-util v0.7.20
+#11 282.0    Compiling pin-project-internal v1.1.13
+#11 283.9    Compiling radium v0.7.0
+#11 284.2    Compiling pin-project v1.1.13
+#11 284.8    Compiling darling v0.14.4
+#11 284.9    Compiling rand_chacha v0.3.1
+#11 285.6    Compiling curve25519-dalek v4.1.3
+#11 285.8    Compiling sha1 v0.10.7
+#11 286.7    Compiling rustls-pki-types v1.15.1
+#11 287.4    Compiling tap v1.0.1
+#11 287.6    Compiling untrusted v0.9.0
+#11 287.8    Compiling wyz v0.5.1
+#11 288.6    Compiling rand v0.8.8
+#11 289.8    Compiling derive_builder_core_fork_arti v0.11.2
+#11 291.2    Compiling parking_lot v0.12.5
+#11 292.7    Compiling rand_chacha v0.10.0
+#11 293.4    Compiling signature v2.2.0
+#11 293.6    Compiling visibility v0.1.1
+#11 293.8    Compiling curve25519-dalek-derive v0.1.1
+#11 293.9    Compiling minimal-lexical v0.2.1
+#11 294.5    Compiling funty v2.0.0
+#11 294.5    Compiling rustls v0.23.46
+#11 294.7    Compiling keccak v0.1.6
+#11 296.7    Compiling bitvec v1.1.1
