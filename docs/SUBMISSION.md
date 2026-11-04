@@ -14,8 +14,8 @@ Fill every `<…>` only from a file in `evidence/`. Do not submit with placehold
 ## Privacy track
 - **Txid (64 hex, Ironwood output):** `699da94e77a47b53a2ef29a8f985926778fe64b9fd2568d79c8145da3d358d8f` (from `evidence/4-e2e.txt`; the memo that triggered the purchase below) — explorer https://testnet.zcashexplorer.app/transactions/699da94e77a47b53a2ef29a8f985926778fe64b9fd2568d79c8145da3d358d8f
 - **Privacy note:** paste `docs/PRIVACY_NOTE.md` (≤3000 chars).
-- **30-day milestone (one sentence):** Run the agent on a view-only wallet (UFVK) with the Noir Wallet composer as the default sender, and publish the memo-intent spec plus the zcash-devtool docs PR for other builders.
-- **Supporting links:** `<PR URL from evidence/7-pr-url.txt>`, `<issue URL>`, `docs/VALIDATION.md`
+- **30-day milestone (one sentence):** Move the agent to a view-only wallet that syncs over Tor, make the Noir Wallet composer the default sender, and publish the PP1 memo-intent spec, with our zcash-devtool memo docs merged upstream.
+- **Supporting links:** https://github.com/sankalp771/zc_trial/blob/main/docs/ROADMAP.md, `<PR URL from evidence/7-pr-url.txt>`, `<issue URL from evidence/7-issue-url.txt>`, `docs/VALIDATION.md` (only once it has real rows)
 
 ## Agentic Commerce track
 - **Real Bitrefill invoice id (status complete):** `ccdd51a2-1d65-46ed-811b-81cb478638f0` (from `evidence/4-e2e.txt`; Airtel India ₹10, paid from balance, order `delivered`, bought by the agent for the txid above; receipt `evidence/receipts/699da94e…8d8f.json`)

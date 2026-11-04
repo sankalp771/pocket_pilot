@@ -1,0 +1,41 @@
+# Phase 7: zcash-devtool walkthrough check (send --memo, sync, list-tx, enhance, list-tx)
+# Image pocketpilot/zcash-devtool = upstream main 0b3436bb (2026-10-17), built Phase 0.
+# Receiver: throwaway wallet /wallets/walkthrough (not the agent). Sender: /wallets/user.
+# Send txid: 6db4cbf81ffdbd6c5fcba8448bb120df20e02fbede481fbe03e9a7bf4c2c5358 (10000 zats, memo "Hello from zcash-devtool!"), broadcast 2026-11-04T10:34:46Z (UTC, just before the send command)
+
+## 1. after sync only (poll 3, 2026-11-04T10:36:28Z): wallet -w /wallets/walkthrough list-tx
+Transactions:
+6db4cbf81ffdbd6c5fcba8448bb120df20e02fbede481fbe03e9a7bf4c2c5358
+     Mined: 4581755 (2026-11-04 10:35:14.0 +00:00:00)
+    Amount:   0.00010000 TAZ
+  Fee paid: Unknown
+  Sent 0 notes, received 1 notes, 0 memos
+  Output 0 (Ironwood)
+    Value:   0.00010000 TAZ
+    Received by account: 6fe18b44-3f8a-4791-9b0d-f321285f617c (walkthrough)
+    To: utest1asln9c5epwx2uevhxexpt43vgqlw7u5w4yd94g6n3jpn7mfejjd2nqmfv6st8xu75x0yg594qevnhqt2r7u2jjz9du6p9pdsusx8v2qulgchjyd64cwk45n5vjwaxevjvc43vtrqdxhgteaccuftwqxjv9ynzads3vxpxgvn6ltdkq0mc3vxxd5nxysf9e88hfx3c2zpknk9cpzhjly
+
+## 2. wallet -w /wallets/walkthrough enhance -s zecrocks (2026-11-04T10:36:29Z)
+2026-11-04T10:36:52.940169Z  INFO zcash_devtool::commands::wallet::enhance: Fetching data for request TransactionsInvolvingAddress(TransactionsInvolvingAddress { address: PublicKeyHash("e88a482475efb7ba052fcc8b077a8181478c7bc6"), block_range_start: BlockHeight(0), block_range_end: None, request_at: None, tx_status_filter: All, output_status_filter: Unspent })
+2026-11-04T10:36:54.222161Z  INFO zcash_devtool::commands::wallet::enhance: Fetching data for request TransactionsInvolvingAddress(TransactionsInvolvingAddress { address: PublicKeyHash("50bbaece547641018f73f2521e99d927cfc11383"), block_range_start: BlockHeight(0), block_range_end: None, request_at: None, tx_status_filter: All, output_status_filter: Unspent })
+2026-11-04T10:36:54.814553Z  INFO zcash_devtool::commands::wallet::enhance: Fetching data for request TransactionsInvolvingAddress(TransactionsInvolvingAddress { address: PublicKeyHash("1627c1fa32690fd3e2d4bb56ea30945abc9efb59"), block_range_start: BlockHeight(0), block_range_end: None, request_at: None, tx_status_filter: All, output_status_filter: Unspent })
+
+## 3. after enhance: wallet -w /wallets/walkthrough list-tx
+Transactions:
+6db4cbf81ffdbd6c5fcba8448bb120df20e02fbede481fbe03e9a7bf4c2c5358
+     Mined: 4581755 (2026-11-04 10:35:14.0 +00:00:00)
+    Amount:   0.00010000 TAZ
+  Fee paid:   0.00010000 TAZ
+  Sent 0 notes, received 1 notes, 1 memos
+  Output 0 (Ironwood)
+    Value:   0.00010000 TAZ
+    Received by account: 6fe18b44-3f8a-4791-9b0d-f321285f617c (walkthrough)
+    To: utest1asln9c5epwx2uevhxexpt43vgqlw7u5w4yd94g6n3jpn7mfejjd2nqmfv6st8xu75x0yg594qevnhqt2r7u2jjz9du6p9pdsusx8v2qulgchjyd64cwk45n5vjwaxevjvc43vtrqdxhgteaccuftwqxjv9ynzads3vxpxgvn6ltdkq0mc3vxxd5nxysf9e88hfx3c2zpknk9cpzhjly
+    Memo: Memo::Text("Hello from zcash-devtool!")
+
+## 4. wallet -w /wallets/walkthrough list-tx --mode csv
+Date,Action,Symbol,Volume,Currency,Account,Total,Price,Fee,FeeCurrency,Memo
+2026-11-04 10:35:14 +00:00:00,RECEIVE,TAZ,  0.00010000 TAZ,USD,6fe18b44-3f8a-4791-9b0d-f321285f617c (walkthrough),,,  0.00010000 TAZ,TAZ,Hello from zcash-devtool!
+
+## 5. wallet -w /wallets/walkthrough list-tx --json
+[{"mined_height":4581755,"txid":"6db4cbf81ffdbd6c5fcba8448bb120df20e02fbede481fbe03e9a7bf4c2c5358"}]

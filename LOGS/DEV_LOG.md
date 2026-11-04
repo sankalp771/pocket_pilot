@@ -35,6 +35,9 @@ Rules: no schedule, no estimates, no "in progress". A line is added only when th
 - [x] Phase 6: read-only REST v2 fallback (`src/bitrefill/restFallback.js`, `npm run bitrefill:rest-check`); Phase 4 invoice over REST agrees with MCP (`complete` / `all_delivered` / `delivered`); nothing bought — evidence/6-rest-fallback.txt
 - [x] Phase 6 findings (for FEEDBACK.md): REST `/accounts/balance` shows only the primary BTC sub-account (0) while MCP `get-balances` shows USD 24.78; the REST invoice reports `status: all_delivered` + `payment.status: complete` and includes the account e-mail (dropped by the client); the skill's `mcp.md` still documents the shut-down `/mcp/<key>` URL and 7 of 12 tools — evidence/6-rest-fallback.txt, tests/fixtures/rest-invoice.json
 - [x] Phase 6: Noir composer built (`web/`, `npm run web`), PP1 rules moved to `src/intent/pp1.js` for the browser, WebCrypto tag equal to the Node tag; `npm test` 127 pass — evidence/6-unit-tests.txt; page runs in headless Edge without the extension — evidence/6-composer-no-wallet.png
+- [x] Phase 7: zcash-devtool walkthrough gap confirmed on upstream `main` (`0b3436bb`: no `send --memo`, no `list-tx`/`enhance`); new "Sending and Reading Memos" section written and every block run on testnet (send txid 6db4cbf8…5358 to a throwaway wallet, not the agent) — evidence/7-walkthrough-run.txt, docs/upstream/zcash-devtool-walkthrough-memos.patch
+- [x] Phase 7: bitrefill/agents issue drafted from the Phase 1 `buy-products` envelope friction; checked against open PR #14, which already fixes our `/mcp/<key>`, 12-tool and `invoice_status` items, so those are not re-filed — docs/upstream/bitrefill-agents-issue.md, docs/UPSTREAM.md
+- [x] Phase 7: 30-day milestone (view-only UFVK agent, Tor sync, Noir as default sender, PP1 spec, upstream landed) with a "done when" per item — docs/ROADMAP.md
 
 ## Not done (everything else)
 See docs/PLAN.md §6 for the phase list. Items move up only with evidence.

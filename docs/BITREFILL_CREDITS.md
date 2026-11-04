@@ -21,7 +21,7 @@ Status key: **[PLANNED]** = commands not built yet, **[BUILT]** = commands exist
 | 4 Connected agent | `phase-4`, merged | **Yes** (paired purchase only) | 1 (spent) | [VERIFIED]: invoice `ccdd51a2…38f0` complete, linked to txid `699da94e…8d8f` |
 | 5 Easy (setup/doctor/demo) | `phase-5`, merged | No (`DRY_RUN=1`; `doctor` reads the balance) | 0 | [VERIFIED]: fresh clone → detected memo in 10 min 9 s, nothing bought |
 | 6 Bitrefill breadth + Noir bonus | `main` | No (REST/MCP read-only calls; Noir send is testnet TAZ only, agent in `DRY_RUN=1`) | 0 | [BUILT]: skill + REST fallback verified; Noir send pending (user, browser) |
-| 7 Continuing + Needed | `main` | No | 0 | [PLANNED] |
+| 7 Continuing + Needed | `main` | No (testnet TAZ only) | 0 | [BUILT]: walkthrough run on testnet; PR + issue ready, publishing waits for user login + go-ahead; validation open (user) |
 | 8 Docs, video, submission | `main` | **Yes** (video purchase) | 1 | [PLANNED] |
 | 9 Optional NL memo | `main` | No (needs a Claude API key instead) | 0 | [PLANNED] |
 | Reserve + live stage demo | — | **Yes** | 2 | — |
@@ -137,8 +137,8 @@ No funded step and no purchase. Bitrefill calls in this phase are all reads: RES
   ```
   Then save the txid and the agent's decision line to `evidence/6-noir-txid.txt` and a screenshot of the page with the txid to `evidence/6-noir.png`.
 
-### Phase 7: no credits needed [PLANNED]
-Upstream PR, issue, validation conversations.
+### Phase 7: no credits needed [BUILT on `main`]
+No Bitrefill call at all: the zcash-devtool docs check spent testnet TAZ only (one 10,000-zat send to a throwaway wallet, not the agent, `evidence/7-walkthrough-run.txt`), and the Bitrefill issue is built from Phase 1 evidence that already exists. Purchases used after this phase: still **2 of 5**. Left to finish it (user, no credits): `gh auth login` + go-ahead to open the PR and the issue (`docs/UPSTREAM.md`), and the validation conversations (`docs/VALIDATION.md`).
 
 ### Phase 8: needs credits, purchase 3 of 5 [PLANNED]
 The demo video shows one real end-to-end purchase per `docs/DEMO_SCRIPT.md`: `npm run demo` (LIVE: no `DRY_RUN` in the dev `.env`) plus one `send-intent --pv 10` on camera. Rehearse with `DRY_RUN=1 npm run demo` only. No PII on screen.
