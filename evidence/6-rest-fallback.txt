@@ -1,0 +1,15 @@
+$ npm run bitrefill:rest-check -- --invoice ccdd51a2-1d65-46ed-811b-81cb478638f0
+Captured: 2026-11-04T09:51:34.165Z (read-only: GET requests and MCP read tools only)
+REST GET /ping: "pong"
+REST GET /accounts/balance: {"balance":0,"currency":"BTC"}
+REST GET /invoices/ccdd51a2-1d65-46ed-811b-81cb478638f0: {"invoiceId":"ccdd51a2-1d65-46ed-811b-81cb478638f0","paymentStatus":"complete","deliveryStatus":"all_delivered","paidWith":"balance USD 0.11","orders":[{"status":"delivered","product":"airtel-india","value":"10 INR","phone":"**********77"}],"createdTime":"2026-11-04T08:16:49.521Z","completedTime":"2026-11-04T08:17:08.429Z"}
+MCP get-invoice-by-id: {"invoiceStatus":"complete","ordersDeliveryStatus":"all_delivered","orders":["delivered"]}
+
+
+# Balance comparison, same key: REST /accounts/balance above returns only the primary (BTC) sub-account; the funds are in USD.
+$ node scripts/mcp-call.mjs get-balances   (read-only)
+Captured: 2026-11-04T09:56:16.144Z
+MCP get-balances: balance BTC 0.00000000 (primary)
+MCP get-balances: balance EUR 0.00
+MCP get-balances: balance USD 24.78
+MCP get-balances: cashback BTC 0.00000000

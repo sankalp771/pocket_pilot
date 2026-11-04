@@ -14,6 +14,7 @@
     "demo": "node src/cli/agent.js --demo",
     "test:live:bitrefill": "node tests/live/test1_bitrefill.mjs",
     "bitrefill:dry-run": "node tests/live/test1_bitrefill.mjs --dry-run",
+    "bitrefill:rest-check": "node scripts/rest-check.mjs",
     "send-intent": "node src/cli/send-intent.js",
     "test:live:memo": "node tests/live/test2_memo.mjs",
     "start": "node src/cli/agent.js",
