@@ -1,52 +1,60 @@
 # Handoff: start here in a new chat
 
-Read in this order: this file → `CLAUDE.md` (session rules) → `docs/BITREFILL_CREDITS.md` (which phases need Bitrefill credits and how to pass their gates once funded) → `LOGS/DEV_LOG.md` (what is done, with evidence) → `docs/PLAN.md` §2 (verified facts) and §6 (phases and gates) → `LOGS/DECISIONS.md` (ADRs 001–016). Then run `git branch -a` and `git log --oneline --graph --all` to confirm the state below.
+Read in this order: this file → `CLAUDE.md` (session rules, including the no-refill spend rule) → `docs/BITREFILL_CREDITS.md` (which phases need Bitrefill credits and the exact funded steps) → `LOGS/DEV_LOG.md` (what is done, with evidence) → `docs/PLAN.md` §2 (verified facts) and §6 (phases and gates) → `LOGS/DECISIONS.md` (ADRs 001–017). Then run `git branch -a` and `git log --oneline --graph --all` to confirm the state below.
 
-Branches stack (ADR 013): `main` → `phase-1` → `phase-2` → `phase-3`. The latest phase branch (`phase-3`) contains all of Phases 1–3.
+Branches stack (ADR 013): `main` → `phase-1` → `phase-2` → `phase-3` → `phase-4`. Phases 1–4 have all passed their gates and are merged into `main` in order; `main` and `phase-4` point at the same commit. The next phase branch (`phase-5`) is cut from `phase-4`, never from `main`.
 
 ## Where things stand
 
 | Phase | Branch | Status | Gate |
 |---|---|---|---|
 | 0 External dependencies | `main` | [VERIFIED] | Passed: tools listed, Airtel `"10"` confirmed, zcash-devtool runs, user wallet has TAZ |
-| 1 Bitrefill rail | `phase-1`, merged into `main` (`a2976bf`) | [VERIFIED] | **Passed**: invoice `c9e16be2-a031-46d6-80da-016427581a28` `complete`, delivered (`evidence/1-invoice.txt`). Open: `evidence/1-cli-verify.txt` needs the user's e-mail login to the CLI |
-| 2 Zcash rail | `phase-2`, merged into `main` (`5f64d0a`) | [VERIFIED] | **Passed**: PP1 memo round-trip, txid `ed33c8ad…17bb`, 33.6 s to decode (`evidence/2-txid.txt`). `evidence/2-explorer.png` (user, browser) still open |
-| 3 Policy engine | `phase-3` (on top of `phase-2`) | [VERIFIED] | **Passed**: `npm test` green (`evidence/3-unit-tests.txt`). Merges right after `phase-2` |
-| 4–9 | not created | [PLANNED] | See `docs/PLAN.md` §6 |
+| 1 Bitrefill rail | `phase-1`, merged (`a2976bf`) | [VERIFIED] | **Passed**: invoice `c9e16be2-a031-46d6-80da-016427581a28` `complete`, delivered (`evidence/1-invoice.txt`). Open: `evidence/1-cli-verify.txt` needs the user's e-mail login to the CLI |
+| 2 Zcash rail | `phase-2`, merged (`5f64d0a`) | [VERIFIED] | **Passed**: PP1 memo round-trip, txid `ed33c8ad…17bb`, 33.6 s to decode (`evidence/2-txid.txt`). `evidence/2-explorer.png` (user, browser) still open |
+| 3 Policy engine | `phase-3`, merged (`13d57c5`) | [VERIFIED] | **Passed**: `npm test` green (`evidence/3-unit-tests.txt`) |
+| 4 Connected agent | `phase-4`, merged | [VERIFIED] | **Passed**: memo txid `699da94e…8d8f` → agent → invoice `ccdd51a2-1d65-46ed-811b-81cb478638f0` `complete`, receipt `evidence/receipts/699da94e…8d8f.json` (`evidence/4-e2e.txt`); 3 on-chain rejections + replay-safe restart (`evidence/4-rejections.txt`); `npm test` 99 pass |
+| 5–9 | not created | [PLANNED] | See `docs/PLAN.md` §6 |
 
-Real purchases used so far: **1 of 5** today (Phase 1, 2026-11-04). Bitrefill balance USD 25 → ≈ 24.89, **not refillable**: one purchase per gate, dry run first, no re-runs. User wallet TAZ spent on Phase 2: 2 sends × (10,000 + 10,000 fee) zats; ~0.0996 TAZ left.
+**Real purchases used: 2 of 5** today (2026-11-04: Phase 1 `c9e16be2…`, Phase 4 `ccdd51a2…`). Bitrefill balance USD 25 → ≈ 24.78 (≈ $0.13 per ₹10 top-up). **The balance will not be refilled** (user, 2026-11-04): one purchase per gate that needs one, read-only dry run first, never re-run a step whose evidence exists, never retry `buy-products`. Remaining allocation per ADR 011: Phase 8 video (1), reserve (1), stage demo (1).
+
+User wallet TAZ: 6 sends so far × (10,000 + 10,000 fee) zats; ≈ 0.0988 TAZ left (hundreds of intents).
+
+Local state that later phases depend on: `state/ledger.json` (gitignored) holds `watchFromHeight` 4581317, 4 decisions and 1 complete purchase. **Keep it.** Deleting it would make the agent re-decide those txids on the next run (it would still refuse the old Phase 2 memo only if `WATCH_FROM_HEIGHT` is set; otherwise the baseline resets to the chain tip, which is also safe). The daily caps count today's ₹10.65 purchase.
 
 ## Next actions
 
-1. **Phase 1**: done and merged (`a2976bf`). Only `evidence/1-cli-verify.txt` is open (user: `npx -y @bitrefill/cli login --email …`, `verify`, then `npx -y @bitrefill/cli --json get-invoice-by-id --invoice_id c9e16be2-a031-46d6-80da-016427581a28 > evidence/1-cli-verify.txt`).
-2. **Phase 2**: done and merged (`5f64d0a`). `evidence/2-explorer.png` (screenshot of https://testnet.zcashexplorer.app/transactions/ed33c8ad78d597432f68e7d05d0b2e5ebebb505d2c12842f07a5fd2368fe17bb) is a user task and does not block anything.
-3. **Phase 3 merge**: re-run `npm test` on `phase-3` after this forward merge, then merge `phase-3` into `main`. Nothing funded is needed.
-4. **Phase 4 (connected agent)** lives on `phase-4` (cut from `phase-3`); merge `phase-3` forward into it, then follow its `docs/BITREFILL_CREDITS.md` section: rejections and restart are already proven on-chain, the paired purchase (`LIVE=1 npm run test:e2e:paired`) is the last funded step before `phase-4` merges.
+1. **Phase 5 (Easy)**, only when the user asks: `git checkout phase-4 && git checkout -b phase-5`. Build `scripts/setup.mjs`, `scripts/doctor.mjs` (read-only `get-balances` → warning, not failure, when empty), `npm run demo` (= `npm start` plus narration), `docs/DEMO_SCRIPT.md`, `scripts/lint-no-fake.mjs` wired into `npm test` (note: `tests/fixtures/*.json` and `evidence/` legitimately contain real ids; the lint covers `src/` only). Gate: README quickstart timed from a fresh clone into `D:\tmp\pp-judge` → `evidence/5-fresh-clone-timing.txt`. No purchase needed. Add its section to `docs/BITREFILL_CREDITS.md`.
+2. **User tasks, any time**: `evidence/2-explorer.png` (browser screenshot of https://testnet.zcashexplorer.app/transactions/ed33c8ad78d597432f68e7d05d0b2e5ebebb505d2c12842f07a5fd2368fe17bb; the Phase 4 txid `699da94e…8d8f` is the better one for the submission); `evidence/1-cli-verify.txt` (`npx -y @bitrefill/cli login --email …`, `verify`, then `npx -y @bitrefill/cli --json get-invoice-by-id --invoice_id ccdd51a2-1d65-46ed-811b-81cb478638f0 > evidence/1-cli-verify.txt`, also read-only).
+3. **Stadium submission txid**: use `699da94e77a47b53a2ef29a8f985926778fe64b9fd2568d79c8145da3d358d8f` (Ironwood output to the agent UA, linked to a real invoice).
 
 ## Working rules (from the user)
 
-- **One branch per phase, stacked**: cut each new phase branch from the previous phase branch, never from `main`; merge into `main` in order, each only after its gate and all earlier gates pass with evidence (ADR 013).
-- **Keep `docs/BITREFILL_CREDITS.md` current** for every phase: whether credits are needed, plus the funded gate steps. Commit small and often on the phase branch, and **push it yourself** after committing (user's preference since Phase 2). No force-pushes; `main` is pushed only by an in-order gated merge.
+- **One branch per phase, stacked**: cut each new phase branch from the previous phase branch, never from `main`; merge into `main` in order, each only after its gate and all earlier gates pass with evidence (ADR 013). When an earlier branch gets new commits, merge it forward into each later branch (conflicts land in the shared logs; keep both sides).
+- **Keep `docs/BITREFILL_CREDITS.md` current** for every phase: whether credits are needed, plus the funded gate steps. Commit small and often on the phase branch, and **push it yourself** after committing. No force-pushes; `main` is pushed only by an in-order gated merge.
 - **Stop at each phase boundary**: finish the phase, update logs and this file, then wait for the user.
 - **Evidence or it didn't happen**: a DEV_LOG line needs an `evidence/` file; `docs/EVIDENCE.md` is the ledger. No mocks presented as results.
-- **Never print or commit** the API key, the full phone number (mask to last 2 digits) or redemption codes. `.env`, `wallets/` and `state/` are gitignored.
-- **Purchase budget**: 5 Bitrefill phone top-ups per account per day (ADR 011).
+- **Never print or commit** the API key, `INTENT_SECRET`, the full phone number (mask to last 2 digits), redemption codes, or the `#…` access fragments of Bitrefill links. `.env`, `wallets/` and `state/` are gitignored. Scan the staged diff for the key, the secret and the phone before every commit.
+- **Purchase budget**: 5 Bitrefill phone top-ups per account per day (ADR 011), and the balance is not refillable (see above).
 
 ## Gotchas already paid for
 
-- **Bitrefill MCP**: `https://api.bitrefill.com/mcp` with `Authorization: Bearer <key>`. The `/mcp/<key>` URL form is shut down. `buy-products.cart_items[]` uses `package_value` (`package_id` is deprecated). `refill_input` is the number with country code and no `+`. Read tools return JSON. Full schemas: `docs/mcp-tools-schema.json`. `get-product-details` with `currency:"INR"` includes `account_balances` in INR.
-- **Products**: `airtel-india`, package `"10"` ≈ ₹10.6 (moves with FX). Jio has only bundle packages, so it is not wired up.
-- **Never retry `buy-products`** (ADR 014). `src/bitrefill/mcpClient.js` already enforces this.
+- **Bitrefill MCP**: `https://api.bitrefill.com/mcp` with `Authorization: Bearer <key>`. The `/mcp/<key>` URL form is shut down. `buy-products.cart_items[]` uses `package_value` (`package_id` is deprecated). `refill_input` is the number with country code and no `+`. Full schemas: `docs/mcp-tools-schema.json`. `get-product-details` with `currency:"INR"` includes `account_balances` in INR.
+- **Live reply shapes differ from the docs** (Phase 1, cost us a confused run but no double purchase): `buy-products` replies `{ response: { invoice_id, payment_info, payment_link }, agent_instructions }`; `get-invoice-by-id` replies a flat invoice whose status is **`invoice_status`** (`unpaid` → `payment_confirmed` → `complete`), with `orders[].status: delivered`. `payment_link`, `checkout_url`, `orders[].access_link` carry access fragments and are redacted. Real replies are in `tests/fixtures/buy-products.json` and `invoice-complete.json`; `fulfil.js` has `unwrap`, `invoiceIdOf`, `statusOf`.
+- **Never retry `buy-products`** (ADR 014). `src/bitrefill/mcpClient.js` enforces it. After any error, read the invoice back: `node tests/live/test1_bitrefill.mjs --verify-invoice <id>` (read-only) or `node scripts/mcp-call.mjs list-invoices '{"per_page":5}'`.
+- **The Bitrefill CLI logs in by e-mail code** (`login` / `verify`), not by API key, so it is not a scriptable cross-check for an API-key integration.
+- **Timings seen**: balance payment confirmed 1.5 s after invoice creation; order delivered 19 s after; the agent's 3 s poll saw `complete` within ~20 s. Memo detection 33.6 s after broadcast with a 15 s poll.
+- **Old memos in the agent wallet** (ADR 017): the agent's first run stores `watchFromHeight` (chain tip + 1, or `WATCH_FROM_HEIGHT`) in the ledger and ignores memos mined below it. Without it the Phase 2 memo would have bought ₹10 on the first run.
 - **zcash-devtool image** is built with `--all-features`, which includes the `tui` feature: every command needs `docker run -t` or it fails with "os error 11"; output contains ANSI escapes. `wallet init` waits for a mnemonic on stdin, so pipe a newline. Use `scripts/zdt.sh` / `scripts/zdt.ps1`.
 - **Git Bash + Docker**: set `MSYS_NO_PATHCONV=1` or container paths like `/wallets/user` get mangled.
 - **Faucet**: `npx zcash-faucet` needs Node ≥ 24.7 (dev box has 22.20), so run `docker run --rm node:24-slim npx -y zcash-faucet@1.2.1 <utest1…>`. 0.1 TAZ per 24 h; proof-of-work takes ~4 min.
 - **Memos need `wallet enhance`** (ADR 015): after `sync`, the agent's `list-tx` shows the note but no memo. Loop is `sync` → `enhance` → `list-tx`. Memo lines look like `Memo: Memo::Text("{"v":"PP1",…}")` with raw, unescaped quotes.
 - **Explorer blocks scripts**: `testnet.zcashexplorer.app` answers 403 to curl; screenshots must come from a browser.
-- **Sender change (untested)**: the user wallet holds one note, and each send returns change that needs confirmations before it can be spent (`send --help`: 3 trusted / 10 untrusted). Sends ~6 min apart worked. Back-to-back sends (needed for Phase 4's rejection memos) have not been tried; space them out or split notes first.
+- **Sender change**: each send returns change that needs confirmations before it can be spent. Sends 4 min apart worked every time in Phase 4 (`tests/live/test3_e2e.mjs` spaces them); back-to-back sends are still untried.
 - **Node 22 test runner** doesn't accept a directory: `npm test` uses the glob `"tests/unit/*.test.js"`.
 - **Capturing evidence from PowerShell 5.1 garbles UTF-8** (`₹` becomes `â‚¹`). Capture test output through Git Bash (`npm test --silent > evidence/…`).
-- **Daily caps vs real prices** (ADR 016): the ledger stores real prices (≈ ₹10.6), so 5 purchases need `DAILY_CAP_INR=60` as well as `MAX_PURCHASES_PER_DAY=5`. Every `buy-products` attempt counts, including failed and timed-out ones.
-- **Local `.env` still says `ALLOWED_PRODUCTS=airtel,jio`**: harmless, `policyConfig()` drops Jio. `.env.example` now says `airtel` and adds `ALLOWED_PACKAGES` and `LEDGER_PATH`.
+- **Daily caps vs real prices** (ADR 016): the ledger stores real prices (≈ ₹10.65), so 5 purchases need `DAILY_CAP_INR=60` as well as `MAX_PURCHASES_PER_DAY=5`. Every `buy-products` attempt counts, including failed and timed-out ones.
+- **Local `.env` still says `ALLOWED_PRODUCTS=airtel,jio`**: harmless, `policyConfig()` drops Jio. `.env.example` says `airtel` and adds `ALLOWED_PACKAGES`, `LEDGER_PATH`, `WATCH_FROM_HEIGHT`.
+- **Bash tool + `cat >` without a heredoc hangs** (waits on stdin). Use heredocs or the Write tool.
 
 ## Environment
 
@@ -55,10 +63,11 @@ Windows 11, PowerShell and Git Bash. Node 22.20, npm 10.9. Docker Desktop on WSL
 Local-only state (not in git; a fresh clone must recreate it):
 - `.env`: Bitrefill key, `DEMO_PHONE_E164` (ends in 77), `AGENT_UA`, `INTENT_SECRET` (64 random hex, generated in Phase 2; sender and agent share it on this machine).
 - `wallets/user`, `wallets/agent`: wallet DBs and age keys. User UA is in `evidence/0-wallets.txt`.
+- `state/ledger.json`: see "Local state" above.
 
 ## Open decisions for the user
 
 - **Commit `9f621ac`** ("Add PocketPilot planning scaffold") is dated 2026-11-03 15:31 IST, before the 11:00 IST Nov 4 start, and is pushed. Options: ask an organizer whether pre-hack planning docs are acceptable, or rebuild history in a fresh repo with real (current) timestamps and a message saying the docs were prepared beforehand. The agent declined to backdate or forward-date commit timestamps.
-- Confirm the `DEMO_PHONE_E164` number is an Airtel prepaid line (no MCP tool checks the operator).
-- Optional: install the Noir Wallet testnet extension (Phase 0.6, bonus prep).
-- Take the Phase 2 explorer screenshot → `evidence/2-explorer.png`, then approve merging `phase-2`.
+- The `DEMO_PHONE_E164` line received two delivered Airtel top-ups today, which settles the "is it Airtel prepaid" question in practice.
+- Optional: install the Noir Wallet testnet extension (Phase 0.6, bonus prep for Phase 6).
+- Browser screenshot(s) for `evidence/2-explorer.png` (and ideally one of the Phase 4 txid).

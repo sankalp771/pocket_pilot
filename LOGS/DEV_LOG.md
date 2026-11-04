@@ -15,22 +15,23 @@ Rules: no schedule, no estimates, no "in progress". A line is added only when th
 - [x] Phase 2 PP1 schema, HMAC tag, devtool wrapper, list-tx parser; 25 unit tests pass, parser tested against real captured output — evidence/2-unit-tests.txt, tests/fixtures/list-tx*.txt
 - [x] Phase 2 gate: PP1 memo round-trip on public testnet, txid ed33c8ad…17bb, decoded 33.6 s after broadcast, auth valid (branch `phase-2`) — evidence/2-txid.txt
 - [x] Phase 2 finding: recipient `list-tx` shows no memo until `wallet enhance` runs (first send 18153491…e808 showed "0 memos" after sync) — tests/fixtures/list-tx-unenhanced.txt
-- [x] Phase 3 gate: pure `src/policy/guardrails.js` + atomic `src/policy/ledger.js` + `policyConfig()`; `npm test` 74 pass (28 new: every rejection code, order, replay, restart, crash-mid-purchase) (branch `phase-3`) — evidence/3-unit-tests.txt
+- [x] Phase 3 gate: pure `src/policy/guardrails.js` + atomic `src/policy/ledger.js` + `policyConfig()`; `npm test` 74 pass when built, 79 after the Phase 1 forward merge (28 new: every rejection code, order, replay, restart, crash-mid-purchase) (branch `phase-3`) — evidence/3-unit-tests.txt
 - [x] Bitrefill account funded by the user: USD 25.00 on the balance; dry run shows ₹10.65 payable from USD — evidence/0-bitrefill-balance.txt, evidence/1-dry-run.txt
 - [x] Phase 1 gate: real ₹10 Airtel top-up through the hosted MCP, invoice `c9e16be2-a031-46d6-80da-016427581a28`, balance payment confirmed in 1.5 s, order `delivered` in 19 s (purchase 1 of 5) — evidence/1-invoice-error.txt (buy-products reply), evidence/1-invoice.txt (read-back, `invoice_status: complete`)
 - [x] Phase 1 finding: the live `buy-products` reply is `{ response: { invoice_id, … }, agent_instructions }` and `get-invoice-by-id` reports `invoice_status`, not `status`; the first run therefore ended `NO_INVOICE_ID` after paying. Not retried (ADR 014). `fulfil.js` now unwraps `response`, reads `invoice_status`, and redacts `payment_link` / `checkout_url` / `access_link` (they carry access fragments); 26 unit tests pin the real shapes — evidence/1-unit-tests.txt, tests/fixtures/buy-products.json, tests/fixtures/invoice-complete.json
 - [x] `phase-1` merged into `main` (`a2976bf`) after its gate passed — evidence/1-invoice.txt
 - [x] `phase-2` merged into `main` (`5f64d0a`) after its gate passed — evidence/2-txid.txt
-- [x] Phase 4 code: `src/agent/` (watcher, handleIntent, receipt, runtime), `npm start`, `tests/live/test3_e2e.mjs`; old CommonJS `src/agent.js` removed; `npm test` 94 pass (branch `phase-4`) — evidence/4-unit-tests.txt
+- [x] Phase 4 code: `src/agent/` (watcher, handleIntent, receipt, runtime), `npm start`, `tests/live/test3_e2e.mjs`; old CommonJS `src/agent.js` removed; `npm test` 94 pass when built, 99 after the forward merges (branch `phase-4`) — evidence/4-unit-tests.txt
 - [x] Phase 4 gate, unfunded half: three rejection memos sent on testnet and rejected by the running agent with real txids (2216…4c05 OVER_PER_PURCHASE, 24ab…d3a5 UNKNOWN_ALIAS, c93d…81df BAD_AUTH), Bitrefill never called; fresh `agent --once` skipped all three — evidence/4-rejections.txt
 - [x] Phase 4 finding: the agent wallet already held the Phase 2 memo (authenticated, `pv:"10"`), so a first run would have bought ₹10; the ledger now records `watchFromHeight` on first run (ADR 017) and the run above shows it skipping that memo — evidence/4-rejections.txt
+- [x] Phase 4 gate, funded half: memo txid 699da94e…8d8f sent on testnet, detected by the agent, `ALLOWED`, bought ₹10.65 (invoice ccdd51a2…38f0, `complete`, `delivered`), receipt links txid ↔ invoice, fresh process replayed nothing (purchase 2 of 5; `npm test` 99 pass after the forward merges) — evidence/4-e2e.txt, evidence/receipts/699da94e…8d8f.json, evidence/4-unit-tests.txt
 
 ## Not done (everything else)
 See docs/PLAN.md §6 for the phase list. Items move up only with evidence.
 
 Branches (ADR 013): one per phase, **stacked** (`main` → `phase-1` → `phase-2` → `phase-3` → `phase-4`), merged into `main` in order after each gate passes.
 - `phase-1`, `phase-2`, `phase-3`: **gates passed**, merged into `main` (`a2976bf`, `5f64d0a`, `13d57c5`). evidence/2-explorer.png is the user's browser screenshot and stays open.
-- `phase-4` (on top of `phase-3`): rejections + restart **proven on-chain** (evidence/4-rejections.txt); the paired purchase is its last gate step (docs/BITREFILL_CREDITS.md Phase 4).
+- `phase-4` (on top of `phase-3`): **gate passed** (evidence/4-e2e.txt, evidence/4-rejections.txt). Merges into `main` next.
 
 Leftovers:
 - [x] Bitrefill balance > 0: USD 25.00, not refillable (spend rule in CLAUDE.md) — evidence/0-bitrefill-balance.txt

@@ -2,7 +2,7 @@
 
 Status key used across this repo: **[PLANNED]** = not started, **[BUILT]** = code exists and runs, **[VERIFIED]** = evidence file exists in `evidence/` and a row exists in `EVIDENCE.md`. Nothing may be called done without **[VERIFIED]**.
 
-Current overall status: Phases 0, 1, 2 and 3 **[VERIFIED]** and merged; Phase 4 **[BUILT]** on `phase-4` (rejections + restart proven on-chain, the paired purchase is the last funded step); Phases 5–9 **[PLANNED]**. A real testnet txid with a PP1 memo exists (`evidence/2-txid.txt`) and a real Bitrefill invoice `complete` exists (`c9e16be2…1a28`, `evidence/1-invoice.txt`); the paired txid ↔ invoice link is Phase 4's gate. Per-phase status lines are in §6; `docs/EVIDENCE.md` is the source of truth.
+Current overall status: Phases 0–4 **[VERIFIED]**; Phases 5–9 **[PLANNED]**. The loop works end to end on real rails: PP1 memo txid `699da94e…8d8f` on the public testnet → agent → Bitrefill invoice `ccdd51a2…38f0` `complete`, linked in `evidence/receipts/699da94e…8d8f.json` (`evidence/4-e2e.txt`). Three rejections proven on-chain (`evidence/4-rejections.txt`). Purchases used: 2 of 5. Per-phase status lines are in §6; `docs/EVIDENCE.md` is the source of truth.
 
 ---
 
@@ -156,7 +156,7 @@ Each phase ends with a gate and named evidence files. Phases are ordered by risk
 - `watcher.js`, `handleIntent.js`, `receipt.js`.
 - `tests/live/test3_e2e.mjs`: (a) real memo → real purchase → receipt links txid↔invoice; (b) three cheap rejection memos (over-cap `pv:"500"`, unknown alias, bad auth); (c) restart → replay skipped → `evidence/4-e2e.txt`, `evidence/4-rejections.txt`, `evidence/receipts/*.json`.
 **Gate:** one paired (txid, invoice id) + three on-chain rejections.
-**Status: [BUILT] on branch `phase-4`; rejections + restart PASSED unfunded** (`evidence/4-rejections.txt`: txids 2216…4c05 `OVER_PER_PURCHASE`, 24ab…d3a5 `UNKNOWN_ALIAS`, c93d…81df `BAD_AUTH`; fresh process skipped all three). `npm test` 94 pass (`evidence/4-unit-tests.txt`). Outstanding: the paired purchase, `LIVE=1 npm run test:e2e:paired` (funded step, `docs/BITREFILL_CREDITS.md`). Old CommonJS `src/agent.js` removed; first-run `watchFromHeight` baseline added (ADR 017).
+**Status: gate PASSED on branch `phase-4`.** Paired: memo txid `699da94e…8d8f` → agent bought ₹10.65 → invoice `ccdd51a2-1d65-46ed-811b-81cb478638f0` `complete`, order `delivered`, receipt `evidence/receipts/699da94e…8d8f.json` (`evidence/4-e2e.txt`, purchase 2 of 5). Rejections: txids 2216…4c05 `OVER_PER_PURCHASE`, 24ab…d3a5 `UNKNOWN_ALIAS`, c93d…81df `BAD_AUTH`, Bitrefill never called; a fresh process replayed none of the four txids (`evidence/4-rejections.txt`). `npm test` 99 pass (`evidence/4-unit-tests.txt`). Old CommonJS `src/agent.js` removed; first-run `watchFromHeight` baseline added (ADR 017).
 
 ### Phase 5 — Easy
 - `setup.mjs`, `doctor.mjs`, `npm run demo`, `docs/DEMO_SCRIPT.md`.

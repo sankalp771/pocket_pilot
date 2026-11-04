@@ -18,7 +18,7 @@ Status key: **[PLANNED]** = commands not built yet, **[BUILT]** = commands exist
 | 1 Bitrefill rail | `phase-1`, merged | **Yes** | 1 (spent) | [VERIFIED]: invoice `c9e16be2…1a28` complete |
 | 2 Zcash rail | `phase-2` (on `phase-1`) | No (testnet TAZ only) | 0 | [VERIFIED] (explorer PNG pending) |
 | 3 Policy engine | `phase-3` (on `phase-2`) | No (offline) | 0 | [VERIFIED] |
-| 4 Connected agent | `phase-4` (on `phase-3`) | **Yes** (paired purchase only) | 1 | [BUILT]; rejections + restart [VERIFIED] unfunded |
+| 4 Connected agent | `phase-4` (on `phase-3`) | **Yes** (paired purchase only) | 1 (spent) | [VERIFIED]: invoice `ccdd51a2…38f0` complete, linked to txid `699da94e…8d8f` |
 | 5 Easy (setup/doctor/demo) | not created | No for the gate; `doctor` shows the balance | 0 | [PLANNED] |
 | 6 Bitrefill breadth + Noir bonus | not created | No | 0 | [PLANNED] |
 | 7 Continuing + Needed | not created | No | 0 | [PLANNED] |
@@ -84,14 +84,16 @@ LIVE=1 npm run test:live:memo             # → evidence/2-txid.txt
 ### Phase 3: no credits needed [VERIFIED on `phase-3`]
 Gate: `npm test` green, all offline. No Bitrefill call, no TAZ, no funded step. Re-run on any branch:
 ```bash
-npm test                                  # → evidence/3-unit-tests.txt (74 pass when captured)
+npm test                                  # → evidence/3-unit-tests.txt (79 pass when last captured)
 ```
 It merges into `main` right after `phase-2`, so in practice it waits on the Phase 1 funded steps (and the Phase 2 explorer PNG), not on anything of its own.
 
 What it changes for the funded phases: the guardrails count every `buy-products` attempt against the caps (including timed-out and failed invoices; ADR 016) and use the IST calendar day. Defaults allow **3 purchases and ₹50 per day**. At ≈ ₹10.6 per top-up, 5 purchases cost ≈ ₹53, so purchases 4–5 need **both** `MAX_PURCHASES_PER_DAY=5` and `DAILY_CAP_INR=60` (see the reserve section). Phase 1's live test calls `fulfil` directly and does not go through the guardrails.
 
-### Phase 4: needs credits, purchase 2 of 5 [BUILT on `phase-4`; rejections + restart VERIFIED unfunded]
+### Phase 4: needs credits, purchase 2 of 5 [VERIFIED on `phase-4`]
 Gate: one paired (txid, invoice id) receipt + three on-chain rejections + replay-safe restart.
+
+**Done 2026-11-04**: `LIVE=1 npm run test:e2e:paired` ran once. Preflight dry run passed, memo txid `699da94e77a47b53a2ef29a8f985926778fe64b9fd2568d79c8145da3d358d8f` was sent, the agent decided `ALLOWED`, bought ₹10.65 (invoice `ccdd51a2-1d65-46ed-811b-81cb478638f0`, `unpaid` → `payment_confirmed` → `complete` within the 60 s poll, order `delivered`) and wrote `evidence/receipts/699da94e…8d8f.json`; a fresh `agent --once` skipped the txid (`evidence/4-e2e.txt`). The test now refuses to run again while `evidence/4-e2e.txt` exists. Purchases used after this phase: **2 of 5** (balance ≈ USD 24.78).
 
 Already done without credits (`evidence/4-rejections.txt`): the three rejection memos (over-cap, unknown alias, bad auth) were sent on testnet, rejected by the agent with their real txids, and a fresh `node src/cli/agent.js --once` skipped all three. The ledger `state/ledger.json` now holds those decisions and the agent's `watchFromHeight` baseline; keep it (deleting it would make the agent re-decide those txids).
 

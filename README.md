@@ -2,7 +2,7 @@
 
 > Free Society Hackathon (Zcash + Bitrefill), Mumbai. Tracks: Privacy (Zcash) + Agentic Commerce (Bitrefill).
 
-**Status:** Phase 0 is [VERIFIED]. Phase 1 (Bitrefill rail) is [VERIFIED] and merged: one real ₹10 Airtel top-up was bought through the hosted MCP from the account balance and delivered (invoice `c9e16be2-a031-46d6-80da-016427581a28`, [evidence/1-invoice.txt](evidence/1-invoice.txt)). Phase 2 (Zcash rail) is [VERIFIED] and merged: a signed PP1 memo has round-tripped on the public testnet (`npm run send-intent`, `LIVE=1 npm run test:live:memo`). Phase 3 (offline policy engine: guardrails + ledger) is [VERIFIED] and merged. Phase 4 (connected agent) is [BUILT] on `phase-4`: three rejection memos were refused on-chain by the running agent and a restart replayed nothing ([evidence/4-rejections.txt](evidence/4-rejections.txt)); the paired memo → purchase → receipt run is its last gate step. Phases 5–8 are [PLANNED]. See [docs/PLAN.md](docs/PLAN.md) for the build plan and [docs/EVIDENCE.md](docs/EVIDENCE.md) for what has actually been verified.
+**Status:** Phase 0 is [VERIFIED]. Phase 1 (Bitrefill rail) is [VERIFIED] and merged: one real ₹10 Airtel top-up was bought through the hosted MCP from the account balance and delivered (invoice `c9e16be2-a031-46d6-80da-016427581a28`, [evidence/1-invoice.txt](evidence/1-invoice.txt)). Phase 2 (Zcash rail) is [VERIFIED] and merged: a signed PP1 memo has round-tripped on the public testnet (`npm run send-intent`, `LIVE=1 npm run test:live:memo`). Phase 3 (offline policy engine: guardrails + ledger) is [VERIFIED] and merged. Phase 4 (connected agent) is [VERIFIED] on `phase-4`: a PP1 memo on the public testnet (txid `699da94e…8d8f`) was detected by the agent, passed the guardrails, and bought a real ₹10 top-up (invoice `ccdd51a2…38f0`, `complete`), linked in [evidence/receipts/699da94e…8d8f.json](evidence/receipts/699da94e77a47b53a2ef29a8f985926778fe64b9fd2568d79c8145da3d358d8f.json); three rejection memos were refused on-chain and a restart replayed nothing ([evidence/4-rejections.txt](evidence/4-rejections.txt)). Phases 5–8 are [PLANNED]. See [docs/PLAN.md](docs/PLAN.md) for the build plan and [docs/EVIDENCE.md](docs/EVIDENCE.md) for what has actually been verified.
 
 ## What it does
 
@@ -18,9 +18,11 @@ Zcash is the private, pre-authorised **command rail**. Bitrefill is the **fulfil
 
 | Item | Value |
 |---|---|
-| Public testnet txid (Ironwood) | `ed33c8ad78d597432f68e7d05d0b2e5ebebb505d2c12842f07a5fd2368fe17bb`: PP1 memo round-trip only, not linked to a purchase ([evidence/2-txid.txt](evidence/2-txid.txt)) |
-| Explorer link | https://testnet.zcashexplorer.app/transactions/ed33c8ad78d597432f68e7d05d0b2e5ebebb505d2c12842f07a5fd2368fe17bb |
-| Bitrefill invoice id (`complete`) | `c9e16be2-a031-46d6-80da-016427581a28`: Airtel India ₹10, paid from balance, order `delivered`; Phase 1 direct purchase, not triggered by a memo ([evidence/1-invoice.txt](evidence/1-invoice.txt)) |
+| Public testnet txid (Ironwood) | `699da94e77a47b53a2ef29a8f985926778fe64b9fd2568d79c8145da3d358d8f`: the PP1 memo that triggered the purchase below ([evidence/4-e2e.txt](evidence/4-e2e.txt)) |
+| Explorer link | https://testnet.zcashexplorer.app/transactions/699da94e77a47b53a2ef29a8f985926778fe64b9fd2568d79c8145da3d358d8f |
+| Bitrefill invoice id (`complete`) | `ccdd51a2-1d65-46ed-811b-81cb478638f0`: Airtel India ₹10 (₹10.65), paid from balance, order `delivered`, bought by the agent for the txid above ([evidence/receipts/699da94e…8d8f.json](evidence/receipts/699da94e77a47b53a2ef29a8f985926778fe64b9fd2568d79c8145da3d358d8f.json)) |
+| Rejections on-chain | `2216…4c05` over-cap, `24ab…d3a5` unknown alias, `c93d…81df` bad auth ([evidence/4-rejections.txt](evidence/4-rejections.txt)) |
+| Earlier rail checks | memo round-trip `ed33c8ad…17bb` ([evidence/2-txid.txt](evidence/2-txid.txt)); direct purchase `c9e16be2…1a28` ([evidence/1-invoice.txt](evidence/1-invoice.txt)) |
 | Demo video | _not yet_ |
 
 ## Quickstart [PLANNED]
