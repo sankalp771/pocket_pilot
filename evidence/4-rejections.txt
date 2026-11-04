@@ -1,0 +1,73 @@
+Phase 4 gate: connected agent on public Zcash testnet (watch → guardrails → fulfil → receipt)
+Captured: 2026-11-04 by tests/live/test3_e2e.mjs
+Mode: rejections-only (no Bitrefill purchase)
+Result: PASS
+
+[agent] first run: acting on memos mined at height 4581317 or later; older memos are ignored
+[e2e] (b) over-cap (pv 500, per-purchase max ₹50): sent 10000 zats, txid 221649117e4e2f190467c08ec149975c3aaae7aed22f7298f73c0037ae424c05
+[agent] skip 181534918ec79f876e0d25934fcedab80c25b96cee99f98c1f8ea2857569e808: mined at 4581198, before watchFromHeight 4581317
+[agent] skip ed33c8ad78d597432f68e7d05d0b2e5ebebb505d2c12842f07a5fd2368fe17bb: mined at 4581208, before watchFromHeight 4581317
+[agent] skip 181534918ec79f876e0d25934fcedab80c25b96cee99f98c1f8ea2857569e808: mined at 4581198, before watchFromHeight 4581317
+[agent] skip ed33c8ad78d597432f68e7d05d0b2e5ebebb505d2c12842f07a5fd2368fe17bb: mined at 4581208, before watchFromHeight 4581317
+[agent] skip 181534918ec79f876e0d25934fcedab80c25b96cee99f98c1f8ea2857569e808: mined at 4581198, before watchFromHeight 4581317
+[agent] skip ed33c8ad78d597432f68e7d05d0b2e5ebebb505d2c12842f07a5fd2368fe17bb: mined at 4581208, before watchFromHeight 4581317
+[agent] skip 181534918ec79f876e0d25934fcedab80c25b96cee99f98c1f8ea2857569e808: mined at 4581198, before watchFromHeight 4581317
+[agent] skip ed33c8ad78d597432f68e7d05d0b2e5ebebb505d2c12842f07a5fd2368fe17bb: mined at 4581208, before watchFromHeight 4581317
+[agent] 221649117e4e2f190467c08ec149975c3aaae7aed22f7298f73c0037ae424c05 rejected: OVER_PER_PURCHASE: ₹500 exceeds the per-purchase max ₹50
+[e2e] (b) PASS: over-cap (pv 500, per-purchase max ₹50) → OVER_PER_PURCHASE, txid 221649117e4e2f190467c08ec149975c3aaae7aed22f7298f73c0037ae424c05
+[e2e] waiting 4 min so the previous change can be spent
+[e2e] (b) unknown alias (family_9): sent 10000 zats, txid 24ab6231f0c3d1c173a97ce91f4c64ac3d5abcc84def42a2f6700e63eac4d3a5
+[agent] skip 181534918ec79f876e0d25934fcedab80c25b96cee99f98c1f8ea2857569e808: mined at 4581198, before watchFromHeight 4581317
+[agent] skip ed33c8ad78d597432f68e7d05d0b2e5ebebb505d2c12842f07a5fd2368fe17bb: mined at 4581208, before watchFromHeight 4581317
+[agent] skip 221649117e4e2f190467c08ec149975c3aaae7aed22f7298f73c0037ae424c05: already in ledger (replay)
+[agent] skip 181534918ec79f876e0d25934fcedab80c25b96cee99f98c1f8ea2857569e808: mined at 4581198, before watchFromHeight 4581317
+[agent] skip ed33c8ad78d597432f68e7d05d0b2e5ebebb505d2c12842f07a5fd2368fe17bb: mined at 4581208, before watchFromHeight 4581317
+[agent] skip 221649117e4e2f190467c08ec149975c3aaae7aed22f7298f73c0037ae424c05: already in ledger (replay)
+[agent] skip 181534918ec79f876e0d25934fcedab80c25b96cee99f98c1f8ea2857569e808: mined at 4581198, before watchFromHeight 4581317
+[agent] skip ed33c8ad78d597432f68e7d05d0b2e5ebebb505d2c12842f07a5fd2368fe17bb: mined at 4581208, before watchFromHeight 4581317
+[agent] skip 221649117e4e2f190467c08ec149975c3aaae7aed22f7298f73c0037ae424c05: already in ledger (replay)
+[agent] skip 181534918ec79f876e0d25934fcedab80c25b96cee99f98c1f8ea2857569e808: mined at 4581198, before watchFromHeight 4581317
+[agent] skip ed33c8ad78d597432f68e7d05d0b2e5ebebb505d2c12842f07a5fd2368fe17bb: mined at 4581208, before watchFromHeight 4581317
+[agent] skip 221649117e4e2f190467c08ec149975c3aaae7aed22f7298f73c0037ae424c05: already in ledger (replay)
+[agent] 24ab6231f0c3d1c173a97ce91f4c64ac3d5abcc84def42a2f6700e63eac4d3a5 rejected: UNKNOWN_ALIAS: alias "family_9" is not in the local registry
+[e2e] (b) PASS: unknown alias (family_9) → UNKNOWN_ALIAS, txid 24ab6231f0c3d1c173a97ce91f4c64ac3d5abcc84def42a2f6700e63eac4d3a5
+[e2e] waiting 4 min so the previous change can be spent
+[e2e] (b) bad auth tag: sent 10000 zats, txid c93d361d7291ddf313058b81ac9446e9edeb8dc9200663da69d4530027e381df
+[agent] skip 181534918ec79f876e0d25934fcedab80c25b96cee99f98c1f8ea2857569e808: mined at 4581198, before watchFromHeight 4581317
+[agent] skip ed33c8ad78d597432f68e7d05d0b2e5ebebb505d2c12842f07a5fd2368fe17bb: mined at 4581208, before watchFromHeight 4581317
+[agent] skip 221649117e4e2f190467c08ec149975c3aaae7aed22f7298f73c0037ae424c05: already in ledger (replay)
+[agent] skip 24ab6231f0c3d1c173a97ce91f4c64ac3d5abcc84def42a2f6700e63eac4d3a5: already in ledger (replay)
+[agent] skip 181534918ec79f876e0d25934fcedab80c25b96cee99f98c1f8ea2857569e808: mined at 4581198, before watchFromHeight 4581317
+[agent] skip ed33c8ad78d597432f68e7d05d0b2e5ebebb505d2c12842f07a5fd2368fe17bb: mined at 4581208, before watchFromHeight 4581317
+[agent] skip 221649117e4e2f190467c08ec149975c3aaae7aed22f7298f73c0037ae424c05: already in ledger (replay)
+[agent] skip 24ab6231f0c3d1c173a97ce91f4c64ac3d5abcc84def42a2f6700e63eac4d3a5: already in ledger (replay)
+[agent] skip 181534918ec79f876e0d25934fcedab80c25b96cee99f98c1f8ea2857569e808: mined at 4581198, before watchFromHeight 4581317
+[agent] skip ed33c8ad78d597432f68e7d05d0b2e5ebebb505d2c12842f07a5fd2368fe17bb: mined at 4581208, before watchFromHeight 4581317
+[agent] skip 221649117e4e2f190467c08ec149975c3aaae7aed22f7298f73c0037ae424c05: already in ledger (replay)
+[agent] skip 24ab6231f0c3d1c173a97ce91f4c64ac3d5abcc84def42a2f6700e63eac4d3a5: already in ledger (replay)
+[agent] c93d361d7291ddf313058b81ac9446e9edeb8dc9200663da69d4530027e381df rejected: BAD_AUTH: auth tag does not match INTENT_SECRET
+[e2e] (b) PASS: bad auth tag → BAD_AUTH, txid c93d361d7291ddf313058b81ac9446e9edeb8dc9200663da69d4530027e381df
+[e2e] (c) PASS: restart skipped 3 of 3 txids, ledger unchanged
+
+On-chain rejections (gate b):
+  over-cap (pv 500, per-purchase max ₹50)
+    txid: 221649117e4e2f190467c08ec149975c3aaae7aed22f7298f73c0037ae424c05
+    explorer: https://testnet.zcashexplorer.app/transactions/221649117e4e2f190467c08ec149975c3aaae7aed22f7298f73c0037ae424c05
+    decision: OVER_PER_PURCHASE
+    memo: {"v":"PP1","p":"airtel","pv":"500","to":"family_1","n":1793777723,"a":"24fa2c295895cced"}
+  unknown alias (family_9)
+    txid: 24ab6231f0c3d1c173a97ce91f4c64ac3d5abcc84def42a2f6700e63eac4d3a5
+    explorer: https://testnet.zcashexplorer.app/transactions/24ab6231f0c3d1c173a97ce91f4c64ac3d5abcc84def42a2f6700e63eac4d3a5
+    decision: UNKNOWN_ALIAS
+    memo: {"v":"PP1","p":"airtel","pv":"10","to":"family_9","n":1793777724,"a":"4196c1ed8fe3df16"}
+  bad auth tag
+    txid: c93d361d7291ddf313058b81ac9446e9edeb8dc9200663da69d4530027e381df
+    explorer: https://testnet.zcashexplorer.app/transactions/c93d361d7291ddf313058b81ac9446e9edeb8dc9200663da69d4530027e381df
+    decision: BAD_AUTH
+    memo: {"v":"PP1","p":"airtel","pv":"10","to":"family_1","n":1793777725,"a":"39c4d1c1d908d92e"}
+
+Restart replay (gate c): node src/cli/agent.js --once, fresh process
+  exit code 0; replayed 3 of 3 txids; decisions 3 → 3; purchases 0 → 0
+  [agent] skip 221649117e4e2f190467c08ec149975c3aaae7aed22f7298f73c0037ae424c05: already in ledger (replay)
+  [agent] skip 24ab6231f0c3d1c173a97ce91f4c64ac3d5abcc84def42a2f6700e63eac4d3a5: already in ledger (replay)
+  [agent] skip c93d361d7291ddf313058b81ac9446e9edeb8dc9200663da69d4530027e381df: already in ledger (replay)

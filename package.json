@@ -12,6 +12,10 @@
     "bitrefill:dry-run": "node tests/live/test1_bitrefill.mjs --dry-run",
     "send-intent": "node src/cli/send-intent.js",
     "test:live:memo": "node tests/live/test2_memo.mjs",
+    "start": "node src/cli/agent.js",
+    "test:e2e": "node tests/live/test3_e2e.mjs",
+    "test:e2e:rejections": "node tests/live/test3_e2e.mjs --rejections-only",
+    "test:e2e:paired": "node tests/live/test3_e2e.mjs --paired-only",
     "mcp:dump": "node scripts/mcp-dump-tools.mjs"
   },
   "keywords": [

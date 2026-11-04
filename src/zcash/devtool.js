@@ -64,6 +64,17 @@ export function listTxRaw(which, cfg = zcashConfig()) {
   return run(["wallet", "-w", walletDir(which, cfg), "list-tx"], { cfg });
 }
 
+// Chain tip as the wallet last synced it (`wallet get-info` prints one JSON line).
+export async function chainTipHeight(which, cfg = zcashConfig()) {
+  return parseChainTip(await run(["wallet", "-w", walletDir(which, cfg), "get-info"], { cfg }));
+}
+
+export function parseChainTip(output) {
+  const height = output.match(/"chain_tip_height":\s*(\d+)/)?.[1];
+  if (!height) throw new Error(`get-info printed no chain_tip_height:\n${output.slice(-500)}`);
+  return Number(height);
+}
+
 export async function send({ from = "user", address, valueZats, memo }, cfg = zcashConfig()) {
   if (!address?.startsWith("utest1")) throw new Error("send: address must be a testnet unified address (utest1...)");
   if (!Number.isSafeInteger(valueZats) || valueZats <= 0) throw new Error("send: valueZats must be a positive integer");

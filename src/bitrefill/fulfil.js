@@ -132,39 +132,46 @@ export async function fulfil({
     return { ...result, dryRun: true, order: redact(order, refillInput), raw: redact(raw, refillInput) };
   }
 
-  log(`buy-products: ${found.slug} "${packageValue}" → ${result.phoneMasked}`);
-  raw.buy = await client.callTool("buy-products", order);
-  const invoiceId = raw.buy?.invoice_id ?? raw.buy?.id ?? raw.buy?.invoice?.id;
-  if (!invoiceId) {
-    throw new FulfilError("NO_INVOICE_ID", "buy-products returned no invoice_id.", { raw: redact(raw, refillInput) });
-  }
-  log(`invoice ${invoiceId} created; polling every ${pollIntervalMs / 1000}s for up to ${pollTimeoutMs / 1000}s`);
-
-  const deadline = now() + pollTimeoutMs;
-  let invoice;
-  for (;;) {
-    raw.invoice = await client.callTool("get-invoice-by-id", { invoice_id: invoiceId });
-    invoice = invoiceOf(raw.invoice);
-    log(`invoice ${invoiceId}: ${invoice?.status}`);
-    if (invoice?.status === INVOICE_COMPLETE) break;
-    if (INVOICE_FAILED.has(invoice?.status)) {
-      throw new FulfilError("INVOICE_FAILED", `Invoice ${invoiceId} ended as ${invoice.status}.`, { invoiceId, raw: redact(raw, refillInput) });
+  // From here on buy-products may have been sent. Every error carries the quoted price, so the
+  // caller can count a bought-but-unfinished attempt at its real cost (ADR 016).
+  try {
+    log(`buy-products: ${found.slug} "${packageValue}" → ${result.phoneMasked}`);
+    raw.buy = await client.callTool("buy-products", order);
+    const invoiceId = raw.buy?.invoice_id ?? raw.buy?.id ?? raw.buy?.invoice?.id;
+    if (!invoiceId) {
+      throw new FulfilError("NO_INVOICE_ID", "buy-products returned no invoice_id.", { raw: redact(raw, refillInput) });
     }
-    if (now() + pollIntervalMs > deadline) {
-      throw new FulfilError(
-        "POLL_TIMEOUT",
-        `Invoice ${invoiceId} still "${invoice?.status}" after ${pollTimeoutMs / 1000}s. Do not buy again; re-check with get-invoice-by-id.`,
-        { invoiceId, raw: redact(raw, refillInput) },
-      );
-    }
-    await sleep(pollIntervalMs);
-  }
+    log(`invoice ${invoiceId} created; polling every ${pollIntervalMs / 1000}s for up to ${pollTimeoutMs / 1000}s`);
 
-  return {
-    ...result,
-    invoiceId,
-    invoiceStatus: invoice.status,
-    orderStatus: invoice.orders?.[0]?.status ?? null,
-    raw: redact(raw, refillInput),
-  };
+    const deadline = now() + pollTimeoutMs;
+    let invoice;
+    for (;;) {
+      raw.invoice = await client.callTool("get-invoice-by-id", { invoice_id: invoiceId });
+      invoice = invoiceOf(raw.invoice);
+      log(`invoice ${invoiceId}: ${invoice?.status}`);
+      if (invoice?.status === INVOICE_COMPLETE) break;
+      if (INVOICE_FAILED.has(invoice?.status)) {
+        throw new FulfilError("INVOICE_FAILED", `Invoice ${invoiceId} ended as ${invoice.status}.`, { invoiceId, raw: redact(raw, refillInput) });
+      }
+      if (now() + pollIntervalMs > deadline) {
+        throw new FulfilError(
+          "POLL_TIMEOUT",
+          `Invoice ${invoiceId} still "${invoice?.status}" after ${pollTimeoutMs / 1000}s. Do not buy again; re-check with get-invoice-by-id.`,
+          { invoiceId, raw: redact(raw, refillInput) },
+        );
+      }
+      await sleep(pollIntervalMs);
+    }
+
+    return {
+      ...result,
+      invoiceId,
+      invoiceStatus: invoice.status,
+      orderStatus: invoice.orders?.[0]?.status ?? null,
+      raw: redact(raw, refillInput),
+    };
+  } catch (err) {
+    err.priceInr ??= priceInr;
+    throw err;
+  }
 }

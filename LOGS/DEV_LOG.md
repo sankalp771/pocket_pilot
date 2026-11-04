@@ -16,6 +16,9 @@ Rules: no schedule, no estimates, no "in progress". A line is added only when th
 - [x] Phase 2 gate: PP1 memo round-trip on public testnet, txid ed33c8ad…17bb, decoded 33.6 s after broadcast, auth valid (branch `phase-2`) — evidence/2-txid.txt
 - [x] Phase 2 finding: recipient `list-tx` shows no memo until `wallet enhance` runs (first send 18153491…e808 showed "0 memos" after sync) — tests/fixtures/list-tx-unenhanced.txt
 - [x] Phase 3 gate: pure `src/policy/guardrails.js` + atomic `src/policy/ledger.js` + `policyConfig()`; `npm test` 74 pass (28 new: every rejection code, order, replay, restart, crash-mid-purchase) (branch `phase-3`) — evidence/3-unit-tests.txt
+- [x] Phase 4 code: `src/agent/` (watcher, handleIntent, receipt, runtime), `npm start`, `tests/live/test3_e2e.mjs`; old CommonJS `src/agent.js` removed; `npm test` 94 pass (branch `phase-4`) — evidence/4-unit-tests.txt
+- [x] Phase 4 gate, unfunded half: three rejection memos sent on testnet and rejected by the running agent with real txids (2216…4c05 OVER_PER_PURCHASE, 24ab…d3a5 UNKNOWN_ALIAS, c93d…81df BAD_AUTH), Bitrefill never called; fresh `agent --once` skipped all three — evidence/4-rejections.txt
+- [x] Phase 4 finding: the agent wallet already held the Phase 2 memo (authenticated, `pv:"10"`), so a first run would have bought ₹10; the ledger now records `watchFromHeight` on first run (ADR 017) and the run above shows it skipping that memo — evidence/4-rejections.txt
 
 ## Not done (everything else)
 See docs/PLAN.md §6 for the phase list. Items move up only with evidence.

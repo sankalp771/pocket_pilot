@@ -18,7 +18,7 @@ Status key: **[PLANNED]** = commands not built yet, **[BUILT]** = commands exist
 | 1 Bitrefill rail | `phase-1` | **Yes** | 1 | [BUILT], waiting on funding |
 | 2 Zcash rail | `phase-2` (on `phase-1`) | No (testnet TAZ only) | 0 | [VERIFIED] (explorer PNG pending) |
 | 3 Policy engine | `phase-3` (on `phase-2`) | No (offline) | 0 | [VERIFIED] |
-| 4 Connected agent | not created | **Yes** | 1 | [PLANNED] |
+| 4 Connected agent | `phase-4` (on `phase-3`) | **Yes** (paired purchase only) | 1 | [BUILT]; rejections + restart [VERIFIED] unfunded |
 | 5 Easy (setup/doctor/demo) | not created | No for the gate; `doctor` shows the balance | 0 | [PLANNED] |
 | 6 Bitrefill breadth + Noir bonus | not created | No | 0 | [PLANNED] |
 | 7 Continuing + Needed | not created | No | 0 | [PLANNED] |
@@ -27,6 +27,8 @@ Status key: **[PLANNED]** = commands not built yet, **[BUILT]** = commands exist
 | Reserve + live stage demo | — | **Yes** | 2 | — |
 
 Total: 5 real purchases, matching the 5 phone top-ups per account per day limit (ADR 011). Code defaults are `MAX_PURCHASES_PER_DAY=3` and `DAILY_CAP_INR=50`; raise them to 5 and 60 only on demo day.
+
+**The balance is not refillable** (funded once with USD 25 on 2026-11-04; `evidence/0-bitrefill-balance.txt`). So the rule in `CLAUDE.md` applies: one purchase per gate that needs one, a read-only dry run before each, never a second purchase for a gate whose evidence file exists. At ≈ ₹10.6 (≈ $0.13) per top-up the balance covers far more than 5, but the 5/day limit and the "no re-runs" rule are what keep the count at 5.
 
 ---
 
@@ -86,12 +88,23 @@ It merges into `main` right after `phase-2`, so in practice it waits on the Phas
 
 What it changes for the funded phases: the guardrails count every `buy-products` attempt against the caps (including timed-out and failed invoices; ADR 016) and use the IST calendar day. Defaults allow **3 purchases and ₹50 per day**. At ≈ ₹10.6 per top-up, 5 purchases cost ≈ ₹53, so purchases 4–5 need **both** `MAX_PURCHASES_PER_DAY=5` and `DAILY_CAP_INR=60` (see the reserve section). Phase 1's live test calls `fulfil` directly and does not go through the guardrails.
 
-### Phase 4: needs credits, purchase 2 of 5 [PLANNED]
+### Phase 4: needs credits, purchase 2 of 5 [BUILT on `phase-4`; rejections + restart VERIFIED unfunded]
 Gate: one paired (txid, invoice id) receipt + three on-chain rejections + replay-safe restart.
-Needs Phases 1–3 merged, a funded balance, and TAZ for 4 sends (1 real intent + 3 rejection memos; the rejections never reach Bitrefill).
-Planned command: `LIVE=1 npm run test:e2e` → `evidence/4-e2e.txt`, `evidence/4-rejections.txt`, `evidence/receipts/<txid>.json`.
-The guardrails and ledger it uses are done (Phase 3): call `evaluate`, save the decision (which marks the purchase `pending`) **before** `buy-products`, pass `decision.maxInr` to `fulfil`, then `settlePurchase` with the real price.
-Build-without-credits path: build and unit-test the watcher, receipt and rejections; the rejection memos can be proven on-chain unfunded. Only the paired purchase waits for funding. **Update this section with exact commands when Phase 4 is built.**
+
+Already done without credits (`evidence/4-rejections.txt`): the three rejection memos (over-cap, unknown alias, bad auth) were sent on testnet, rejected by the agent with their real txids, and a fresh `node src/cli/agent.js --once` skipped all three. The ledger `state/ledger.json` now holds those decisions and the agent's `watchFromHeight` baseline; keep it (deleting it would make the agent re-decide those txids).
+
+Funded step, one purchase, in this order:
+```bash
+git checkout phase-4                       # after phase-1 … phase-3 are merged forward into it
+npm test                                   # offline, must be green
+node scripts/mcp-call.mjs get-balances --out evidence/0-bitrefill-balance.txt   # read-only
+LIVE=1 npm run test:e2e:paired             # dry-run preflight (buys nothing) → one PP1 memo on testnet →
+                                           # the agent buys ₹10 → evidence/4-e2e.txt + evidence/receipts/<txid>.json
+```
+- The test refuses to send the paid memo if the read-only preflight finds the balance short, and refuses to run again once `evidence/4-e2e.txt` exists (override `FORCE_PURCHASE=1` spends another purchase; don't).
+- `LIVE=1 npm run test:e2e` (full) would redo the three rejections and the purchase in one run: 4 sends, ~20 min, same single purchase. Use `test:e2e:paired` when `4-rejections.txt` already exists.
+- Cross-verify the invoice id printed in `evidence/4-e2e.txt` with `npx -y @bitrefill/cli --json get-invoice-by-id --invoice_id <id>` if you want a second source; it is read-only.
+- Then: mark the Phase 4 rows [VERIFIED] in `docs/EVIDENCE.md`, update `LOGS/DEV_LOG.md`, `docs/PLAN.md` §6 and this table, merge `phase-4` into `main`.
 
 ### Phase 5: no credits needed for the gate [PLANNED]
 Gate: README timed from a fresh clone to the first detected memo (`evidence/5-fresh-clone-timing.txt`). `npm run doctor` reports the Bitrefill balance read-only; an empty balance should show as a warning, not block the timing run. **Update when built.**

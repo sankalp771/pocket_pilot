@@ -1,5 +1,5 @@
 $ mcp get-balances {}
-Captured: 2026-11-03T10:44:45.352Z
+Captured: 2026-11-04T07:48:54.909Z
 {
   "balances": [
     {
@@ -32,12 +32,12 @@ Captured: 2026-11-03T10:44:45.352Z
     {
       "payment_method": "balance",
       "balance_currency": "USD",
-      "amount": "0.00",
-      "amount_base": 0,
+      "amount": "25.00",
+      "amount_base": 2500,
       "decimals": 2,
       "equivalent_eur": {
-        "amount": "0.00",
-        "amount_base": 0,
+        "amount": "22.25",
+        "amount_base": 2225,
         "decimals": 2,
         "currency": "EUR"
       }
@@ -72,8 +72,8 @@ Captured: 2026-11-03T10:44:45.352Z
       "currency": "EUR",
       "product_id": "bitrefill-deposit-eur",
       "max_amount": {
-        "amount": "1787.83",
-        "amount_base": 178783,
+        "amount": "1780.18",
+        "amount_base": 178018,
         "decimals": 2,
         "currency": "EUR"
       },
@@ -83,8 +83,8 @@ Captured: 2026-11-03T10:44:45.352Z
       "currency": "BTC",
       "product_id": "bitrefill-deposit-btc",
       "max_amount": {
-        "amount": "0.02599417",
-        "amount_base": 2599417,
+        "amount": "0.02561659",
+        "amount_base": 2561659,
         "decimals": 8,
         "currency": "BTC"
       },

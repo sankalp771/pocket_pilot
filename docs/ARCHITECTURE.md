@@ -1,6 +1,6 @@
 # Architecture
 
-Status: target design, verified part by part (`docs/EVIDENCE.md` is the source of truth). [VERIFIED]: PP1 memo round-trip on testnet (§3, Phase 2), guardrails + ledger offline (§4, Phase 3). [BUILT, unfunded]: Bitrefill fulfilment (§5, Phase 1). [PLANNED]: watcher loop, receipt, connected agent (Phase 4).
+Status: target design, verified part by part (`docs/EVIDENCE.md` is the source of truth). [VERIFIED]: PP1 memo round-trip on testnet (§3, Phase 2), guardrails + ledger offline (§4, Phase 3). [BUILT, unfunded]: Bitrefill fulfilment (§5, Phase 1). [BUILT, Phase 4]: watcher, decision handler, receipt and `npm start`; their gate needs the funded purchase and is recorded in `docs/EVIDENCE.md`.
 
 ## 1. Roles
 
@@ -67,9 +67,11 @@ Ledger (`state/ledger.json`, gitignored): `{ version, decisions[{txid, code, atM
 3. `buy-products { cart_items:[{ product_id, package_value: pv, refill_input: phone }], payment_method:"balance" }` → invoice id (balance payments confirm automatically).
 4. `get-invoice-by-id { invoice_id }` every 3 s, up to 60 s, until `status === "complete"`. Top-up orders report `status: delivered` and carry no code.
 
+Every error after step 1 carries the quoted price, so the ledger counts an attempt at its real cost. Settlement (`src/agent/handleIntent.js`) follows ADR 016 and ADR 017: no `buy-products` sent → `not_bought` (cap released); `buy-products` sent and the invoice ended `blocked` / `denied` / `payment_error` → `failed`; `buy-products` sent but no complete invoice → `incomplete`; `complete` → `complete`.
+
 ## 6. Receipt
 
-`evidence/receipts/<txid>.json`: txid, explorer link, invoice id, invoice status, order status, INR amount, remaining daily cap, timestamp. No phone number, no redemption data.
+`evidence/receipts/<txid>.json` (written only for `complete` purchases, by `src/agent/receipt.js`): txid, explorer link, product, package value, alias, nonce, invoice id, invoice status, order status, INR price, masked phone (last 2 digits), remaining daily cap, purchases today, `issuedAt`. No full phone number, no redemption data.
 
 ## 7. Failure modes and defences
 
@@ -79,7 +81,8 @@ Ledger (`state/ledger.json`, gitignored): `{ version, decisions[{txid, code, atM
 | Stranger sends dust with a memo | HMAC auth tag check fails → `BAD_AUTH` |
 | Over-spend (bug, injection, malicious memo) | caps and per-day limits in code; LLM is optional and never in the decision path |
 | Wrong `package_value` string | asserted against `get-product-details` before buying |
-| Invoice stuck below `complete` | poll timeout → receipt marked `INCOMPLETE`, spend still committed to the ledger to avoid double-buy |
+| Invoice stuck below `complete` | poll timeout → purchase `incomplete` in the ledger (no receipt), still counted against the caps to avoid a double-buy; check by hand with `get-invoice-by-id` |
+| Old authenticated memo already in the agent wallet (e.g. Phase 2) | the ledger stores `watchFromHeight` on the first run; memos mined below it are ignored (ADR 017) |
 | MCP rate limit (429) | exponential backoff; 3 s poll interval |
 | Process crash mid-purchase | ledger written before `buy-products` (purchase `pending`); restart skips the txid and still counts the spend (tested offline, Phase 3) |
 | Corrupt ledger file | load throws; the agent refuses to start with an empty ledger |

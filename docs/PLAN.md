@@ -2,7 +2,7 @@
 
 Status key used across this repo: **[PLANNED]** = not started, **[BUILT]** = code exists and runs, **[VERIFIED]** = evidence file exists in `evidence/` and a row exists in `EVIDENCE.md`. Nothing may be called done without **[VERIFIED]**.
 
-Current overall status: Phases 0, 2 and 3 **[VERIFIED]**, Phase 1 **[BUILT]** (unfunded), Phases 4–9 **[PLANNED]**. A real testnet txid with a PP1 memo exists (`evidence/2-txid.txt`); no Bitrefill invoice id exists yet. Per-phase status lines are in §6; `docs/EVIDENCE.md` is the source of truth.
+Current overall status: Phases 0, 2 and 3 **[VERIFIED]**, Phase 1 **[BUILT]** (unfunded), Phase 4 **[BUILT]** (gate partly run, paired purchase waiting on funding), Phases 5–9 **[PLANNED]**. A real testnet txid with a PP1 memo exists (`evidence/2-txid.txt`); no Bitrefill invoice id exists yet. Per-phase status lines are in §6; `docs/EVIDENCE.md` is the source of truth.
 
 ---
 
@@ -98,10 +98,11 @@ src/intent/schema.js         encode/decode/validate PP1
 src/intent/auth.js           HMAC tag
 src/policy/guardrails.js     pure evaluate(ledger, intent, nowMs, cfg) → {allowed, code, reason}
 src/policy/ledger.js         state/ledger.json, atomic write
-src/agent/watcher.js         30 s loop
-src/agent/handleIntent.js
-src/agent/receipt.js
-src/cli/agent.js             npm start / npm run demo
+src/agent/watcher.js         sync → enhance → list-tx; mined text memos, each handled once
+src/agent/handleIntent.js    evaluate → record → fulfil (maxInr) → settle (ADR 017)
+src/agent/receipt.js         evidence/receipts/<txid>.json for complete purchases
+src/agent/runtime.js         createAgent: wiring + watchFromHeight baseline on first run
+src/cli/agent.js             npm start (loop) / --once; npm run demo is Phase 5
 src/cli/send-intent.js
 tests/unit/*.test.js         node:test, offline
 tests/fixtures/list-tx.txt   real captured output
@@ -113,7 +114,7 @@ web/index.html, web/app.js   bonus Noir composer
 docs/                        this plan + corrected docs + EVIDENCE.md + VALIDATION.md + DEMO_SCRIPT.md
 ```
 
-Remove from the old scaffold: `src/agent.py`, `src/guardrails.py` (old fake-settlement story — removed), `src/zcashClient.js` (docker-exec `ths` with a fake fallback txid), `src/zcashWatcher.js` (simulation). Keep the step-by-step console narration style from the old `src/agent.js` (the old `src/guardrails.js` was replaced by `src/policy/` and removed in Phase 3).
+Removed from the old scaffold: `src/agent.py`, `src/guardrails.py` (old fake-settlement story), `src/zcashClient.js` (docker-exec `ths` with a fake fallback txid), `src/zcashWatcher.js` (simulation), `src/guardrails.js` (Phase 3), `src/agent.js` and `src/tests/test3_connected_loop.js` (Phase 4: CommonJS, mock-only).
 
 ---
 
@@ -155,6 +156,7 @@ Each phase ends with a gate and named evidence files. Phases are ordered by risk
 - `watcher.js`, `handleIntent.js`, `receipt.js`.
 - `tests/live/test3_e2e.mjs`: (a) real memo → real purchase → receipt links txid↔invoice; (b) three cheap rejection memos (over-cap `pv:"500"`, unknown alias, bad auth); (c) restart → replay skipped → `evidence/4-e2e.txt`, `evidence/4-rejections.txt`, `evidence/receipts/*.json`.
 **Gate:** one paired (txid, invoice id) + three on-chain rejections.
+**Status: [BUILT] on branch `phase-4`; rejections + restart PASSED unfunded** (`evidence/4-rejections.txt`: txids 2216…4c05 `OVER_PER_PURCHASE`, 24ab…d3a5 `UNKNOWN_ALIAS`, c93d…81df `BAD_AUTH`; fresh process skipped all three). `npm test` 94 pass (`evidence/4-unit-tests.txt`). Outstanding: the paired purchase, `LIVE=1 npm run test:e2e:paired` (funded step, `docs/BITREFILL_CREDITS.md`). Old CommonJS `src/agent.js` removed; first-run `watchFromHeight` baseline added (ADR 017).
 
 ### Phase 5 — Easy
 - `setup.mjs`, `doctor.mjs`, `npm run demo`, `docs/DEMO_SCRIPT.md`.

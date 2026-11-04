@@ -45,12 +45,14 @@ npm test                        # [BUILT] offline unit tests (lint-no-fake [PLAN
 npm run bitrefill:dry-run       # [BUILT] live search + details + balance check; buys nothing
 LIVE=1 npm run test:live:bitrefill   # [BUILT] real ₹10 purchase via hosted MCP (consumes 1 of 5 daily top-ups)
 LIVE=1 npm run test:live:memo   # [VERIFIED] real testnet send + detect (no purchase)
-LIVE=1 npm run test:e2e         # [PLANNED] real memo → real purchase + 3 on-chain rejections + replay-safe restart
+LIVE=1 npm run test:e2e:rejections   # [BUILT] 3 on-chain rejections + replay-safe restart; testnet TAZ only, no purchase
+LIVE=1 npm run test:e2e         # [BUILT] the above + real memo → real purchase (needs a funded balance; refuses to send otherwise)
+npm start                       # [BUILT] connected agent: watches the agent wallet and fulfils allowed memos (--once for one pass)
 ```
 
 ## Guardrails (code, not prompts) [VERIFIED offline, `evidence/3-unit-tests.txt`]
 
-Daily INR cap (default ₹50), per-purchase max (₹50), purchases/day max (3), cooldown (30 s), txid + nonce replay rejection, product/package allow-list (Airtel only), HMAC auth tag on every memo. `src/policy/guardrails.js` is a pure function with a stable code per rejection, meant to run before any Bitrefill call (the agent loop that calls it is Phase 4). Ledger persisted to `state/ledger.json` with atomic writes; it survives restarts and refuses to start empty if the file is corrupt. Order and rules: [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) §4.
+Daily INR cap (default ₹50), per-purchase max (₹50), purchases/day max (3), cooldown (30 s), txid + nonce replay rejection, product/package allow-list (Airtel only), HMAC auth tag on every memo. `src/policy/guardrails.js` is a pure function with a stable code per rejection, and the agent loop in `src/agent/` calls it before any Bitrefill call. Ledger persisted to `state/ledger.json` with atomic writes; it survives restarts and refuses to start empty if the file is corrupt. On its first run the agent records a start height, so old memos in its wallet never trigger a purchase (ADR 017). Order and rules: [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) §4.
 
 ## Docs
 

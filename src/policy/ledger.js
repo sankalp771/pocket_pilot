@@ -8,8 +8,10 @@ import { dirname } from "node:path";
 export const LEDGER_VERSION = 1;
 export const PURCHASE_STATUSES = new Set(["pending", "complete", "incomplete", "failed", "not_bought"]);
 
+// watchFromHeight: the first block the agent acts on. Memos mined below it were sent before the
+// agent first ran (e.g. an old authenticated memo from Phase 2) and must never trigger a purchase.
 export function emptyLedger() {
-  return { version: LEDGER_VERSION, decisions: [], purchases: [] };
+  return { version: LEDGER_VERSION, watchFromHeight: null, decisions: [], purchases: [] };
 }
 
 export function loadLedger(path) {
@@ -25,7 +27,7 @@ export function loadLedger(path) {
   if (data?.version !== LEDGER_VERSION || !Array.isArray(data.decisions) || !Array.isArray(data.purchases)) {
     throw new Error(`Ledger ${path} has an unexpected shape (version ${data?.version}).`);
   }
-  return data;
+  return { watchFromHeight: null, ...data };
 }
 
 export function saveLedger(path, ledger) {
@@ -80,6 +82,12 @@ export function settlePurchase(ledger, txid, { status, invoiceId = null, priceIn
   return { ...ledger, purchases };
 }
 
+// Pure: sets the first block the agent acts on (set once, on the first run).
+export function withWatchFromHeight(ledger, height) {
+  if (!Number.isSafeInteger(height) || height < 0) throw new TypeError(`watchFromHeight must be a block height, got ${height}`);
+  return { ...ledger, watchFromHeight: height };
+}
+
 // Convenience for the agent: every mutation is saved before the in-memory copy changes.
 export function openLedger(path) {
   let data = loadLedger(path);
@@ -90,5 +98,6 @@ export function openLedger(path) {
     hasTxid: (txid) => data.decisions.some((d) => d.txid === txid),
     recordDecision: (args) => apply(recordDecision(data, args)),
     settlePurchase: (txid, result) => apply(settlePurchase(data, txid, result)),
+    setWatchFromHeight: (height) => apply(withWatchFromHeight(data, height)),
   };
 }

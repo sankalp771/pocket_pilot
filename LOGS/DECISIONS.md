@@ -59,3 +59,12 @@ Accepted (Phase 3). Choices PLAN §4 R3 left open, implemented in `src/policy/`:
 - **Face value now, real price later.** `evaluate` checks `pv` as INR (₹10) and returns `maxInr`; `fulfil` (Phase 4) enforces the real quoted price against `maxInr`, and settlement stores the real price, which later caps use.
 - **Alias registry lives in `.env`, not the ledger** (amends ADR 006): `family_1` exists only when `DEMO_PHONE_E164` is set. The ledger stores the alias, never the number.
 - **Corrupt ledger is fatal.** Starting empty would forget past spends and permit a re-buy.
+
+## ADR 017 — Connected agent: first-run baseline and how failures are counted
+Accepted (Phase 4).
+- **Watch baseline.** The first run stores `watchFromHeight` (the chain tip + 1, or `WATCH_FROM_HEIGHT` if set) in the ledger and ignores memos mined below it. Without this the agent wallet's existing Phase 2 memo (authenticated, `pv:"10"`, `family_1`) would buy ₹10 on the first run. The value lives in the ledger, so restarts keep it.
+- **Only mined memos are decided.** An unmined memo waits until it is confirmed.
+- **Failures are counted by whether `buy-products` was sent.** Before it: `not_bought`, which releases the cap. After it: `failed` when the invoice ends `blocked` / `denied` / `payment_error`, otherwise `incomplete`. Both count against the caps (ADR 014, 016). A `buy-products` error that Bitrefill returned is also `incomplete`, because it may still have charged.
+- **Failed purchases are settled at their real price.** `fulfil` attaches the quoted price to any error raised after `buy-products` may have been sent, so the cap counts ₹10.59, not the ₹10 face value.
+- **Decide once, save before buying.** A txid gets one decision, saved before `buy-products`. A restart skips seen txids by the ledger, and `tests/live/test3_e2e.mjs` proves it with a fresh process.
+- **Receipts only for `complete`.** The other outcomes stay in the ledger. Check an `incomplete` purchase by hand with `get-invoice-by-id` before anything else is bought.

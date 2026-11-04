@@ -56,5 +56,7 @@ npm run bitrefill:dry-run           # [BUILT] live search + details + balance ch
 LIVE=1 npm run test:live:memo       # [VERIFIED] testnet memo round-trip, no purchase
 LIVE=1 npm run test:live:bitrefill  # [BUILT] real ₹10 purchase (unfunded so far)
 npm run setup | doctor | demo       # [PLANNED] Phase 5
-LIVE=1 npm run test:e2e             # [PLANNED] Phase 4
+npm start                           # [BUILT] Phase 4 connected agent (--once for one pass)
+LIVE=1 npm run test:e2e:rejections  # [BUILT] Phase 4 on-chain rejections + restart, testnet only
+LIVE=1 npm run test:e2e             # [BUILT] Phase 4 full gate; the purchase part needs funding
 ```
