@@ -12,17 +12,21 @@ Rules: no schedule, no estimates, no "in progress". A line is added only when th
 - [x] Phase 0.5 user wallet funded 0.1 TAZ (faucet txid 4178b404…9b7c, block 4578345) — evidence/0-funding.txt
 - [x] Phase 1 code built on branch `phase-1` (mcpClient, fulfil, live test); 21 offline unit tests pass — evidence/1-unit-tests.txt
 - [x] Phase 1 live dry run: search + details OK against the live server, stops at balance check (₹10.66 needed, 0 held); nothing bought — evidence/1-dry-run.txt
+- [x] Phase 2 PP1 schema, HMAC tag, devtool wrapper, list-tx parser; 25 unit tests pass, parser tested against real captured output — evidence/2-unit-tests.txt, tests/fixtures/list-tx*.txt
+- [x] Phase 2 gate: PP1 memo round-trip on public testnet, txid ed33c8ad…17bb, decoded 33.6 s after broadcast, auth valid (branch `phase-2`) — evidence/2-txid.txt
+- [x] Phase 2 finding: recipient `list-tx` shows no memo until `wallet enhance` runs (first send 18153491…e808 showed "0 memos" after sync) — tests/fixtures/list-tx-unenhanced.txt
 
 ## Not done (everything else)
 See docs/PLAN.md §6 for the phase list. Items move up only with evidence.
 
 Branches (ADR 013): one per phase, merged into `main` only after its gate passes.
 - `phase-1`: built, **gate not passed** (Bitrefill balance 0). Gate steps: LOGS/HANDOFF.md "Next actions".
+- `phase-2`: **gate passed** (evidence/2-txid.txt). Before merging: add evidence/2-explorer.png (browser screenshot of the txid page).
 
-Phase 0 leftovers (Phase 0 gate otherwise met):
-- [ ] Bitrefill balance > 0 (or event credits). Blocks the Phase 1 gate. Check: `node scripts/mcp-call.mjs get-balances --out evidence/0-bitrefill-balance.txt`
-- [ ] Confirm the number in `DEMO_PHONE_E164` (set; ends in 77) is an Airtel prepaid line. No MCP tool checks the operator.
-- [ ] Phase 0.6 Noir Wallet testnet extension (optional bonus prep, browser, done by the user).
-- [x] Phase 0.7 repo exists and commits are being made after hack start (first: `8362122`, 2026-11-04 11:28 IST). `9f621ac` predates the start: open user decision, see LOGS/HANDOFF.md.
+Leftovers:
+- [ ] Bitrefill balance > 0 (or event credits). Blocks the Phase 1 gate.
+- [ ] Confirm `DEMO_PHONE_E164` (ends in 77) is an Airtel prepaid line.
+- [ ] Phase 0.6 Noir Wallet testnet extension (optional bonus prep, done by the user).
+- [ ] evidence/2-explorer.png (done by the user; explorer returns 403 to scripts).
 
 Handoff for a new session: **LOGS/HANDOFF.md**.

@@ -1,6 +1,6 @@
 # Handoff: start here in a new chat
 
-Read in this order: this file → `LOGS/DEV_LOG.md` (what is done, with evidence) → `docs/PLAN.md` §2 (verified facts) and §6 (phases and gates) → `LOGS/DECISIONS.md` (ADRs 001–014). Then run `git branch -a` and `git log --oneline --graph --all` to confirm the state below.
+Read in this order: this file → `LOGS/DEV_LOG.md` (what is done, with evidence) → `docs/PLAN.md` §2 (verified facts) and §6 (phases and gates) → `LOGS/DECISIONS.md` (ADRs 001–015; 013–014 are on `phase-1`, 015 on `phase-2`). Then run `git branch -a` and `git log --oneline --graph --all` to confirm the state below.
 
 ## Where things stand
 
@@ -8,10 +8,10 @@ Read in this order: this file → `LOGS/DEV_LOG.md` (what is done, with evidence
 |---|---|---|---|
 | 0 External dependencies | `main` | [VERIFIED] | Passed: tools listed, Airtel `"10"` confirmed, zcash-devtool runs, user wallet has TAZ |
 | 1 Bitrefill rail | `phase-1` | [BUILT], not merged | **Not passed**: needs a real invoice `complete`. Blocked only by the Bitrefill balance being 0 |
-| 2 Zcash rail | not created | [PLANNED] | Memo round-trips on public testnet |
+| 2 Zcash rail | `phase-2` | [VERIFIED], not merged | **Passed**: PP1 memo round-trip, txid `ed33c8ad…17bb`, 33.6 s to decode (`evidence/2-txid.txt`). Missing before merge: `evidence/2-explorer.png` (user, browser) |
 | 3–9 | not created | [PLANNED] | See `docs/PLAN.md` §6 |
 
-Real purchases used so far: **0 of 5** per day.
+Real purchases used so far: **0 of 5** per day. User wallet TAZ spent on Phase 2: 2 sends × (10,000 + 10,000 fee) zats; ~0.0996 TAZ left.
 
 ## Next actions
 
@@ -21,11 +21,8 @@ Real purchases used so far: **0 of 5** per day.
    3. `LIVE=1 npm run test:live:bitrefill`. This spends 1 of 5 purchases, writes `evidence/1-invoice.txt`, and refuses to run again once that file exists.
    4. Run the CLI cross-verify command it prints → `evidence/1-cli-verify.txt`.
    5. Update `docs/EVIDENCE.md`, `LOGS/DEV_LOG.md`, the Phase 1 status line in `docs/PLAN.md`, then merge `phase-1` into `main`.
-2. **Phase 2 (no Bitrefill needed)**, only when the user asks: `git checkout main && git checkout -b phase-2`, then follow `docs/PLAN.md` §6 Phase 2. Notes:
-   - `src/zcash/devtool.js` must run `docker run -t` and strip ANSI escapes (see Gotchas).
-   - Capture a real `list-tx` output containing a memo into `tests/fixtures/list-tx.txt` before writing `memoParser.js`.
-   - The user wallet holds 0.1 TAZ (enough for hundreds of 10,000-zat intents). Send to `AGENT_UA` from `.env`.
-   - Delete the old `src/zcashClient.js` and `src/zcashWatcher.js` in this phase.
+2. **Phase 2 merge** (on `phase-2`): once the user adds `evidence/2-explorer.png` (screenshot of https://testnet.zcashexplorer.app/transactions/ed33c8ad78d597432f68e7d05d0b2e5ebebb505d2c12842f07a5fd2368fe17bb), mark that EVIDENCE row [VERIFIED] and merge `phase-2` into `main`. Expected conflicts with `phase-1` (whichever merges second): `package.json` scripts (keep both sets), `src/STATUS.md` (keep both "Built" sections), `LOGS/HANDOFF.md`/`DEV_LOG.md`/`DECISIONS.md`/`docs/PLAN.md`/`README.md`/`docs/EVIDENCE.md` (keep both sides). `src/config.js` is identical on both branches.
+3. **Phase 3 (offline policy engine)**, only when the user asks: `git checkout main && git checkout -b phase-3`. Pure `src/policy/guardrails.js` + `ledger.js`; use `verifyAuthTag` from `src/intent/auth.js` for `BAD_AUTH`, and `decodeIntent` codes (`BAD_MEMO`/`BAD_VERSION`/`BAD_FORMAT`) feed the `BAD_VERSION` slot of the order in PLAN §8. If `phase-2` isn't merged yet, cut `phase-3` from `phase-2` instead and say so in the ADR log.
 
 ## Working rules (from the user)
 
@@ -43,6 +40,9 @@ Real purchases used so far: **0 of 5** per day.
 - **zcash-devtool image** is built with `--all-features`, which includes the `tui` feature: every command needs `docker run -t` or it fails with "os error 11"; output contains ANSI escapes. `wallet init` waits for a mnemonic on stdin, so pipe a newline. Use `scripts/zdt.sh` / `scripts/zdt.ps1`.
 - **Git Bash + Docker**: set `MSYS_NO_PATHCONV=1` or container paths like `/wallets/user` get mangled.
 - **Faucet**: `npx zcash-faucet` needs Node ≥ 24.7 (dev box has 22.20), so run `docker run --rm node:24-slim npx -y zcash-faucet@1.2.1 <utest1…>`. 0.1 TAZ per 24 h; proof-of-work takes ~4 min.
+- **Memos need `wallet enhance`** (ADR 015): after `sync`, the agent's `list-tx` shows the note but no memo. Loop is `sync` → `enhance` → `list-tx`. Memo lines look like `Memo: Memo::Text("{"v":"PP1",…}")` with raw, unescaped quotes.
+- **Explorer blocks scripts**: `testnet.zcashexplorer.app` answers 403 to curl; screenshots must come from a browser.
+- **Sender change (untested)**: the user wallet holds one note, and each send returns change that needs confirmations before it can be spent (`send --help`: 3 trusted / 10 untrusted). Sends ~6 min apart worked. Back-to-back sends (needed for Phase 4's rejection memos) have not been tried; space them out or split notes first.
 - **Node 22 test runner** doesn't accept a directory: `npm test` uses the glob `"tests/unit/*.test.js"`.
 
 ## Environment
@@ -50,7 +50,7 @@ Real purchases used so far: **0 of 5** per day.
 Windows 11, PowerShell and Git Bash. Node 22.20, npm 10.9. Docker Desktop on WSL 2, limited by `C:\Users\PC\.wslconfig` (6 GB RAM, 4 CPUs, 4 GB swap). Image `pocketpilot/zcash-devtool` is built locally. Remote: `https://github.com/sankalp771/zc_trial`.
 
 Local-only state (not in git; a fresh clone must recreate it):
-- `.env`: Bitrefill key, `DEMO_PHONE_E164` (ends in 77), `AGENT_UA`.
+- `.env`: Bitrefill key, `DEMO_PHONE_E164` (ends in 77), `AGENT_UA`, `INTENT_SECRET` (64 random hex, generated in Phase 2; sender and agent share it on this machine).
 - `wallets/user`, `wallets/agent`: wallet DBs and age keys. User UA is in `evidence/0-wallets.txt`.
 
 ## Open decisions for the user
@@ -58,3 +58,4 @@ Local-only state (not in git; a fresh clone must recreate it):
 - **Commit `9f621ac`** ("Add PocketPilot planning scaffold") is dated 2026-11-03 15:31 IST, before the 11:00 IST Nov 4 start, and is pushed. Options: ask an organizer whether pre-hack planning docs are acceptable, or rebuild history in a fresh repo with real (current) timestamps and a message saying the docs were prepared beforehand. The agent declined to backdate or forward-date commit timestamps.
 - Confirm the `DEMO_PHONE_E164` number is an Airtel prepaid line (no MCP tool checks the operator).
 - Optional: install the Noir Wallet testnet extension (Phase 0.6, bonus prep).
+- Take the Phase 2 explorer screenshot → `evidence/2-explorer.png`, then approve merging `phase-2`.

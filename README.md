@@ -2,7 +2,7 @@
 
 > Free Society Hackathon (Zcash + Bitrefill), Mumbai. Tracks: Privacy (Zcash) + Agentic Commerce (Bitrefill).
 
-**Status:** Phase 0 (external dependencies) is [VERIFIED]. Phase 1 (Bitrefill rail) is [BUILT] on branch `phase-1`, but its live purchase has not run yet because the Bitrefill account is unfunded. Phases 2–8 are [PLANNED]. No real intent txid or invoice id exists yet. See [docs/PLAN.md](docs/PLAN.md) for the build plan and [docs/EVIDENCE.md](docs/EVIDENCE.md) for what has actually been verified.
+**Status: Zcash rail [VERIFIED] (Phase 2, branch `phase-2`); everything else [PLANNED] or on its own branch.** A signed PP1 memo has round-tripped on the public testnet (`npm run send-intent`, `LIVE=1 npm run test:live:memo`). No Bitrefill invoice id exists yet, and the agent loop that links the two is not built. See [docs/PLAN.md](docs/PLAN.md) for the build plan and [docs/EVIDENCE.md](docs/EVIDENCE.md) for what has actually been verified.
 
 ## What it does
 
@@ -18,8 +18,8 @@ Zcash is the private, pre-authorised **command rail**. Bitrefill is the **fulfil
 
 | Item | Value |
 |---|---|
-| Public testnet txid (Ironwood) | _not yet_ |
-| Explorer link | _not yet_ (`https://testnet.zcashexplorer.app/transactions/<txid>`) |
+| Public testnet txid (Ironwood) | `ed33c8ad78d597432f68e7d05d0b2e5ebebb505d2c12842f07a5fd2368fe17bb`: PP1 memo round-trip only, no purchase yet ([evidence/2-txid.txt](evidence/2-txid.txt)) |
+| Explorer link | https://testnet.zcashexplorer.app/transactions/ed33c8ad78d597432f68e7d05d0b2e5ebebb505d2c12842f07a5fd2368fe17bb |
 | Bitrefill invoice id (`complete`) | _not yet_ |
 | Demo video | _not yet_ |
 

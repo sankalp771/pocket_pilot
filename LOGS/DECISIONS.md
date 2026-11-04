@@ -44,3 +44,5 @@ Accepted. Each phase in `docs/PLAN.md` §6 is built on its own branch (`phase-1`
 ## ADR 014 — No `buy-products` retries; Node's built-in .env loader
 Accepted. `src/bitrefill/mcpClient.js` retries read-only tools on 429/5xx/timeouts but never `buy-products`, `update-order` or `submit-prepayment-step`: a timeout after the request left may still have created an invoice. `src/config.js` uses `process.loadEnvFile` (Node ≥ 21.7) instead of the `dotenv` dependency listed in §5.
 
+## ADR 015 — Watch loop is sync → enhance → list-tx; parser keyed on real output
+Accepted (Phase 2). Compact blocks don't carry full memos, so after `wallet sync` the agent's `list-tx` lists the received note with no memo. `wallet enhance` fetches the full transaction; only then does `Memo: Memo::Text("…")` appear. The memo text is printed raw (inner quotes unescaped), so `memoParser.js` reads from `Memo::Text("` to the trailing `")` rather than unescaping Rust Debug strings as PLAN §5 assumed. `send`, `sync` and `enhance` also take `--connection tor`, which could later back the privacy story (not used or claimed yet). Numbered 015 because ADR 013–014 live on `phase-1`.
