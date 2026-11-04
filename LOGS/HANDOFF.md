@@ -1,8 +1,8 @@
 # Handoff: start here in a new chat
 
-Read in this order: this file → `CLAUDE.md` (session rules) → `docs/BITREFILL_CREDITS.md` (which phases need Bitrefill credits and how to pass their gates once funded) → `LOGS/DEV_LOG.md` (what is done, with evidence) → `docs/PLAN.md` §2 (verified facts) and §6 (phases and gates) → `LOGS/DECISIONS.md` (ADRs 001–015). Then run `git branch -a` and `git log --oneline --graph --all` to confirm the state below.
+Read in this order: this file → `CLAUDE.md` (session rules) → `docs/BITREFILL_CREDITS.md` (which phases need Bitrefill credits and how to pass their gates once funded) → `LOGS/DEV_LOG.md` (what is done, with evidence) → `docs/PLAN.md` §2 (verified facts) and §6 (phases and gates) → `LOGS/DECISIONS.md` (ADRs 001–016). Then run `git branch -a` and `git log --oneline --graph --all` to confirm the state below.
 
-Branches stack (ADR 013): `main` → `phase-1` → `phase-2`. The latest phase branch (`phase-2`) contains all of Phase 1 and Phase 2.
+Branches stack (ADR 013): `main` → `phase-1` → `phase-2` → `phase-3`. The latest phase branch (`phase-3`) contains all of Phases 1–3.
 
 ## Where things stand
 
@@ -11,7 +11,8 @@ Branches stack (ADR 013): `main` → `phase-1` → `phase-2`. The latest phase b
 | 0 External dependencies | `main` | [VERIFIED] | Passed: tools listed, Airtel `"10"` confirmed, zcash-devtool runs, user wallet has TAZ |
 | 1 Bitrefill rail | `phase-1` | [BUILT], not merged | **Not passed**: needs a real invoice `complete`. Blocked only by the Bitrefill balance being 0 |
 | 2 Zcash rail | `phase-2` (on top of `phase-1`) | [VERIFIED], not merged | **Passed**: PP1 memo round-trip, txid `ed33c8ad…17bb`, 33.6 s to decode (`evidence/2-txid.txt`). Before merge: `evidence/2-explorer.png` (user, browser) **and** `phase-1` merged first |
-| 3–9 | not created | [PLANNED] | See `docs/PLAN.md` §6 |
+| 3 Policy engine | `phase-3` (on top of `phase-2`) | [VERIFIED], not merged | **Passed**: `npm test` 74 pass (`evidence/3-unit-tests.txt`). Merges right after `phase-2` |
+| 4–9 | not created | [PLANNED] | See `docs/PLAN.md` §6 |
 
 Real purchases used so far: **0 of 5** per day. User wallet TAZ spent on Phase 2: 2 sends × (10,000 + 10,000 fee) zats; ~0.0996 TAZ left.
 
@@ -23,9 +24,10 @@ Real purchases used so far: **0 of 5** per day. User wallet TAZ spent on Phase 2
    3. `LIVE=1 npm run test:live:bitrefill`. This spends 1 of 5 purchases, writes `evidence/1-invoice.txt`, and refuses to run again once that file exists.
    4. Run the CLI cross-verify command it prints → `evidence/1-cli-verify.txt`.
    5. Update `docs/EVIDENCE.md`, `LOGS/DEV_LOG.md`, the Phase 1 status line in `docs/PLAN.md` and `docs/BITREFILL_CREDITS.md`, then merge `phase-1` into `main`.
-   6. Merge `phase-1` forward into `phase-2` (and any later phase branches, in order). Expect small conflicts in the shared logs; keep both sides.
+   6. Merge `phase-1` forward into `phase-2`, then `phase-2` into `phase-3` (and any later phase branches, in order). Expect small conflicts in the shared logs; keep both sides.
 2. **Phase 2 merge**, after Phase 1 is merged: once the user adds `evidence/2-explorer.png` (screenshot of https://testnet.zcashexplorer.app/transactions/ed33c8ad78d597432f68e7d05d0b2e5ebebb505d2c12842f07a5fd2368fe17bb), mark that EVIDENCE row [VERIFIED] and merge `phase-2` into `main`.
-3. **Phase 3 (offline policy engine)**, only when the user asks: `git checkout phase-2 && git checkout -b phase-3` (stacked, never from `main`). Pure `src/policy/guardrails.js` + `ledger.js`; use `verifyAuthTag` from `src/intent/auth.js` for `BAD_AUTH`, and `decodeIntent` codes (`BAD_MEMO`/`BAD_VERSION`/`BAD_FORMAT`) feed the `BAD_VERSION` slot of the order in PLAN §8. Add its section to `docs/BITREFILL_CREDITS.md` (no credits needed).
+3. **Phase 3 merge**, right after Phase 2: re-run `npm test` on `phase-3` (after the forward merges) and merge `phase-3` into `main`. Nothing funded is needed.
+4. **Phase 4 (connected agent)**, only when the user asks: `git checkout phase-3 && git checkout -b phase-4` (stacked, never from `main`). Build `watcher.js` (sync → enhance → list-tx → `incomingMemos` from `src/zcash/memoParser.js`, skip `ledger.hasTxid`), `handleIntent.js` (`evaluate` with `policyConfig()` → `openLedger(ledgerPath()).recordDecision` **before** `buy-products` → `fulfil({ maxInr: decision.maxInr })` → `settlePurchase` with the real `priceInr`; `FulfilError` before `buy-products` settles as `not_bought`, `POLL_TIMEOUT` as `incomplete`, `INVOICE_FAILED` as `failed`), `receipt.js` (`usage()` gives the remaining cap). Replace the old CommonJS `src/agent.js` and `src/tests/test3_connected_loop.js`. Rejection memos can be proven on-chain unfunded; the paired purchase needs funding. Update `docs/BITREFILL_CREDITS.md` Phase 4 with exact commands.
 
 ## Working rules (from the user)
 
@@ -48,6 +50,9 @@ Real purchases used so far: **0 of 5** per day. User wallet TAZ spent on Phase 2
 - **Explorer blocks scripts**: `testnet.zcashexplorer.app` answers 403 to curl; screenshots must come from a browser.
 - **Sender change (untested)**: the user wallet holds one note, and each send returns change that needs confirmations before it can be spent (`send --help`: 3 trusted / 10 untrusted). Sends ~6 min apart worked. Back-to-back sends (needed for Phase 4's rejection memos) have not been tried; space them out or split notes first.
 - **Node 22 test runner** doesn't accept a directory: `npm test` uses the glob `"tests/unit/*.test.js"`.
+- **Capturing evidence from PowerShell 5.1 garbles UTF-8** (`₹` becomes `â‚¹`). Capture test output through Git Bash (`npm test --silent > evidence/…`).
+- **Daily caps vs real prices** (ADR 016): the ledger stores real prices (≈ ₹10.6), so 5 purchases need `DAILY_CAP_INR=60` as well as `MAX_PURCHASES_PER_DAY=5`. Every `buy-products` attempt counts, including failed and timed-out ones.
+- **Local `.env` still says `ALLOWED_PRODUCTS=airtel,jio`**: harmless, `policyConfig()` drops Jio. `.env.example` now says `airtel` and adds `ALLOWED_PACKAGES` and `LEDGER_PATH`.
 
 ## Environment
 

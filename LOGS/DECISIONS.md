@@ -18,6 +18,7 @@ Amended after the Phase 0 schema dump: the `/mcp/<API_KEY>` URL form is shut dow
 
 ## ADR 006 — Private alias registry
 Accepted. Memo carries `to:"family_1"`; the phone number lives only in the local ledger file and is passed to Bitrefill as `refill_input`.
+Amended by ADR 016: the number lives in `.env` (`DEMO_PHONE_E164`), not the ledger; the ledger stores only the alias.
 
 ## ADR 007 — zcash-devtool in Docker instead of `ths` or a JS wallet
 Accepted. `zcash-devtool` is the only verified CLI that sends memos and prints received memos on public testnet. No Rust toolchain on the dev box, so it is built once in Docker (`docker/zcash-devtool.Dockerfile`) and wrapped with `child_process.spawn`. Fallback: WSL + rustup.
@@ -47,3 +48,14 @@ Accepted. `src/bitrefill/mcpClient.js` retries read-only tools on 429/5xx/timeou
 
 ## ADR 015 — Watch loop is sync → enhance → list-tx; parser keyed on real output
 Accepted (Phase 2). Compact blocks don't carry full memos, so after `wallet sync` the agent's `list-tx` lists the received note with no memo. `wallet enhance` fetches the full transaction; only then does `Memo: Memo::Text("…")` appear. The memo text is printed raw (inner quotes unescaped), so `memoParser.js` reads from `Memo::Text("` to the trailing `")` rather than unescaping Rust Debug strings as PLAN §5 assumed. `send`, `sync` and `enhance` also take `--connection tor`, which could later back the privacy story (not used or claimed yet).
+
+## ADR 016 — Policy engine semantics
+Accepted (Phase 3). Choices PLAN §4 R3 left open, implemented in `src/policy/`:
+- **Decode codes keep their names.** `BAD_MEMO` / `BAD_VERSION` / `BAD_FORMAT` from `decodeIntent` fill the first slot of the PLAN §8 order instead of being collapsed into `BAD_VERSION`, so the logs say what was wrong.
+- **Allow-list covers product and package.** `airtel` with the verified packages `10/120/500/1000/5000`. The over-cap memo `pv:"500"` therefore gets `OVER_PER_PURCHASE`, the code Phase 4 wants to prove on-chain. `policyConfig()` drops any product `fulfil.js` can't buy (Jio), whatever `.env` says.
+- **Every txid is recorded; only authenticated nonces are burned.** A restart skips all seen txids. Burning nonces of unauthenticated memos would let a stranger who guesses a future nonce block it.
+- **Day = IST calendar day** (UTC+05:30). Deterministic, matches the user's sense of "today". The Bitrefill 5/day window's timezone is unknown; the default cap of 3 leaves slack.
+- **Every `buy-products` attempt counts**, including `pending`, `incomplete` and `failed`, because a timed-out invoice may still complete (ADR 014). Only `not_bought` (fulfil stopped before `buy-products`) is released. Errs toward under-spending.
+- **Face value now, real price later.** `evaluate` checks `pv` as INR (₹10) and returns `maxInr`; `fulfil` (Phase 4) enforces the real quoted price against `maxInr`, and settlement stores the real price, which later caps use.
+- **Alias registry lives in `.env`, not the ledger** (amends ADR 006): `family_1` exists only when `DEMO_PHONE_E164` is set. The ledger stores the alias, never the number.
+- **Corrupt ledger is fatal.** Starting empty would forget past spends and permit a re-buy.

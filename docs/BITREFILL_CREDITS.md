@@ -17,7 +17,7 @@ Status key: **[PLANNED]** = commands not built yet, **[BUILT]** = commands exist
 | 0 External dependencies | `main` | No (balance check is read-only) | 0 | [VERIFIED] |
 | 1 Bitrefill rail | `phase-1` | **Yes** | 1 | [BUILT], waiting on funding |
 | 2 Zcash rail | `phase-2` (on `phase-1`) | No (testnet TAZ only) | 0 | [VERIFIED] (explorer PNG pending) |
-| 3 Policy engine | not created | No (offline) | 0 | [PLANNED] |
+| 3 Policy engine | `phase-3` (on `phase-2`) | No (offline) | 0 | [VERIFIED] |
 | 4 Connected agent | not created | **Yes** | 1 | [PLANNED] |
 | 5 Easy (setup/doctor/demo) | not created | No for the gate; `doctor` shows the balance | 0 | [PLANNED] |
 | 6 Bitrefill breadth + Noir bonus | not created | No | 0 | [PLANNED] |
@@ -26,7 +26,7 @@ Status key: **[PLANNED]** = commands not built yet, **[BUILT]** = commands exist
 | 9 Optional NL memo | not created | No (needs a Claude API key instead) | 0 | [PLANNED] |
 | Reserve + live stage demo | — | **Yes** | 2 | — |
 
-Total: 5 real purchases, matching the 5 phone top-ups per account per day limit (ADR 011). Code default is `MAX_PURCHASES_PER_DAY=3`; raise it to 5 only on demo day.
+Total: 5 real purchases, matching the 5 phone top-ups per account per day limit (ADR 011). Code defaults are `MAX_PURCHASES_PER_DAY=3` and `DAILY_CAP_INR=50`; raise them to 5 and 60 only on demo day.
 
 ---
 
@@ -77,13 +77,20 @@ Gate: memo round-trips on testnet. Needs only TAZ in the user wallet.
 LIVE=1 npm run test:live:memo             # → evidence/2-txid.txt
 ```
 
-### Phase 3: no credits needed [PLANNED]
-Offline unit tests (`npm test` → `evidence/3-unit-tests.txt`).
+### Phase 3: no credits needed [VERIFIED on `phase-3`]
+Gate: `npm test` green, all offline. No Bitrefill call, no TAZ, no funded step. Re-run on any branch:
+```bash
+npm test                                  # → evidence/3-unit-tests.txt (74 pass when captured)
+```
+It merges into `main` right after `phase-2`, so in practice it waits on the Phase 1 funded steps (and the Phase 2 explorer PNG), not on anything of its own.
+
+What it changes for the funded phases: the guardrails count every `buy-products` attempt against the caps (including timed-out and failed invoices; ADR 016) and use the IST calendar day. Defaults allow **3 purchases and ₹50 per day**. At ≈ ₹10.6 per top-up, 5 purchases cost ≈ ₹53, so purchases 4–5 need **both** `MAX_PURCHASES_PER_DAY=5` and `DAILY_CAP_INR=60` (see the reserve section). Phase 1's live test calls `fulfil` directly and does not go through the guardrails.
 
 ### Phase 4: needs credits, purchase 2 of 5 [PLANNED]
 Gate: one paired (txid, invoice id) receipt + three on-chain rejections + replay-safe restart.
 Needs Phases 1–3 merged, a funded balance, and TAZ for 4 sends (1 real intent + 3 rejection memos; the rejections never reach Bitrefill).
 Planned command: `LIVE=1 npm run test:e2e` → `evidence/4-e2e.txt`, `evidence/4-rejections.txt`, `evidence/receipts/<txid>.json`.
+The guardrails and ledger it uses are done (Phase 3): call `evaluate`, save the decision (which marks the purchase `pending`) **before** `buy-products`, pass `decision.maxInr` to `fulfil`, then `settlePurchase` with the real price.
 Build-without-credits path: build and unit-test the watcher, receipt and rejections; the rejection memos can be proven on-chain unfunded. Only the paired purchase waits for funding. **Update this section with exact commands when Phase 4 is built.**
 
 ### Phase 5: no credits needed for the gate [PLANNED]
@@ -102,7 +109,7 @@ The demo video shows one real end-to-end purchase per `docs/DEMO_SCRIPT.md`. Run
 Uses the same guardrails and fulfilment path; needs a Claude API key. A purchase is only needed if you choose to demo it end to end (take it from the reserve).
 
 ### Reserve and live stage demo: purchases 4 and 5
-Before the stage demo: `get-balances` (read-only), then set `MAX_PURCHASES_PER_DAY=5` for that run only.
+Before the stage demo: `get-balances` (read-only), then set `MAX_PURCHASES_PER_DAY=5` **and** `DAILY_CAP_INR=60` for that run only. With the default ₹50 cap the guardrails refuse the 5th purchase with `OVER_DAILY_CAP`, because the ledger stores real prices (≈ ₹10.6 each).
 
 ---
 

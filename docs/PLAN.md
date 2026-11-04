@@ -2,7 +2,7 @@
 
 Status key used across this repo: **[PLANNED]** = not started, **[BUILT]** = code exists and runs, **[VERIFIED]** = evidence file exists in `evidence/` and a row exists in `EVIDENCE.md`. Nothing may be called done without **[VERIFIED]**.
 
-Current overall status: **[PLANNED]**. No code in `src/` has been run against a real service. No real txid or invoice id exists yet.
+Current overall status: Phases 0, 2 and 3 **[VERIFIED]**, Phase 1 **[BUILT]** (unfunded), Phases 4–9 **[PLANNED]**. A real testnet txid with a PP1 memo exists (`evidence/2-txid.txt`); no Bitrefill invoice id exists yet. Per-phase status lines are in §6; `docs/EVIDENCE.md` is the source of truth.
 
 ---
 
@@ -149,6 +149,7 @@ Each phase ends with a gate and named evidence files. Phases are ordered by risk
 ### Phase 3 — Policy engine (offline)
 - `guardrails.js` pure; `ledger.js` persisted; unit tests for every rejection code, replay, and persistence across restart → `evidence/3-unit-tests.txt`.
 **Gate:** `npm test` green.
+**Status: gate PASSED on branch `phase-3`** (`evidence/3-unit-tests.txt`, 74 pass). `evaluate(ledger, {txid, memo}, nowMs, cfg)` in the §8 order; ledger `state/ledger.json` with atomic writes; semantics (IST day, every buy attempt counts, nonce burned only when authenticated, `maxInr` for the real price) in ADR 016 and `docs/ARCHITECTURE.md` §4. Old `src/guardrails.js` removed.
 
 ### Phase 4 — Connected agent (purchase 2 of 5) + rejection proofs
 - `watcher.js`, `handleIntent.js`, `receipt.js`.

@@ -2,7 +2,7 @@
 
 > Free Society Hackathon (Zcash + Bitrefill), Mumbai. Tracks: Privacy (Zcash) + Agentic Commerce (Bitrefill).
 
-**Status:** Phase 0 is [VERIFIED]. Phase 1 (Bitrefill rail) is [BUILT] on `phase-1`, but its live purchase hasn't run because the Bitrefill account is unfunded. Phase 2 (Zcash rail) is [VERIFIED] on `phase-2`, which is built on top of `phase-1`. Phases 3–8 are [PLANNED]. A signed PP1 memo has round-tripped on the public testnet (`npm run send-intent`, `LIVE=1 npm run test:live:memo`). No Bitrefill invoice id exists yet, and the agent loop that links the two is not built. See [docs/PLAN.md](docs/PLAN.md) for the build plan and [docs/EVIDENCE.md](docs/EVIDENCE.md) for what has actually been verified.
+**Status:** Phase 0 is [VERIFIED]. Phase 1 (Bitrefill rail) is [BUILT] on `phase-1`, but its live purchase hasn't run because the Bitrefill account is unfunded. Phase 2 (Zcash rail) is [VERIFIED] on `phase-2`, which is built on top of `phase-1`. Phase 3 (offline policy engine: guardrails + ledger) is [VERIFIED] on `phase-3`, built on `phase-2`. Phases 4–8 are [PLANNED]. A signed PP1 memo has round-tripped on the public testnet (`npm run send-intent`, `LIVE=1 npm run test:live:memo`). No Bitrefill invoice id exists yet, and the agent loop that links the two is not built. See [docs/PLAN.md](docs/PLAN.md) for the build plan and [docs/EVIDENCE.md](docs/EVIDENCE.md) for what has actually been verified.
 
 ## What it does
 
@@ -44,13 +44,13 @@ Offline exploration requires `MOCK=1` and is clearly labelled `[MOCK — NOT EVI
 npm test                        # [BUILT] offline unit tests (lint-no-fake [PLANNED])
 npm run bitrefill:dry-run       # [BUILT] live search + details + balance check; buys nothing
 LIVE=1 npm run test:live:bitrefill   # [BUILT] real ₹10 purchase via hosted MCP (consumes 1 of 5 daily top-ups)
-LIVE=1 npm run test:memo        # [PLANNED] real testnet send + detect (no purchase)
+LIVE=1 npm run test:live:memo   # [VERIFIED] real testnet send + detect (no purchase)
 LIVE=1 npm run test:e2e         # [PLANNED] real memo → real purchase + 3 on-chain rejections + replay-safe restart
 ```
 
-## Guardrails (code, not prompts)
+## Guardrails (code, not prompts) [VERIFIED offline, `evidence/3-unit-tests.txt`]
 
-Daily INR cap (default ₹50), per-purchase max, purchases/day max, cooldown, txid + nonce replay rejection, product/package allow-list, HMAC auth tag on every memo. All enforced in `src/policy/guardrails.js` before any Bitrefill call. Ledger persisted to `state/ledger.json`.
+Daily INR cap (default ₹50), per-purchase max (₹50), purchases/day max (3), cooldown (30 s), txid + nonce replay rejection, product/package allow-list (Airtel only), HMAC auth tag on every memo. `src/policy/guardrails.js` is a pure function with a stable code per rejection, meant to run before any Bitrefill call (the agent loop that calls it is Phase 4). Ledger persisted to `state/ledger.json` with atomic writes; it survives restarts and refuses to start empty if the file is corrupt. Order and rules: [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) §4.
 
 ## Docs
 

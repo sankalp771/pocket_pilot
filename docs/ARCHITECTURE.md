@@ -34,7 +34,7 @@ Memo is UTF-8 text ≤512 bytes, ASCII JSON, about 80 bytes:
 | Field | Meaning |
 |---|---|
 | `v` | protocol version, must be `PP1` |
-| `p` | product key, must be in the allow-list (`airtel`, `jio`) |
+| `p` | product key, must be in the allow-list (`airtel` only; Jio has no plain `"10"` package and is not wired up) |
 | `pv` | exact Bitrefill `package_value` string (`"10"`) |
 | `to` | recipient alias, resolved only in the local registry |
 | `n` | nonce (unix seconds); each nonce usable once |
@@ -42,11 +42,22 @@ Memo is UTF-8 text ≤512 bytes, ASCII JSON, about 80 bytes:
 
 Properties: the memo is encrypted inside the shielded pool; the phone number never appears on-chain; the auth tag stops anyone who learns the agent address from triggering purchases with dust; txid and nonce are both recorded so replays are rejected.
 
-## 4. Guardrail order (first failure wins)
+## 4. Guardrail order (first failure wins) [VERIFIED offline, Phase 3]
 
 `BAD_VERSION` → `BAD_AUTH` → `UNKNOWN_ALIAS` → `PRODUCT_NOT_ALLOWED` → `REPLAY_TXID` → `REPLAY_NONCE` → `COOLDOWN` → `OVER_PER_PURCHASE` → `OVER_PURCHASES_PER_DAY` → `OVER_DAILY_CAP` → `ALLOWED`
 
-Defaults: daily cap ₹50, per-purchase ₹50, 3 purchases/day, 30 s cooldown. All in `src/policy/guardrails.js`, pure functions over the ledger; no network, no LLM.
+`src/policy/guardrails.js` exports `evaluate(ledger, { txid, memo }, nowMs, cfg) → { allowed, code, reason, … }`: a pure function over the ledger, no network, no LLM. Tests: `tests/unit/guardrails.test.js`, `ledger.test.js`, `config.test.js` (`evidence/3-unit-tests.txt`).
+
+Rules as implemented (ADR 016):
+- The first slot is the memo decode: it returns `BAD_MEMO` (not JSON, not ASCII, > 512 B), `BAD_VERSION` (`v` ≠ `PP1`) or `BAD_FORMAT` (missing/extra/invalid field).
+- `PRODUCT_NOT_ALLOWED` covers both the product (`airtel`) and the package value (verified Airtel packages `10`, `120`, `500`, `1000`, `5000`). So the over-cap memo `pv:"500"` reaches `OVER_PER_PURCHASE`.
+- Every processed txid is recorded, accepted or rejected, so a restart never re-handles one. The nonce is burned only for **authenticated** intents (an attacker without the secret can't burn the user's nonces).
+- A "day" is the IST calendar day. Every purchase that reached `buy-products` counts toward the caps, whatever its outcome (a timed-out invoice may still complete, ADR 014); only `not_bought` (fulfil stopped before `buy-products`) releases its reservation.
+- The cap check uses the package face value (₹10); after settlement the ledger holds the real quoted price (≈ ₹10.6). `ALLOWED` also returns `maxInr` = min(per-purchase max, what is left of the daily cap), which Phase 4 passes to `fulfil` so the real price is bounded too.
+
+Defaults: daily cap ₹50, per-purchase ₹50, 3 purchases/day, 30 s cooldown; env overrides in `.env.example`. `config.js` `policyConfig()` keeps only products `fulfil.js` can buy, whatever `ALLOWED_PRODUCTS` says. With real prices ≈ ₹10.6, five purchases cost ≈ ₹53, so the stage demo needs `DAILY_CAP_INR=60` as well as `MAX_PURCHASES_PER_DAY=5`.
+
+Ledger (`state/ledger.json`, gitignored): `{ version, decisions[{txid, code, atMs, nonce?}], purchases[{txid, nonce, product, packageValue, alias, amountInr, atMs, status, invoiceId}] }`. Written via temp file + fsync + rename. A missing file is an empty ledger; a corrupt one throws rather than starting empty, which would forget past spends.
 
 ## 5. Bitrefill fulfilment
 
@@ -69,7 +80,8 @@ Defaults: daily cap ₹50, per-purchase ₹50, 3 purchases/day, 30 s cooldown. A
 | Wrong `package_value` string | asserted against `get-product-details` before buying |
 | Invoice stuck below `complete` | poll timeout → receipt marked `INCOMPLETE`, spend still committed to the ledger to avoid double-buy |
 | MCP rate limit (429) | exponential backoff; 3 s poll interval |
-| Process crash mid-purchase | ledger written before `buy-products`; restart skips the txid |
+| Process crash mid-purchase | ledger written before `buy-products` (purchase `pending`); restart skips the txid and still counts the spend (tested offline, Phase 3) |
+| Corrupt ledger file | load throws; the agent refuses to start with an empty ledger |
 
 ## 8. What is revealed to whom
 

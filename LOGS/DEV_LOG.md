@@ -15,13 +15,15 @@ Rules: no schedule, no estimates, no "in progress". A line is added only when th
 - [x] Phase 2 PP1 schema, HMAC tag, devtool wrapper, list-tx parser; 25 unit tests pass, parser tested against real captured output — evidence/2-unit-tests.txt, tests/fixtures/list-tx*.txt
 - [x] Phase 2 gate: PP1 memo round-trip on public testnet, txid ed33c8ad…17bb, decoded 33.6 s after broadcast, auth valid (branch `phase-2`) — evidence/2-txid.txt
 - [x] Phase 2 finding: recipient `list-tx` shows no memo until `wallet enhance` runs (first send 18153491…e808 showed "0 memos" after sync) — tests/fixtures/list-tx-unenhanced.txt
+- [x] Phase 3 gate: pure `src/policy/guardrails.js` + atomic `src/policy/ledger.js` + `policyConfig()`; `npm test` 74 pass (28 new: every rejection code, order, replay, restart, crash-mid-purchase) (branch `phase-3`) — evidence/3-unit-tests.txt
 
 ## Not done (everything else)
 See docs/PLAN.md §6 for the phase list. Items move up only with evidence.
 
-Branches (ADR 013): one per phase, **stacked** (`main` → `phase-1` → `phase-2`), merged into `main` in order after each gate passes.
+Branches (ADR 013): one per phase, **stacked** (`main` → `phase-1` → `phase-2` → `phase-3`), merged into `main` in order after each gate passes.
 - `phase-1`: built, **gate not passed** (Bitrefill balance 0). Gate steps: docs/BITREFILL_CREDITS.md.
 - `phase-2` (on top of `phase-1`): **gate passed** (evidence/2-txid.txt). Merges after `phase-1`, once evidence/2-explorer.png exists.
+- `phase-3` (on top of `phase-2`): **gate passed** (evidence/3-unit-tests.txt). Merges after `phase-2`.
 
 Leftovers:
 - [ ] Bitrefill balance > 0 (or event credits). Blocks the Phase 1 gate. Check: `node scripts/mcp-call.mjs get-balances --out evidence/0-bitrefill-balance.txt`

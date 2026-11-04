@@ -17,7 +17,7 @@ Rule: a row may only be added when the artifact file exists in `evidence/` and w
 | 2 | Memo round-trip on public testnet: PP1 memo sent user→agent, decoded after sync+enhance, auth tag valid, 33.6 s broadcast→decoded | `LIVE=1 npm run test:live:memo` | `evidence/2-txid.txt` | [ed33c8ad…17bb](https://testnet.zcashexplorer.app/transactions/ed33c8ad78d597432f68e7d05d0b2e5ebebb505d2c12842f07a5fd2368fe17bb) | [VERIFIED] |
 | 2 | Explorer screenshot of the same txid | browser (explorer returns 403 to scripts) | `evidence/2-explorer.png` | same | [PLANNED] |
 | 2 | Memo parser + PP1 schema unit tests (25 pass, parser tested on real captured list-tx) | `npm test` | `evidence/2-unit-tests.txt` | — | [VERIFIED] |
-| 3 | Guardrail unit tests green | `npm test` | `evidence/3-unit-tests.txt` | — | [PLANNED] |
+| 3 | Guardrail + ledger unit tests green (74 pass in total, 28 new): every rejection code, evaluation order, IST day rollover, txid/nonce replay, persistence across restart, crash after the pending write, atomic writes, corrupt ledger refused | `npm test` | `evidence/3-unit-tests.txt` | — | [VERIFIED] (branch `phase-3`) |
 | 4 | Paired txid ↔ invoice receipt | `LIVE=1 npm run test:e2e` | `evidence/4-e2e.txt`, `evidence/receipts/<txid>.json` | explorer URL | [PLANNED] |
 | 4 | Three on-chain rejections + replay-safe restart | same | `evidence/4-rejections.txt` | explorer URLs | [PLANNED] |
 | 5 | Fresh-clone quickstart timed | manual | `evidence/5-fresh-clone-timing.txt` | — | [PLANNED] |
