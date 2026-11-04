@@ -30,7 +30,7 @@ Real purchases used so far: **0 of 5** per day. User wallet TAZ spent on Phase 2
 ## Working rules (from the user)
 
 - **One branch per phase, stacked**: cut each new phase branch from the previous phase branch, never from `main`; merge into `main` in order, each only after its gate and all earlier gates pass with evidence (ADR 013).
-- **Keep `docs/BITREFILL_CREDITS.md` current** for every phase: whether credits are needed, plus the funded gate steps. Commit small and often on the phase branch. The user normally pushes via Codex; push only when asked.
+- **Keep `docs/BITREFILL_CREDITS.md` current** for every phase: whether credits are needed, plus the funded gate steps. Commit small and often on the phase branch, and **push it yourself** after committing (user's preference since Phase 2). No force-pushes; `main` is pushed only by an in-order gated merge.
 - **Stop at each phase boundary**: finish the phase, update logs and this file, then wait for the user.
 - **Evidence or it didn't happen**: a DEV_LOG line needs an `evidence/` file; `docs/EVIDENCE.md` is the ledger. No mocks presented as results.
 - **Never print or commit** the API key, the full phone number (mask to last 2 digits) or redemption codes. `.env`, `wallets/` and `state/` are gitignored.
