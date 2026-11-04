@@ -41,9 +41,9 @@ Works, Private, Easy, Needed, Continuing: 0–3 each. Bonus 0/1.
 - Local regtest (`ths`, Thus Spoke Zakura) is for offline iteration only; its txids are not evidence.
 
 ## Bitrefill technical facts
-- Hosted MCP: `https://api.bitrefill.com/mcp`; API-key form `https://api.bitrefill.com/mcp/<API_KEY>`. 7 tools; TOON responses except `buy-products` (JSON).
-- `buy-products` takes `cart_items[]{ product_id, package_id, refill_input }` + `payment_method`. `package_id` is the bare `package_value` string (`"10"`, `"1GB, 7 Days"`); copy it exactly (Jio strings contain en dashes). `refill_input` carries the phone number for top-ups.
-- `search-products` requires `intent` (BP; CLI 0.3 confirms).
+- Hosted MCP: `https://api.bitrefill.com/mcp` with `Authorization: Bearer <API_KEY>`. The builder pack's key-in-URL form `/mcp/<API_KEY>` is **shut down** (verified Phase 0). 12 tools incl. `get-balances`; full list in `docs/mcp-tools-schema.json`.
+- `buy-products` takes `cart_items[]{ product_id, package_value, refill_input }` + `payment_method`. `package_id` is **deprecated** in the live schema. `package_value` is the bare string (`"10"`, `"1GB, 7 Days"`); copy it exactly (Jio strings contain en dashes). `refill_input` carries the phone number for top-ups (schema example has no `+`).
+- `search-products` requires `intent` (verified in live schema).
 - Invoice statuses: `unpaid`, `payment_detected`, `payment_confirmed`, `pending`, `complete`. Only `complete` means delivered. Errors: `blocked`, `denied`, `payment_error`.
 - (BP) Limits: 5 phone top-ups and 15 gift cards per account per day. Cheapest Indian demo: Airtel talktime from ₹10; Jio data from ₹12.
 - Codes are cash: never show or log redemption data. Top-ups have no code.

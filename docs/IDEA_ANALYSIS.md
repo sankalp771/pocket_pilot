@@ -39,10 +39,10 @@
 - **Verifiable Proof**: Real public testnet TxID verified by Stadium's automated badge.
 
 ### Pillar 2: Bitrefill Official Hosted MCP Fulfillment (Commerce Track)
-- **Direct MCP Integration**: `https://api.bitrefill.com/mcp/<API_KEY>` via the MCP SDK, calling official tools:
+- **Direct MCP Integration**: `https://api.bitrefill.com/mcp` with `Authorization: Bearer <API_KEY>` via the MCP SDK, calling official tools:
   - `search-products` (with `intent`)
   - `get-product-details` (verifying exact `package_value: "10"` and `recipient_type`)
-  - `buy-products` (`cart_items[{ product_id, package_id:"10", refill_input:"+91…" }]`, `payment_method:"balance"`)
+  - `buy-products` (`cart_items[{ product_id:"airtel-india", package_value:"10", refill_input:"91…" }]`, `payment_method:"balance"`)
   - `get-invoice-by-id` (polled until `status: complete`)
 - **Real Indian Products**: Airtel talktime from ₹10 (the cheapest real demo purchase in the catalog).
 - **Codes are Cash**: top-ups carry no code; nothing from `redemption_info` is ever logged.

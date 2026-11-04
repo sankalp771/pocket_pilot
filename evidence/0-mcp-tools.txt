@@ -1,0 +1,83 @@
+Phase 0 step 1 — Bitrefill hosted MCP tools/list
+Endpoint: https://api.bitrefill.com/mcp (Authorization: Bearer <API_KEY>)
+Server: Bitrefill MCP 1.0.0
+Captured: 2026-11-03T10:43:01.067Z
+Tools: 12
+
+## get-product-details
+Get detailed information about a specific product (gift card, eSIM, or refill/top-up), including prices, availability, and recipient_type (which indicates if a phone number or account ID is needed for purchase). Returns payment_methods as a structured object with three groups: address_based (crypto methods that return an on-chain payment address), link_only (fiat/third-party methods such as fiat_card, apple_pay, binance_pay, and kraken_pay that require completing payment on the Bitrefill website), and balance (account balance/cashback). Bill-payment products need a bill_payment_id from submit-prepayment-step before buy-products. IMPORTANT: Always use the search-products tool first to find the correct product slug before calling this tool.
+  * product_id: string
+    language: string
+    currency: string [BTC, ETH, USDT, USDC, SOL, USD, EUR, GBP, AUD, CAD, INR, BRL]
+
+## search-products
+List all products or search for giftcards, eSIMs and refills by country Alpha2 ISO code, category, keyword or name. Also use this for broad real-world goals (travel planning, errands, gifts, subscriptions, gaming, shopping): break the goal into its underlying purchasable needs (for example travel → mobile data/eSIM, local transport, food delivery, groceries, entertainment) and run one targeted search per need with a specific query. Always pass the overall goal in the required intent parameter.
+    query: string
+  * intent: string
+    country: string
+    in_stock: boolean
+    category: string [refill, bundles, pin, food, food-delivery, voip, data, dth, pharmacy, retail, apparel, health-beauty, cosmetics, spa, natural-herbal-care, digital-wallet, automobiles, music, home, electronics, pets, restaurants, groceries, streaming, games, game-stores, in-game-currencies, game-top-ups, experiences, gifts, online-marketplaces, travel, flights, cruises, online-travel-agencies, accommodation, train, bus, car-rental, entertainment, literature, bitcoin, department-stores, sports-n-outdoors, transportation, gasoline, bill, utility-bills, payment-cards, multi-brand, esim, vpn, ai, other, kids, all-bills, credit-card, water-electricity-gas, commission-businesses, phone, internet-cable-tv, installment-payments, catalog-sales, education, taxes, mortgages-property-management, mortgages-home-equity, hoa-rent, insurance, financial-services, cemeteries-funerals, security-monitoring, club-membership, press, auto-loans, banking, sanitation, healthcare]
+    product_type: string [giftcard, esim, refill]
+    page: number
+    per_page: number
+
+## buy-products
+Purchase gift cards, eSIMs, and refills/top-ups with crypto, fiat, or account balance. Flow: search-products → get-product-details → buy-products. Use "package_value" from get-product-details as package_value here. Check recipient_type to know if refill_input is required. Fiat payment methods (fiat_card, google_pay, apple_pay, ideal, eps, p24, bancontact) require billing_address and are charged in the method's standard currency (USD for fiat_card/google_pay/apple_pay, EUR for ideal/eps/p24/bancontact); the user completes payment via payment_link on the Bitrefill website. To pay with a card the user already saved, pass saved_fiat_card_id from list-saved-fiat-cards together with payment_method "fiat_card" instead of billing_address.
+  * cart_items: array
+  * payment_method: string [ethereum, eth_base, usdc_base, usdt_erc20, usdt_trc20, usdc_erc20, usdc_polygon, usdt_polygon, usdc_arbitrum, usdt_arbitrum, usdc_solana, usdt_solana, brc_solana, usdt_lightning, solana, eth_arbitrum, bnb_bsc, usdc_bsc, usdt_bsc, lightning, ark, bitcoin, dogecoin, dash, sui, usdc_sui, usdt_sui, litecoin, ton, usdt_ton, binance_pay, kraken_pay, brusd_arbitrum, brusd_bsc, brusd_polygon, brusd_erc20, brusd_base, usdc_tempo, usdt_tempo, fiat_card, google_pay, apple_pay, ideal, eps, p24, bancontact, balance, cashback]
+    balance_currency: string [USD, EUR, BTC, XBT]
+    return_payment_link: boolean
+    billing_address: object
+    saved_fiat_card_id: string
+    coupon_code: string
+
+## submit-prepayment-step
+Advance the prepayment form chain for products that require it (e.g. prepaid Visa, utility bill payments). Loop: submit form data → receive next form → repeat until the response has step="final" + a billPaymentId, then pass that id as bill_payment_id to buy-products. The response form is the provider's website widget JSON: collect text/select/radio/checkbox values by id; ignore confirmButton/linkbutton; disabled options are placeholders, not answers. A response carrying "error" means the step FAILED even though the call succeeded — fix the named fields and resubmit the same step; it is never a completed step.
+  * product_id: string
+  * step_number: integer
+  * form_data: object
+    bill_payment_id: string
+
+## list-invoices
+The user's paid invoices, newest first, 10 per page (max 20). For a purchase from a specific period pass after/before (ISO dates); the account has existed since member_since, so nothing is older than that. If the result has `next`, older matches exist: call this tool again with exactly the `next` arguments. If `next` is absent you have reached the oldest match. Never invent a cursor, and never send cursor together with after/before. Orders still awaiting payment are not listed, so an empty result never means nothing is outstanding. Use get-invoice-by-id for one invoice's orders and codes.
+    limit: integer
+    cursor: string
+    after: string
+    before: string
+    product: string
+
+## get-invoice-by-id
+Get detailed information about a specific invoice by its ID.
+  * invoice_id: string
+    invoice_access_token: string
+
+## update-order
+Update order metadata: set the remaining balance amount or archive/unarchive an order. Use this to track gift card usage or manage order visibility.
+  * order_id: string
+    remaining_amount: number
+    is_archived: boolean
+
+## search_help_articles
+Search Bitrefill's help center for answers to support questions about orders, payments and invoices, gift cards, eSIMs, phone refills/top-ups, the Bitrefill Card, account and login, store credit, and bill pay. Use this when the user asks how something works or hits a problem (e.g. "why does my invoice say underpaid?", "how do I redeem a gift card?"). Returns matching articles with a text snippet; call get_help_article for the full text. This is support content, not the product catalog — use search-products to find products to buy.
+  * query: string
+    category: string
+    locale: string [en-us, es]
+
+## get_help_article
+Get the full plain-text content of a Bitrefill help center article by ID. Call this after search_help_articles or list_help_articles when the snippet is not enough to answer the user. Returns the article title, full body text, url, category, and section.
+  * id: string
+    locale: string [en-us, es]
+
+## list_help_articles
+List published Bitrefill help center articles, optionally filtered by category slug. Use this to browse available help topics when keyword search may miss relevant content. Returns id, title, url, category, section, and sectionName for each article; call get_help_article for full text.
+    category: string
+    locale: string [en-us, es]
+
+## list-saved-fiat-cards
+List the usable fiat cards the user has saved on their Bitrefill account (expired cards are never returned). Pass a card's "id" from here to buy-products as "saved_fiat_card_id" (with payment_method "fiat_card") to pay with that card instead of entering card details again.
+
+## get-balances
+The user's Bitrefill store credit right now, one entry per sub-account (EUR, USD and BTC balance, BTC cashback), spendable amounts only. Call it whenever the user asks about their balance or cashback and answer from the result, never from memory. It also answers "can I add balance and how much": top_up lists the deposit products with the most that can be added right now, bought like any other product.
+    currency: string [USD, EUR, BTC]
+
+* = required. Full schemas: docs/mcp-tools-schema.json

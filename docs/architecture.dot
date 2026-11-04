@@ -64,7 +64,7 @@ digraph PocketPilotArchitecture {
     AgentCore -> HostedMCP [label="7. search-products & details\n(package_value: '10')"];
     HostedMCP -> AgentCore [label="Pricing & packages"];
 
-    AgentCore -> HostedMCP [label="8. buy-products\n(cart_items: package_id '10', refill_input; payment_method: balance)"];
+    AgentCore -> HostedMCP [label="8. buy-products\n(cart_items: package_value '10', refill_input; payment_method: balance)"];
     HostedMCP -> BitrefillBackend [label="Execute purchase"];
     BitrefillBackend -> Carrier [label="Apply talktime"];
     BitrefillBackend -> HostedMCP [label="Invoice: complete"];

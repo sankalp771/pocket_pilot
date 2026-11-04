@@ -1,0 +1,31 @@
+Phase 0 step 4 — wallets initialised on public Zcash testnet via zcash-devtool (Docker image pocketpilot/zcash-devtool)
+Server: https://testnet.zec.rocks:443 (chain_name "test")
+Chain tip at init / birthday: 4578326
+Captured: 2026-11-03
+
+$ zcash-devtool wallet -w /wallets/user get-info
+{"chain_name":"test","chain_tip_height":4578326,"server_uri":"https://testnet.zec.rocks:443"}
+
+$ zcash-devtool wallet -w /wallets/user list-addresses
+Account AccountUuid(24220002-e150-483d-8034-a0e73b006c22)
+     Default Address: utest10qwmkv2tvztkqygd0uvyk9el46cfsqlr3u0drkqu2zz24dx0f2qz92dx22lpjzf4khsvvezpjkwfsxxlqeeuz9g7rwly8nkfp2rta49que7s2rwkkndmtxqewmncngjwz6azu8q67pwdw0m3alwap4jluyf4arz6fhsls5zaea0z3a48ywc64dc0t52g56chfg6jstr48cngcg49p8u
+
+$ zcash-devtool wallet -w /wallets/agent list-addresses
+Account AccountUuid(54c014c3-3813-4e21-96f7-4f08bb980331)
+     Default Address: utest1yka7hyrh8cyynhpsw653ml9dte7tnaag0j25s3g7pgmyzs5x73t57qcjy5gadmd8l9qdmtr3z42gwla0cwnz96ajp9g7wvysll9lz64aehenfcrw54x3tgfvr93k3962m5249zge9pd2psa5qkupk079rm6a9e5dvgkmpw75rsv2hg9zfnuu008nt7aas6tz9gwtwepq54uvq8yehqp
+
+$ zcash-devtool wallet -w /wallets/user sync -s zecrocks   (same for agent)
+Scan complete for range ChainTip(4578224..4578327)
+
+$ zcash-devtool wallet -w /wallets/user balance            (same for agent)
+    Height: 4578326
+    Balance:   0.00000000 TAZ
+    Ironwood Spendable:   0.00000000 TAZ
+
+Notes
+- Image is built with --all-features, which includes the `tui` feature. Every command must run with `docker run -t`,
+  otherwise it fails with "Resource temporarily unavailable (os error 11)" from zcash_devtool::tui::Tui::new.
+- `wallet init` prompts "Enter mnemonic (or just press Enter to generate a new one)". Feed it a newline
+  (`echo | zcash-devtool wallet ... init ...`), otherwise it waits forever.
+- Wallet SQLite on the Windows bind mount (wallets/ -> /wallets) works.
+- QR codes printed by list-addresses omitted. Mnemonics are age-encrypted in wallets/*/keys.toml; wallets/ is gitignored.

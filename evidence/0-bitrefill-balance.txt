@@ -1,0 +1,95 @@
+$ mcp get-balances {}
+Captured: 2026-11-03T10:44:45.352Z
+{
+  "balances": [
+    {
+      "payment_method": "balance",
+      "balance_currency": "BTC",
+      "amount": "0.00000000",
+      "amount_base": 0,
+      "decimals": 8,
+      "equivalent_eur": {
+        "amount": "0.00",
+        "amount_base": 0,
+        "decimals": 2,
+        "currency": "EUR"
+      },
+      "primary": true
+    },
+    {
+      "payment_method": "balance",
+      "balance_currency": "EUR",
+      "amount": "0.00",
+      "amount_base": 0,
+      "decimals": 2,
+      "equivalent_eur": {
+        "amount": "0.00",
+        "amount_base": 0,
+        "decimals": 2,
+        "currency": "EUR"
+      }
+    },
+    {
+      "payment_method": "balance",
+      "balance_currency": "USD",
+      "amount": "0.00",
+      "amount_base": 0,
+      "decimals": 2,
+      "equivalent_eur": {
+        "amount": "0.00",
+        "amount_base": 0,
+        "decimals": 2,
+        "currency": "EUR"
+      }
+    },
+    {
+      "payment_method": "cashback",
+      "balance_currency": "BTC",
+      "amount": "0.00000000",
+      "amount_base": 0,
+      "decimals": 8,
+      "equivalent_eur": {
+        "amount": "0.00",
+        "amount_base": 0,
+        "decimals": 2,
+        "currency": "EUR"
+      }
+    }
+  ],
+  "top_up": [
+    {
+      "currency": "USD",
+      "product_id": "bitrefill-deposit-usd",
+      "max_amount": {
+        "amount": "2000.00",
+        "amount_base": 200000,
+        "decimals": 2,
+        "currency": "USD"
+      },
+      "payment_methods": "crypto"
+    },
+    {
+      "currency": "EUR",
+      "product_id": "bitrefill-deposit-eur",
+      "max_amount": {
+        "amount": "1787.83",
+        "amount_base": 178783,
+        "decimals": 2,
+        "currency": "EUR"
+      },
+      "payment_methods": "crypto"
+    },
+    {
+      "currency": "BTC",
+      "product_id": "bitrefill-deposit-btc",
+      "max_amount": {
+        "amount": "0.02599417",
+        "amount_base": 2599417,
+        "decimals": 8,
+        "currency": "BTC"
+      },
+      "payment_methods": "bitcoin, lightning"
+    }
+  ],
+  "agent_instructions": "Amounts are what the user can spend now; cashback is its spendable part, not the lifetime total. Each entry is a separate sub-account and a purchase debits one of them. amount is a decimal string in balance_currency with the stated decimals; amount_base is the same value in base units (cents, satoshis). equivalent_eur is the same amount in EUR: use it when the user asks what a balance is worth or for totals, never convert yourself. Pay from one with buy-products payment_method \"balance\" plus balance_currency, or payment_method \"cashback\". To add funds, call get-product-details on a top_up product_id, then buy-products with a value up to max_amount.amount. max_amount is the room left under one limit shared by all sub-accounts, so it is the same amount in each currency and shrinks with every top-up; above it the credit is held for manual review. Crypto payment only; the BTC top-up only with bitcoin or lightning. No recipient is needed: the credit lands on this account."
+}

@@ -1,0 +1,39 @@
+Phase 0 step 5 — user wallet funded from the public testnet faucet
+Captured: 2026-11-03
+
+$ npx zcash-faucet@1.2.1 --status        (run in node:24-slim container; PoW needs Node >= 24.7)
+  balance    18.40244364 TAZ (18.40244364 spendable)
+  drip       0.1 TAZ every 24h
+  gate       Argon2id proof-of-work · or --github
+  height     4578328
+
+$ npx zcash-faucet@1.2.1 utest10qwmkv2t…g49p8u
+✔ Proof-of-work done (8,353 hashes in 231.5s, no account needed)
+  ⓩ  0.1 TAZ on its way to utest10qwmkv2t…g49p8u
+  txid      4178b404d07143af1126745c9e0d4f072e338231351df1a2c70763df36ff9b7c
+  explorer  https://testnet.zcashexplorer.app/transactions/4178b404d07143af1126745c9e0d4f072e338231351df1a2c70763df36ff9b7c
+
+Explorer: confirmed, block 4578345, 2026-11-03 10:41:32 UTC
+
+$ zcash-devtool wallet -w /wallets/user sync -s zecrocks
+Scan complete for range ChainTip(4578345..4578347)
+
+$ zcash-devtool wallet -w /wallets/user balance
+     Height: 4578346
+    Balance:   0.10000000 TAZ
+    Ironwood Spendable:   0.00000000 TAZ      (not yet spendable: awaiting confirmations)
+
+Later re-check (scripts/zdt.sh wallet -w /wallets/user balance):
+     Height: 4578363
+     Synced: 100.000%
+    Balance:   0.10000000 TAZ
+    Ironwood Spendable:   0.10000000 TAZ
+
+$ zcash-devtool wallet -w /wallets/user list-tx
+4178b404d07143af1126745c9e0d4f072e338231351df1a2c70763df36ff9b7c
+     Mined: 4578345 (2026-11-03 10:41:32.0 +00:00:00)
+    Amount:   0.10000000 TAZ
+  Sent 0 notes, received 1 notes, 0 memos
+  Output 0 (Ironwood)
+    Value:   0.10000000 TAZ
+    Received by account: 24220002-e150-483d-8034-a0e73b006c22 (user)

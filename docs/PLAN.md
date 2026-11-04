@@ -22,18 +22,19 @@ Checked against primary sources before writing this plan. If a Phase 0 schema du
 
 | Topic | Fact | Design consequence |
 |---|---|---|
-| Hosted MCP | Endpoint `https://api.bitrefill.com/mcp`. API-key auth is `https://api.bitrefill.com/mcp/<API_KEY>` (no Bearer header). Transport is MCP Streamable HTTP (needs `initialize` handshake). 7 tools: `search-products`, `get-product-details`, `buy-products`, `submit-prepayment-step`, `list-invoices`, `get-invoice-by-id`, `update-order`. Most tools return **TOON** text; `buy-products` returns JSON with `agent_instructions`. | Use `@modelcontextprotocol/sdk` client + `StreamableHTTPClientTransport`; decode with `@toon-format/toon`. |
-| `buy-products` | `cart_items[]` = `{ product_id, package_id, refill_input?, bill_payment_id?, gift? }`. `package_id` is the bare `package_value` string (`"10"`), not `product<&>10`. `refill_input` carries the phone number when `recipient_type` requires it. `payment_method: "balance"` confirms automatically. There is **no** `auto_pay` parameter on the MCP tool. | Current scaffold sends wrong fields; must be rewritten. |
+| Hosted MCP | **[VERIFIED by schema dump, `evidence/0-mcp-tools.txt`]** Endpoint `https://api.bitrefill.com/mcp` with header `Authorization: Bearer <API_KEY>`. The old `/mcp/<API_KEY>` URL form is shut down (server error: "This endpoint has been shut down… send your API key in the Authorization header"). Server `Bitrefill MCP 1.0.0`, Streamable HTTP. 12 tools: `search-products`, `get-product-details`, `buy-products`, `submit-prepayment-step`, `list-invoices`, `get-invoice-by-id`, `update-order`, `get-balances`, `list-saved-fiat-cards`, `search_help_articles`, `get_help_article`, `list_help_articles`. Read tools observed returning JSON; TOON decode kept as fallback. | Use `@modelcontextprotocol/sdk` client + `StreamableHTTPClientTransport(url, { requestInit: { headers: { Authorization } } })`. `get-balances` feeds `doctor.mjs`. |
+| `buy-products` | **[VERIFIED by schema dump]** `cart_items[]` = `{ product_id, package_value, refill_input?, bill_payment_id?, gift? }`; only `product_id` is schema-required. `package_id` is **deprecated** ("use package_value instead"). `package_value` is the bare string from `get-product-details` (`"10"`). `refill_input` for `recipient_type: phone_number` is the international number (schema example `"4915123456789"`, no `+`). `payment_method` enum includes `balance`, `cashback`; optional `balance_currency` ∈ USD/EUR/BTC/XBT. There is **no** `auto_pay` parameter. | Current scaffold sends wrong fields; must be rewritten. |
+| Airtel India | **[VERIFIED, `evidence/0-airtel-details.txt`]** `product_id: "airtel-india"`, `recipient_type: "phone_number"`, in stock. Packages `"10"` (pays ₹10.59), `"120"`, `"500"`, `"1000"`, `"5000"`. Balance sub-accounts are BTC/EUR/USD only (no INR balance); the price is converted. | 5 purchases of `"10"` ≈ ₹53. |
 | Invoice statuses | `unpaid` → `payment_detected` → `payment_confirmed` → `pending` → `complete` (delivered). Errors: `blocked`, `denied`, `payment_error`. Phone top-up orders show order `status: delivered` and have **no PIN/code**. | Poll until `complete`. Receipt says "talktime delivered"; no masked-PIN theatre. |
-| `search-products` | Builder pack and Bitrefill CLI 0.3 state `intent` is required by the live schema. | Always send `intent`. Confirm in schema dump. |
+| `search-products` | **[VERIFIED by schema dump]** `intent` is the only required field; `query`, `country`, `product_type` (`refill`), `category`, `in_stock`, `page`, `per_page` optional. | Always send `intent`. |
 | Limits | 5 phone top-ups per account per day (builder pack). | Total real purchase budget = 5. Code caps purchases/day. |
 | Other Bitrefill surfaces | CLI `npm i -g @bitrefill/cli` → `bitrefill --json get-invoice-by-id --invoice_id <id>`; Agent Skills `npx skills add bitrefill/agents` (ships `.mcp.json`, `references/safeguards.md`); REST v2 `POST /invoices` with `products[]{product_id, package_id:"<product><&><value>", phone_number}`, `payment_method:"balance"`, `auto_pay:true`; x402 for agent-paid USDC on Base. | MCP primary; CLI for independent verification; skill installed in repo; REST documented as fallback; x402 out of scope. |
 | Stadium txid check | Must be 64 hex. Server calls lightwalletd `testnet.zec.rocks` `GetTransaction`, checks Sapling/Orchard/Ironwood parts. Badge: verified / not found or not shielded / could not check. Explorer link `https://testnet.zcashexplorer.app/transactions/<txid>`. Check never blocks submission. | Send to the agent's `utest1…` UA so the tx has an Ironwood output. |
 | Privacy rubric | Works, Private, Easy, Needed, Continuing: 0–3 each; Bonus 0/1; max 16. **Works = 0 disables any prize.** Ties: Continuing, then Needed. Privacy note = 4 questions, ≤3000 chars. 30-day milestone sentence + link. Demo video **required** when entering Both tracks. Bitrefill feedback never shown publicly. | Works is the gate; invest in Continuing/Needed as tie-breakers. |
 | Bitrefill rubric | Each criterion 0–5: use of Bitrefill stack; followed requirements (real invoice id, README runnable <15 min, guardrails, FEEDBACK.md); innovation (tie-break). | README timed from a fresh clone. |
 | NU7 testnet | NU7 active since height 4,465,026; 25 s blocks; Ironwood pool live; no new value may enter Orchard; UAs route automatically. | Wallet birthday near tip → sync in seconds. |
-| `zcash-devtool` | Only verified CLI that both **sends a memo** and **prints received memos** on public testnet. `wallet init --name X -i <age-identity> -n test -s zecrocks [--birthday H]`; `wallet sync -s zecrocks`; `wallet list-addresses`; `wallet balance`; `wallet send -i <identity> --address <utest1…> --value <zatoshis> --memo "<text>"` prints txid; `wallet list-tx` (text mode) prints `Memo: …` per output (`--json` omits memos). Built with `cargo build --release --all-features`. `-s` accepts `zecrocks` or `host:port`. | Build in Docker (no Rust on dev box); wrap with `child_process.spawn`. |
-| Faucets | Valar `https://faucet.testnet.valargroup.dev` (0.125 TAZ/IP/day); `npx zcash-faucet <address>`; Jino `https://zcashfaucet.jinolabs.xyz` (uptime varies); venue mentors. | Fund one sender wallet in Phase 0. |
+| `zcash-devtool` | Only verified CLI that both **sends a memo** and **prints received memos** on public testnet. `wallet init --name X -i <age-identity> -n test -s zecrocks [--birthday H]`; `wallet sync -s zecrocks`; `wallet list-addresses`; `wallet balance`; `wallet send -i <identity> --address <utest1…> --value <zatoshis> --memo "<text>"` prints txid; `wallet list-tx` (text mode) prints `Memo: …` per output (`--json` omits memos). Built with `cargo build --release --all-features`. `-s` accepts `zecrocks` or `host:port`. **[VERIFIED, `evidence/0-wallets.txt`]** `--all-features` includes `tui`, so every command needs `docker run -t` (else "os error 11" from `Tui::new`) and output carries ANSI escapes to strip. `init` prompts for a mnemonic on stdin; pipe a newline to generate one. `--birthday` defaults to the chain tip. `get-info` prints chain tip JSON. | Build in Docker (no Rust on dev box); wrap with `child_process.spawn`, always `-t`, strip ANSI. |
+| Faucets | Valar `https://faucet.testnet.valargroup.dev` (0.125 TAZ/IP/day); `npx zcash-faucet <address>` (**[VERIFIED, `evidence/0-funding.txt`]** 0.1 TAZ/24h, Argon2id PoW needs Node ≥ 24.7, so run it in `node:24-slim` Docker; took ~4 min); Jino `https://zcashfaucet.jinolabs.xyz` (uptime varies); venue mentors. | Fund one sender wallet in Phase 0. |
 | Noir Wallet | `@noir-wallet/sdk` wraps `window.noirwallet`; `zcash.connect()`, `zcash.sendTransaction({ to, amount, memo, fundingSource: "shielded" })` → txid; memo ≤512 bytes; testnet is a separate extension build (`noir-wallet-v1.0.40-testnet.zip`, load unpacked). | Bonus page. Claimed only with a real txid produced through it. |
 | Nym | Only grant-level lightwalletd work exists; no usable SDK. | Roadmap item only. Never claim integration. |
 | Dev box | Node 22.20, npm 10.9, Docker 29, git 2.46. No Rust. | Node ESM, zero native deps, JSON-file state. |
@@ -57,7 +58,7 @@ Checked against primary sources before writing this plan. If a Phase 0 schema du
 **R1 Watch.** Poll the agent wallet (`sync` + `list-tx`) for new incoming shielded txs and extract memos.
 **R2 Parse.** PP1 memo schema; reject malformed, wrong version, oversize, unknown alias, bad auth tag.
 **R3 Guardrails (pure code, no LLM):** daily INR cap (default 50), per-purchase max (default 50), purchases/day max, cooldown seconds, txid + nonce replay rejection, allow-listed products/package values, persisted JSON ledger with atomic writes.
-**R4 Fulfil via hosted MCP:** `search-products(query, country:"IN", intent)` → `get-product-details(product_id)` (assert exact `package_value`, `recipient_type` requires phone) → `buy-products({ cart_items:[{product_id, package_id, refill_input}], payment_method:"balance" })` → poll `get-invoice-by-id` every 3 s up to 60 s until `complete`.
+**R4 Fulfil via hosted MCP:** `search-products(query, country:"IN", intent)` → `get-product-details(product_id)` (assert exact `package_value`, `recipient_type` requires phone) → `buy-products({ cart_items:[{product_id, package_value, refill_input}], payment_method:"balance" })` → poll `get-invoice-by-id` every 3 s up to 60 s until `complete`.
 **R5 Receipt:** txid, explorer link, invoice id, invoice status, order status, INR amount, remaining cap. No PII. Written to `evidence/receipts/<txid>.json`.
 **R6 Sender CLI:** `npm run send-intent -- --alias family_1 --pv 10` builds memo, computes auth tag, sends 10,000 zatoshis + memo from the user wallet to the agent UA, prints txid + explorer link.
 **R7 Rejection proofs on-chain:** over-cap, unknown alias, bad auth tag, replay (restart watcher) — each logged with its real txid.
@@ -208,19 +209,22 @@ import { Client } from "@modelcontextprotocol/sdk/client/index.js";
 import { StreamableHTTPClientTransport } from "@modelcontextprotocol/sdk/client/streamableHttp.js";
 import { decode } from "@toon-format/toon";
 
-const url = new URL(`https://api.bitrefill.com/mcp/${process.env.BITREFILL_API_KEY}`);
+const url = new URL("https://api.bitrefill.com/mcp");
 const client = new Client({ name: "pocketpilot", version: "0.1.0" });
-await client.connect(new StreamableHTTPClientTransport(url));
+await client.connect(new StreamableHTTPClientTransport(url, {
+  requestInit: { headers: { Authorization: `Bearer ${process.env.BITREFILL_API_KEY}` } },
+}));
 const { tools } = await client.listTools();
 const res = await client.callTool({ name: "search-products", arguments: { query: "Airtel", country: "IN", intent: "private family top-up demo" } });
 const text = res.content.find(c => c.type === "text")?.text ?? "";
 let data; try { data = JSON.parse(text); } catch { data = decode(text); }
 ```
 
-**zcash-devtool via Docker** (`scripts/zdt.ps1` → `docker run --rm -v "${PWD}\wallets:/wallets" pocketpilot/zcash-devtool @args`)
+**zcash-devtool via Docker** (`scripts/zdt.ps1` → `docker run --rm -t -v "${PWD}\wallets:/wallets" pocketpilot/zcash-devtool @args`; `-t` required, see §2)
 ```
-zdt wallet -w /wallets/user  init --name user  -i /wallets/user/key.txt  -n test -s zecrocks --birthday <H>
-zdt wallet -w /wallets/agent init --name agent -i /wallets/agent/key.txt -n test -s zecrocks --birthday <H>
+# init prompts for a mnemonic: pipe a newline (see scripts/zdt.sh header). --birthday defaults to chain tip.
+zdt wallet -w /wallets/user  init --name user  -i /wallets/user/key.txt  -n test -s zecrocks
+zdt wallet -w /wallets/agent init --name agent -i /wallets/agent/key.txt -n test -s zecrocks
 zdt wallet -w /wallets/agent list-addresses
 zdt wallet -w /wallets/user  sync -s zecrocks
 zdt wallet -w /wallets/user  balance

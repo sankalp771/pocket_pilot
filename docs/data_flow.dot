@@ -18,7 +18,7 @@ digraph PocketPilotDataFlow {
 
     BitrefillSearch [label="Step 5: Official Bitrefill Hosted MCP Discovery\nCall 'search-products' (q: 'Airtel', country: 'IN', intent: 'topup')\nCall 'get-product-details' to verify exact package_value ('10')", fillcolor="#ffe6cc", color="#d79b00"];
 
-    BitrefillBuy [label="Step 6: Official Bitrefill Hosted MCP Purchase\nCall 'buy-products' with cart_items [{product_id, package_id:'10', refill_input}]\npayment_method: 'balance' (confirms automatically from pre-funded balance)", fillcolor="#ffe6cc", color="#d79b00"];
+    BitrefillBuy [label="Step 6: Official Bitrefill Hosted MCP Purchase\nCall 'buy-products' with cart_items [{product_id, package_value:'10', refill_input}]\npayment_method: 'balance' (confirms automatically from pre-funded balance)", fillcolor="#ffe6cc", color="#d79b00"];
 
     PollComplete [label="Step 7: Poll to Complete Status\nCall 'get-invoice-by-id' every 3s until status == 'complete'\nTop-up orders report 'delivered'; no code is returned or logged", fillcolor="#d5e8d4", color="#82b366"];
 

@@ -23,5 +23,9 @@
     "agentic-commerce"
   ],
   "author": "PocketPilot Team",
-  "license": "MIT"
+  "license": "MIT",
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.32.2",
+    "@toon-format/toon": "^4.4.0"
+  }
 }

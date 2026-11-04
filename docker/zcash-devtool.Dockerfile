@@ -1,6 +1,7 @@
 # Builds zcash-devtool (ECC's reference wallet CLI) for public testnet use.
 # Build:  docker build -f docker/zcash-devtool.Dockerfile -t pocketpilot/zcash-devtool .
-# Run:    docker run --rm -v "${PWD}/wallets:/wallets" pocketpilot/zcash-devtool wallet -w /wallets/agent --help
+# Run:    docker run --rm -t -v "${PWD}/wallets:/wallets" pocketpilot/zcash-devtool wallet -w /wallets/agent --help
+#         (-t is required: --all-features includes `tui`, which needs a terminal. Wrappers: scripts/zdt.ps1, scripts/zdt.sh)
 # If `--all-features` fails, retry the cargo line without it.
 
 FROM rust:1-bookworm AS build

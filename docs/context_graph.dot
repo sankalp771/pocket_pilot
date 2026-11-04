@@ -38,11 +38,11 @@ digraph FreeSocietyHackContext {
         fillcolor = "#fffbf0";
         color = "#d79b00";
 
-        Bitrefill_Surfaces [label="Official Hosted MCP Surface:\n• https://api.bitrefill.com/mcp/<API_KEY>\n• search-products (intent)\n• get-product-details\n• buy-products (cart_items, refill_input, balance)\n• get-invoice-by-id (poll to 'complete')\n• Also: CLI, Agent Skill, REST v2 fallback", fillcolor="#ffe6cc", color="#d79b00"];
+        Bitrefill_Surfaces [label="Official Hosted MCP Surface:\n• https://api.bitrefill.com/mcp + Bearer key\n• search-products (intent)\n• get-product-details\n• buy-products (cart_items, refill_input, balance)\n• get-invoice-by-id (poll to 'complete')\n• Also: CLI, Agent Skill, REST v2 fallback", fillcolor="#ffe6cc", color="#d79b00"];
         
         IndiaCatalog [label="India Catalog (Best Demos):\n• Airtel Talktime from ₹10 (Cheapest!)\n• Jio Bundles (from ₹12 data)\n• 190 Gift Cards (Swiggy, Flipkart ₹50)\n• Bitrefill Travel eSIM India ($3.88)", fillcolor="#ffe6cc", color="#d79b00"];
         
-        Bitrefill_Gotchas [label="⚠️ Gotchas to Avoid:\n• package_id = exact package_value string ('10')\n• search needs intent!\n• 5 phone top-ups/day limit\n• Only status 'complete' = delivered\n• Codes are cash: never log", fillcolor="#f8cecc", color="#b85450"];
+        Bitrefill_Gotchas [label="⚠️ Gotchas to Avoid:\n• package_value = exact string ('10'); package_id deprecated\n• search needs intent!\n• 5 phone top-ups/day limit\n• Only status 'complete' = delivered\n• Codes are cash: never log", fillcolor="#f8cecc", color="#b85450"];
         
         Bitrefill_Requirements [label="Submission Requirements:\n1. Public Repo & README (<15 min run)\n2. 2-3 min video showing real loop\n3. Real Bitrefill Invoice ID (status: complete)\n4. Guardrails definition (Lane 1)\n5. FEEDBACK.md ($100 Prize!)", fillcolor="#ffe6cc", color="#d79b00"];
     }

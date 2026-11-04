@@ -7,8 +7,8 @@ Status: [PLANNED] until each row's code exists and is verified.
 | Layer | Choice | Why |
 |---|---|---|
 | Agent runtime | Node.js 22 (ESM), plain JavaScript | Installed on the dev box; no build step; zero native dependencies. |
-| Bitrefill commerce | Official hosted MCP `https://api.bitrefill.com/mcp/<API_KEY>` via `@modelcontextprotocol/sdk` (`StreamableHTTPClientTransport`) | Maximum "use of Bitrefill stack" score with the least code. |
-| TOON decoding | `@toon-format/toon` `decode()` | Hosted MCP returns TOON for most tools; `buy-products` returns JSON. |
+| Bitrefill commerce | Official hosted MCP `https://api.bitrefill.com/mcp` + `Authorization: Bearer <API_KEY>` via `@modelcontextprotocol/sdk` (`StreamableHTTPClientTransport`) | Maximum "use of Bitrefill stack" score with the least code. |
+| TOON decoding | `@toon-format/toon` `decode()` | Fallback only: read tools were observed returning JSON in Phase 0; decode TOON if JSON parse fails. |
 | Bitrefill verification | `@bitrefill/cli` (`bitrefill --json get-invoice-by-id --invoice_id <id>`) | Independent second surface to verify invoices. |
 | Bitrefill Agent Skill | `npx skills add bitrefill/agents` (adds `.mcp.json`, `references/safeguards.md`) | Shows skill usage; we cite the safeguards we follow. |
 | Bitrefill REST v2 | `POST /invoices` with `products[]`, `payment_method:"balance"`, `auto_pay:true` | Documented fallback only. |
@@ -26,7 +26,8 @@ Removed from earlier drafts: TypeScript build, SQLite, Next.js dashboard, Python
 |---|---|---|
 | `search-products` | `query:"Airtel"`, `country:"IN"`, `intent:"<why>"` | Find the Airtel India prepaid product id |
 | `get-product-details` | `product_id` | Confirm exact `package_value` (`"10"`), `recipient_type`, price |
-| `buy-products` | `cart_items:[{ product_id, package_id:"10", refill_input:"+91…" }]`, `payment_method:"balance"` | Create and auto-confirm the invoice from balance |
+| `get-balances` | none | Pre-flight: confirm the balance covers the purchase (`doctor.mjs`) |
+| `buy-products` | `cart_items:[{ product_id:"airtel-india", package_value:"10", refill_input:"91…" }]`, `payment_method:"balance"` | Create and auto-confirm the invoice from balance |
 | `get-invoice-by-id` | `invoice_id` | Poll until `status:"complete"` |
 
 Invoice statuses: `unpaid`, `payment_detected`, `payment_confirmed`, `pending`, `complete`; errors `blocked`, `denied`, `payment_error`. Only `complete` counts.

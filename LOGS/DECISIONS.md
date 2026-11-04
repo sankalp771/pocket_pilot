@@ -13,13 +13,15 @@ Accepted. Caps, cooldown, replay and auth checks are pure functions in `src/poli
 Accepted. Bitrefill does not accept ZEC/TAZ; the invoice is paid from a pre-funded Bitrefill balance. The shielded memo is the private, pre-authorised instruction. Docs must never say Zcash "settles" the invoice.
 
 ## ADR 005 — Official hosted MCP as the primary Bitrefill surface
-Accepted. `https://api.bitrefill.com/mcp/<API_KEY>` via `@modelcontextprotocol/sdk`. CLI for verification, Agent Skill installed, REST v2 documented as fallback, x402 out of scope.
+Accepted. `https://api.bitrefill.com/mcp` with `Authorization: Bearer <API_KEY>` via `@modelcontextprotocol/sdk`. CLI for verification, Agent Skill installed, REST v2 documented as fallback, x402 out of scope.
+Amended after the Phase 0 schema dump: the `/mcp/<API_KEY>` URL form is shut down server-side, so the key moves to the Authorization header. This also keeps the key out of URLs and logs.
 
 ## ADR 006 — Private alias registry
 Accepted. Memo carries `to:"family_1"`; the phone number lives only in the local ledger file and is passed to Bitrefill as `refill_input`.
 
 ## ADR 007 — zcash-devtool in Docker instead of `ths` or a JS wallet
 Accepted. `zcash-devtool` is the only verified CLI that sends memos and prints received memos on public testnet. No Rust toolchain on the dev box, so it is built once in Docker (`docker/zcash-devtool.Dockerfile`) and wrapped with `child_process.spawn`. Fallback: WSL + rustup.
+Amended after Phase 0: the `--all-features` build includes the `tui` feature, so commands run with `docker run -t` and the wrapper strips ANSI escapes. Kept instead of rebuilding without `tui` because the image works and a rebuild costs another 20–40 min; rebuild with plain `cargo build --release` if `-t` causes trouble under `spawn`.
 
 ## ADR 008 — JSON-file ledger instead of SQLite
 Accepted. Avoids native modules on Windows and keeps setup under 15 minutes. Atomic temp-file rename; single process.

@@ -52,7 +52,7 @@ Defaults: daily cap ₹50, per-purchase ₹50, 3 purchases/day, 30 s cooldown. A
 
 1. `search-products { query:"Airtel", country:"IN", intent }` → candidate product ids.
 2. `get-product-details { product_id }` → assert `package_value === pv` exists, `recipient_type` requires a phone, read price.
-3. `buy-products { cart_items:[{ product_id, package_id: pv, refill_input: phone }], payment_method:"balance" }` → invoice id (balance payments confirm automatically).
+3. `buy-products { cart_items:[{ product_id, package_value: pv, refill_input: phone }], payment_method:"balance" }` → invoice id (balance payments confirm automatically).
 4. `get-invoice-by-id { invoice_id }` every 3 s, up to 60 s, until `status === "complete"`. Top-up orders report `status: delivered` and carry no code.
 
 ## 6. Receipt
