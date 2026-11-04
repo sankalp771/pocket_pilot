@@ -9,7 +9,7 @@ Fill every `<…>` only from a file in `evidence/`. Do not submit with placehold
 - **Pitch (one line):** A shielded Zcash memo is the private, pre-authorised command that makes a guarded local agent buy a real Indian mobile top-up through Bitrefill's hosted MCP — no phone number ever touches the chain or an LLM.
 - **Repo:** https://github.com/sankalp771/zc_trial
 - **Demo video (required for Both):** `<URL>` (2–3 min)
-- **Technologies:** Zcash NU7 testnet (Ironwood), zcash-devtool, Bitrefill hosted MCP, Bitrefill Agent Skill, Bitrefill REST v2 (read-only fallback), Node.js, Noir Wallet (only if `evidence/6-noir-txid.txt` exists), @bitrefill/cli (only if `evidence/1-cli-verify.txt` exists)
+- **Technologies:** Zcash NU7 testnet (Ironwood), zcash-devtool, Bitrefill hosted MCP, Bitrefill Agent Skill, Bitrefill REST v2 (read-only fallback), Node.js, Noir Wallet v1.0.41 + @noir-wallet/sdk (composer, `evidence/6-noir-txid.txt`), @bitrefill/cli (only if `evidence/1-cli-verify.txt` exists)
 
 ## Privacy track
 - **Txid (64 hex, Ironwood output):** `699da94e77a47b53a2ef29a8f985926778fe64b9fd2568d79c8145da3d358d8f` (from `evidence/4-e2e.txt`; the memo that triggered the purchase below) — explorer https://testnet.zcashexplorer.app/transactions/699da94e77a47b53a2ef29a8f985926778fe64b9fd2568d79c8145da3d358d8f
@@ -24,4 +24,4 @@ Fill every `<…>` only from a file in `evidence/`. Do not submit with placehold
 - **Feedback:** paste `docs/FEEDBACK.md` (real observations only).
 
 ## Bonus
-- Noir Wallet composer txid: **leave blank.** The composer is built, but Noir Wallet can't send on the NU7 testnet (open issue NoirWallet/noir-wallet-sdk#23; our attempt: `evidence/6-noir-blocked.txt`). Fill only if Noir ships NU7 support and `evidence/6-noir-txid.txt` exists.
+- Noir Wallet composer txid: `5cb820d6d457d2b3793cfe346eefa5a9c6849f169e9fff19b38e27ac48245f64` (from `evidence/6-noir-txid.txt`; Noir Wallet v1.0.41 testnet, PP1 memo decoded and allowed by the agent in dry run; screenshot `evidence/6-noir.png`) — explorer https://testnet.zcashexplorer.app/transactions/5cb820d6d457d2b3793cfe346eefa5a9c6849f169e9fff19b38e27ac48245f64

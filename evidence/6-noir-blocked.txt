@@ -43,3 +43,8 @@ was not captured.
 - Shows: the composer side works up to the wallet call (memo composed, wallet connected, approval prompt shown).
 - Doesn't show: a real Noir-sent PP1 memo on-chain. The Bonus stays unclaimed until a Noir build with
   NU7 support exists and a send through the composer produces a txid (evidence/6-noir-txid.txt).
+
+## Resolution (same day)
+Noir released v1.0.41 (2026-11-04 09:27 UTC) with the NU7 WASM. The sdk repo's releases page we had pointed to only
+listed older builds. v1.0.41 testnet build verified (evidence/6-noir-1041-check.txt), wallet restored from the same seed,
+send succeeded: txid 5cb820d6d457d2b3793cfe346eefa5a9c6849f169e9fff19b38e27ac48245f64, evidence/6-noir-txid.txt.

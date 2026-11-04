@@ -1,0 +1,48 @@
+# Phase 6 bonus: PP1 intent sent from Noir Wallet through the composer, decided by the agent (2026-11-04)
+# Result: real testnet txid from Noir Wallet, decoded and ALLOWED by the agent in DRY_RUN=1. Nothing bought.
+
+## Sender: Noir Wallet v1.0.41 testnet build (first build with NU7 support; v1.0.40 failed, evidence/6-noir-blocked.txt)
+- Build verified before install: evidence/6-noir-1041-check.txt (SHA-256 matches Noir's SHA256SUMS; WASM enum ends Nu6_3Nu7).
+- Wallet restored from the same seed as the v1.0.40 attempt (address utest1l74ydk4m…5rv6x3v), funded earlier by
+  f1d09796…6307 and bdd68640…9f10 (0.002 TAZ each, from wallets/user).
+- Composer: `npm run web` → http://localhost:5173, @noir-wallet/sdk 0.1.9, zcash.sendTransaction({ to: <agent UA>,
+  amount: "0.0001", memo, fundingSource: "shielded" }). Auth tag computed in the browser from the pasted INTENT_SECRET.
+- Screenshot: evidence/6-noir.png (composer with the memo + txid, Noir popup "Transaction Submitted"; secret field empty).
+
+## Memo composed in the browser (88 bytes)
+{"v":"PP1","p":"airtel","pv":"10","to":"family_1","n":1793794478,"a":"5d473b31bc5f4ce0"}
+
+## Transaction
+txid: 5cb820d6d457d2b3793cfe346eefa5a9c6849f169e9fff19b38e27ac48245f64
+explorer: https://testnet.zcashexplorer.app/transactions/5cb820d6d457d2b3793cfe346eefa5a9c6849f169e9fff19b38e27ac48245f64
+
+## Agent wallet view after the agent's sync + enhance (zcash-devtool `wallet -w /wallets/agent list-tx`, run after the agent was stopped)
+5cb820d6d457d2b3793cfe346eefa5a9c6849f169e9fff19b38e27ac48245f64
+     Mined: 4582014 (2026-11-04 12:15:40.0 +00:00:00)
+    Amount:   0.00010000 TAZ
+  Fee paid:   0.00002000 TAZ
+  Sent 0 notes, received 1 notes, 1 memos
+  Output 0 (Ironwood)
+    Value:   0.00010000 TAZ
+    Received by account: 54c014c3-3813-4e21-96f7-4f08bb980331 (agent)
+    Memo: Memo::Text("{"v":"PP1","p":"airtel","pv":"10","to":"family_1","n":1793794478,"a":"5d473b31bc5f4ce0"}")
+(Noir paid a 2,000-zat fee and delivered to the agent's Ironwood receiver; our zcash-devtool sends pay 10,000 zats.)
+
+## Agent decision (`DRY_RUN=1 npm run demo`, running since 17:28 IST; log lines as printed, phone masked by the agent)
+search-products: "Airtel" in IN
+get-product-details: airtel-india
+package "10" costs ₹10.65; paying from USD balance
+dry run: would call buy-products for **********77; nothing bought
+[agent] 5cb820d6d457d2b3793cfe346eefa5a9c6849f169e9fff19b38e27ac48245f64 dry run: would buy airtel-india "10" for ₹10.65 → **********77; buy-products not called
+[agent] pass done: 7 memo(s) seen, 1 new
+[demo] ✓ 5cb820d6d4…48245f64 passed every guardrail; Bitrefill quoted ₹10.65 for "10" → **********77.
+[demo]   DRY RUN stopped before buy-products. Set DRY_RUN=0 in .env to buy for real.
+[demo] Today (IST): ₹10.65 of ₹50 spent, 1 of 3 purchases used
+Next pass:
+[agent] skip 5cb820d6d457d2b3793cfe346eefa5a9c6849f169e9fff19b38e27ac48245f64: already in ledger (replay)
+
+## Ledger record (state/ledger.json, gitignored; timestamps/nonce elided)
+{ "txid": "5cb820d6…245f64", "code": "ALLOWED" }  — dry-run decision; this txid can never buy later (ADR 018).
+
+## Timing
+Mined 12:15:40 UTC; the agent's 30 s poll had decided it by 12:18:12 UTC (log read at that time; the decision came on the first pass that saw it mined).

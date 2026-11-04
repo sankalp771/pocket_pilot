@@ -1,0 +1,21 @@
+# Noir Wallet v1.0.41 testnet build: NU7 check before retrying the composer send (2026-11-04)
+# Release: https://github.com/NoirWallet/noir-wallet/releases/tag/v1.0.41 (published 2026-11-04T09:27:34Z, source release/1.0.41 @ 162e7df)
+# Changelog line: "Update the packaged Zcash wallet for NU7 mainnet activation at height 3,543,405."
+# WASM source per wasm-package.lock.json @ release/1.0.41: NoirWallet/zcash-wallet-wasm cb8da9dc (main was 7d6921d, Oct 10)
+
+## 1. gh release download v1.0.41 --repo NoirWallet/noir-wallet (testnet zip + SHA256SUMS), then sha256sum
+expected: 222f2958c4be640d033c72903d8a7eabea2497938231546064c62caace4b1962  noir-wallet-v1.0.41-testnet.zip
+actual:   222f2958c4be640d033c72903d8a7eabea2497938231546064c62caace4b1962 *noir-wallet-v1.0.41-testnet.zip
+
+## 2. manifest.json of the unpacked build
+{"name":"[Testnet] Noir Wallet","version":"1.0.41","manifest_version":3}
+
+## 3. strings -n 8 <wasm> | grep -E 'CanopyNu5|Nu7'  (network-upgrade enum; v1.0.40 and main end at Nu6_3)
+file: unpacked/assets/zcash_wallet_wasm_bg-DiU9rap8.wasm (66497071 bytes)
+FromUtf8ErrorSproutOverwinterBlossomHeartwoodCanopyNu5Nu6Nu6_1Nu6_2Nu6_3Nu7no entry found for key
+
+## 4. SDK/provider API diff main...release/1.0.41 (gh api compare): only zcash_getTransactionHistory removed;
+##    zcash_sendTransaction unchanged, still in the content-script ALLOWED_METHODS. web/app.js + web/composer.js use
+##    detectProvider, getNoirWallet, zcash.connect, zcash.sendTransaction only, so @noir-wallet/sdk@0.1.9 is still compatible.
+
+## Installed for the retry at: C:\Users\PC\noir-wallet-v1.0.41-testnet (Load unpacked)
