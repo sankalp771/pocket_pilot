@@ -30,6 +30,11 @@ Rules: no schedule, no estimates, no "in progress". A line is added only when th
 - [x] Phase 5 finding: the source build of the zcash-devtool image (~28 min) alone exceeds the 15-min README target; the image is now published as `docker.io/sankalp771/pocketpilot-zcash-devtool:1` (same digest, anonymous pull OK) and `setup` pulls it (ADR 018) — evidence/5-image-push.txt
 - [x] Phase 5 finding: `wallet balance` now prints a Rust debug dump followed by the summary lines (`Balance:`, `<pool> Spendable:`), not only the short form seen in Phase 0; `parseBalance` reads the summary — tests/fixtures/balance-user.txt
 - [x] Phase 5 gate: fresh clone into D:\tmp\pp-judge, README only, new wallets, `DRY_RUN=1`: first memo (d10cc01e…139d) detected in 10 min 9 s of command time; faucet 260 s and TAZ confirmations 227 s dominate; nothing bought (still 2 of 5) — evidence/5-fresh-clone-timing.txt
+- [x] Phase 6: official Bitrefill Agent Skill installed in-repo (`.claude/skills/bitrefill/`, `skills-lock.json`), `.mcp.json` with the Bearer header, `.claude/settings.json` denies `buy-products` to the coding agent; ADR 020 cites the `safeguards.md` rules — evidence/6-skill-install.txt
+- [x] Phase 6 finding: the root `.gitignore` rule `wallets/` also hid the skill's `references/wallets/` (8 files); anchored to `/wallets/` — evidence/6-skill-install.txt (24 files listed)
+- [x] Phase 6: read-only REST v2 fallback (`src/bitrefill/restFallback.js`, `npm run bitrefill:rest-check`); Phase 4 invoice over REST agrees with MCP (`complete` / `all_delivered` / `delivered`); nothing bought — evidence/6-rest-fallback.txt
+- [x] Phase 6 findings (for FEEDBACK.md): REST `/accounts/balance` shows only the primary BTC sub-account (0) while MCP `get-balances` shows USD 24.78; the REST invoice reports `status: all_delivered` + `payment.status: complete` and includes the account e-mail (dropped by the client); the skill's `mcp.md` still documents the shut-down `/mcp/<key>` URL and 7 of 12 tools — evidence/6-rest-fallback.txt, tests/fixtures/rest-invoice.json
+- [x] Phase 6: Noir composer built (`web/`, `npm run web`), PP1 rules moved to `src/intent/pp1.js` for the browser, WebCrypto tag equal to the Node tag; `npm test` 127 pass — evidence/6-unit-tests.txt; page runs in headless Edge without the extension — evidence/6-composer-no-wallet.png
 
 ## Not done (everything else)
 See docs/PLAN.md §6 for the phase list. Items move up only with evidence.
@@ -44,7 +49,7 @@ Leftovers:
 - [x] Bitrefill balance > 0: USD 25.00, not refillable (spend rule in CLAUDE.md) — evidence/0-bitrefill-balance.txt
 - [ ] `evidence/1-cli-verify.txt`: `@bitrefill/cli` needs an e-mail login (`npx -y @bitrefill/cli login --email …`, then `verify`), so the user runs `npx -y @bitrefill/cli --json get-invoice-by-id --invoice_id c9e16be2-a031-46d6-80da-016427581a28 > evidence/1-cli-verify.txt` when convenient. Optional: the MCP read-back already confirms `complete`.
 - [ ] Confirm `DEMO_PHONE_E164` (ends in 77) is an Airtel prepaid line. No MCP tool checks the operator. (The Phase 1 top-up was `delivered`, which is as close as Bitrefill gets to confirming it.)
-- [ ] Phase 0.6 Noir Wallet testnet extension (optional bonus prep, done by the user).
+- [ ] Phase 0.6 / 6 Noir Wallet testnet extension installed and funded, then one intent sent through the composer → evidence/6-noir-txid.txt + evidence/6-noir.png (done by the user in a browser; steps in docs/BITREFILL_CREDITS.md Phase 6).
 - [x] Phase 0.7 repo exists and commits are being made after hack start (first: `8362122`, 2026-11-04 11:28 IST). `9f621ac` predates the start: open user decision, see LOGS/HANDOFF.md.
 - [ ] evidence/2-explorer.png (done by the user; explorer returns 403 to scripts).
 

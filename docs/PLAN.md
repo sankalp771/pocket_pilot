@@ -2,7 +2,7 @@
 
 Status key used across this repo: **[PLANNED]** = not started, **[BUILT]** = code exists and runs, **[VERIFIED]** = evidence file exists in `evidence/` and a row exists in `EVIDENCE.md`. Nothing may be called done without **[VERIFIED]**.
 
-Current overall status: Phases 0–5 **[VERIFIED]** (all merged into `main`; from Phase 6 on work happens directly on `main`, ADR 019); Phases 6–9 **[PLANNED]**. A fresh clone reached its first detected memo in 10 min 9 s (`evidence/5-fresh-clone-timing.txt`). The loop works end to end on real rails: PP1 memo txid `699da94e…8d8f` on the public testnet → agent → Bitrefill invoice `ccdd51a2…38f0` `complete`, linked in `evidence/receipts/699da94e…8d8f.json` (`evidence/4-e2e.txt`). Three rejections proven on-chain (`evidence/4-rejections.txt`). Purchases used: 2 of 5. Per-phase status lines are in §6; `docs/EVIDENCE.md` is the source of truth.
+Current overall status: Phases 0–5 **[VERIFIED]** (all merged into `main`; from Phase 6 on work happens directly on `main`, ADR 019); Phase 6 **[BUILT]** (skill + REST fallback verified; Noir composer awaiting its real-extension send); Phases 7–9 **[PLANNED]**. A fresh clone reached its first detected memo in 10 min 9 s (`evidence/5-fresh-clone-timing.txt`). The loop works end to end on real rails: PP1 memo txid `699da94e…8d8f` on the public testnet → agent → Bitrefill invoice `ccdd51a2…38f0` `complete`, linked in `evidence/receipts/699da94e…8d8f.json` (`evidence/4-e2e.txt`). Three rejections proven on-chain (`evidence/4-rejections.txt`). Purchases used: 2 of 5. Per-phase status lines are in §6; `docs/EVIDENCE.md` is the source of truth.
 
 ---
 
@@ -77,11 +77,12 @@ Memo (≤512 bytes, ASCII, ~80 bytes):
 ## 5. Target layout
 
 ```
-package.json                 "type":"module"; deps: @modelcontextprotocol/sdk, @toon-format/toon (.env via Node's process.loadEnvFile, ADR 014); devDeps: esbuild (bonus only)
+package.json                 "type":"module"; deps: @modelcontextprotocol/sdk, @toon-format/toon (.env via Node's process.loadEnvFile, ADR 014); devDeps: esbuild, @noir-wallet/sdk (bonus only)
 .env.example                 see file
-.gitignore                   node_modules, .env, wallets/, state/, web/bundle.js
-.mcp.json                    hosted Bitrefill MCP entry (from the official skill)
-.claude/skills/bitrefill/    `npx skills add bitrefill/agents`
+.gitignore                   node_modules, .env, /wallets/, state/, web/bundle.js, .claude/settings.local.json
+.mcp.json                    hosted Bitrefill MCP entry, Bearer header from $BITREFILL_API_KEY
+.claude/skills/bitrefill/    `npx skills add bitrefill/agents` (skills-lock.json pins it)
+.claude/settings.json        denies buy-products / submit-prepayment-step / update-order to the coding agent
 docker/zcash-devtool.Dockerfile
 scripts/zdt.ps1, zdt.sh      docker run wrapper for zcash-devtool
 scripts/setup.mjs            npm i → docker build → init wallets → print UA + faucet links
@@ -92,9 +93,11 @@ scripts/lint-no-fake.mjs
 src/config.js                env load + fail-fast validation
 src/bitrefill/mcpClient.js   connect, listTools, callTool, TOON/JSON decode, backoff on 429/5xx, 15 s timeout
 src/bitrefill/fulfil.js      search → details → buy → poll
-src/bitrefill/restFallback.js
+src/bitrefill/restFallback.js  read-only REST v2: ping, balance, invoice read-back (ADR 020)
+scripts/rest-check.mjs       npm run bitrefill:rest-check (REST vs MCP invoice read-back)
 src/zcash/devtool.js         spawn wrapper: sync, listAddresses, balance, send, listTxRaw
 src/zcash/memoParser.js      list-tx text → [{txid, height, value, memo}]
+src/intent/pp1.js            PP1 rules with no Node built-ins (shared with the browser) + WebCrypto tag
 src/intent/schema.js         encode/decode/validate PP1
 src/intent/auth.js           HMAC tag
 src/policy/guardrails.js     pure evaluate(ledger, intent, nowMs, cfg) → {allowed, code, reason}
@@ -112,7 +115,8 @@ tests/live/test1_bitrefill.mjs  LIVE=1, consumes 1 purchase
 tests/live/test2_memo.mjs       LIVE=1, no purchase
 tests/live/test3_e2e.mjs        LIVE=1, consumes 1 purchase + 3 rejection memos
 evidence/                    raw outputs <phase>-<what>.txt/.png (masked)
-web/index.html, web/app.js   bonus Noir composer
+web/index.html, web/app.js   bonus Noir composer (DOM); web/composer.js its tested logic
+scripts/web.mjs              npm run web: esbuild bundle + 127.0.0.1 server
 docs/                        this plan + corrected docs + EVIDENCE.md + VALIDATION.md + DEMO_SCRIPT.md
 ```
 
@@ -170,6 +174,7 @@ Each phase ends with a gate and named evidence files. Phases are ordered by risk
 - Install the official skill in-repo; cite which `safeguards.md` rules we follow (dedicated low-balance account; cryptographic pre-authorisation + code caps instead of chat confirmation; codes never logged).
 - `restFallback.js` documented, unused unless MCP is down.
 - B1 Noir composer: `web/` bundled with esbuild; connect → agent UA → compose PP1 (auth tag computed in-browser from a pasted secret, never stored) → `sendTransaction` → txid + explorer link. Tick the bonus only with `evidence/6-noir-txid.txt` + `evidence/6-noir.png`.
+**Status: [BUILT] on `main`, no purchase.** Skill installed in `.claude/skills/bitrefill/` with `npx skills add bitrefill/agents` (`evidence/6-skill-install.txt`); `.mcp.json` + `.claude/settings.json` (coding agent may not call `buy-products`); ADR 020 cites the `safeguards.md` rules we follow and the one we replace (chat confirmation → signed memo + code caps). `restFallback.js` is **read-only** (ping, balance, invoice read-back; it cannot buy, ADR 020): the Phase 4 invoice read over REST agrees with MCP, and REST balance shows only the BTC sub-account (`evidence/6-rest-fallback.txt`). Noir composer: `npm run web`; PP1 rules moved to `src/intent/pp1.js` so the browser runs the agent's `decodeIntent`; WebCrypto tag tested equal to the Node tag; runs in headless Edge without the extension (`evidence/6-composer-no-wallet.png`); `npm test` 127 pass (`evidence/6-unit-tests.txt`). **Open (user, browser):** install the Noir testnet extension, fund it, send one intent → `evidence/6-noir-txid.txt` + `evidence/6-noir.png`. Until then the bonus is not claimed.
 
 ### Phase 7 — Continuing + Needed (tie-breakers)
 - Upstream PR to `zcash/zcash-devtool` `doc/walkthrough.md`: add "send with `--memo`" and "read incoming memos with `list-tx`" (the walkthrough currently lacks both). → `evidence/7-pr-url.txt`.

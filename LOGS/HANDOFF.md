@@ -1,6 +1,6 @@
 # Handoff: start here in a new chat
 
-Read in this order: this file → `CLAUDE.md` (session rules, including the no-refill spend rule) → `docs/BITREFILL_CREDITS.md` (which phases need Bitrefill credits and the exact funded steps) → `LOGS/DEV_LOG.md` (what is done, with evidence) → `docs/PLAN.md` §2 (verified facts) and §6 (phases and gates) → `LOGS/DECISIONS.md` (ADRs 001–019). Then run `git log --oneline --graph -15` to confirm the state below.
+Read in this order: this file → `CLAUDE.md` (session rules, including the no-refill spend rule) → `docs/BITREFILL_CREDITS.md` (which phases need Bitrefill credits and the exact funded steps) → `LOGS/DEV_LOG.md` (what is done, with evidence) → `docs/PLAN.md` §2 (verified facts) and §6 (phases and gates) → `LOGS/DECISIONS.md` (ADRs 001–020). Then run `git log --oneline --graph -15` to confirm the state below.
 
 **Work on `main`** (ADR 019, user, after Phase 5): no new phase branches; commit straight to `main` and push it. Phases 1–5 were built on stacked `phase-N` branches (ADR 013) and are all merged into `main` in order (Phase 5: `ad78198`); those branches stay on `origin` as history.
 
@@ -14,9 +14,10 @@ Read in this order: this file → `CLAUDE.md` (session rules, including the no-r
 | 3 Policy engine | `phase-3`, merged (`13d57c5`) | [VERIFIED] | **Passed**: `npm test` green (`evidence/3-unit-tests.txt`) |
 | 4 Connected agent | `phase-4`, merged | [VERIFIED] | **Passed**: memo txid `699da94e…8d8f` → agent → invoice `ccdd51a2-1d65-46ed-811b-81cb478638f0` `complete`, receipt `evidence/receipts/699da94e…8d8f.json` (`evidence/4-e2e.txt`); 3 on-chain rejections + replay-safe restart (`evidence/4-rejections.txt`); `npm test` 99 pass |
 | 5 Easy | `phase-5`, merged (`ad78198`) | [VERIFIED] | **Passed**: fresh clone → README only → first memo `d10cc01e…139d` detected in 10 min 9 s, `DRY_RUN=1`, nothing bought (`evidence/5-fresh-clone-timing.txt`); doctor all PASS (`evidence/5-doctor.txt`); `npm test` lint + 110 pass |
-| 6–9 | `main` (no branches) | [PLANNED] | See `docs/PLAN.md` §6 |
+| 6 Bitrefill breadth + Noir | `main` | [BUILT] | Skill installed in-repo (`evidence/6-skill-install.txt`); read-only REST fallback, Phase 4 invoice read back over REST = MCP (`evidence/6-rest-fallback.txt`); Noir composer built, `npm test` 127 pass (`evidence/6-unit-tests.txt`), runs in headless Edge (`evidence/6-composer-no-wallet.png`). **Open: the real Noir send** (user, browser) → `evidence/6-noir-txid.txt` + `6-noir.png`; bonus not claimed until then |
+| 7–9 | `main` (no branches) | [PLANNED] | See `docs/PLAN.md` §6 |
 
-**Real purchases used: 2 of 5** today (Phase 5 used none) (2026-11-04: Phase 1 `c9e16be2…`, Phase 4 `ccdd51a2…`). Bitrefill balance USD 25 → ≈ 24.78 (≈ $0.13 per ₹10 top-up). **The balance will not be refilled** (user, 2026-11-04): one purchase per gate that needs one, read-only dry run first, never re-run a step whose evidence exists, never retry `buy-products`. Remaining allocation per ADR 011: Phase 8 video (1), reserve (1), stage demo (1).
+**Real purchases used: 2 of 5** today (Phases 5 and 6 used none) (2026-11-04: Phase 1 `c9e16be2…`, Phase 4 `ccdd51a2…`). Bitrefill balance USD 25 → ≈ 24.78 (≈ $0.13 per ₹10 top-up). **The balance will not be refilled** (user, 2026-11-04): one purchase per gate that needs one, read-only dry run first, never re-run a step whose evidence exists, never retry `buy-products`. Remaining allocation per ADR 011: Phase 8 video (1), reserve (1), stage demo (1).
 
 User wallet TAZ: 6 sends so far × (10,000 + 10,000 fee) zats; ≈ 0.0988 TAZ left (hundreds of intents).
 
@@ -24,9 +25,10 @@ Local state that later phases depend on: `state/ledger.json` (gitignored) holds 
 
 ## Next actions
 
-1. **Phase 6 (Bitrefill breadth + Noir bonus)**, only when the user asks, on `main`. No purchase needed (`docs/BITREFILL_CREDITS.md`).
-2. **User tasks, any time** (browser; the explorer returns 403 to scripts): `evidence/4-explorer.png` ← https://testnet.zcashexplorer.app/transactions/699da94e77a47b53a2ef29a8f985926778fe64b9fd2568d79c8145da3d358d8f (submission txid); `evidence/2-explorer.png` ← https://testnet.zcashexplorer.app/transactions/ed33c8ad78d597432f68e7d05d0b2e5ebebb505d2c12842f07a5fd2368fe17bb; `evidence/4-bitrefill-order.png` ← log in at https://www.bitrefill.com/account/ and screenshot order `ccdd51a2…38f0` (delivered) with the phone number masked; `evidence/1-cli-verify.txt` (`npx -y @bitrefill/cli login --email …`, `verify`, then `npx -y @bitrefill/cli --json get-invoice-by-id --invoice_id ccdd51a2-1d65-46ed-811b-81cb478638f0 > evidence/1-cli-verify.txt`, also read-only).
-3. **Stadium submission txid**: use `699da94e77a47b53a2ef29a8f985926778fe64b9fd2568d79c8145da3d358d8f` (Ironwood output to the agent UA, linked to a real invoice).
+1. **Finish Phase 6's Noir send** (user, browser; no purchase): load the testnet extension (`noir-wallet-v1.0.40-…-testnet.zip`, README → "Noir Wallet composer"), create a wallet, give the agent its shielded `utest1…` address so it can send TAZ from `wallets/user` (or use the Valar faucet). Then `DRY_RUN=1 npm run demo` (Git Bash; the dev `.env` is LIVE without it) + `npm run web` → compose ₹10 / `family_1` → send → `evidence/6-noir-txid.txt` (txid + the agent's dry-run decision line) and `evidence/6-noir.png`. Flip the EVIDENCE row and the Bonus line to [VERIFIED].
+2. **Phase 7 (Continuing + Needed)**, only when the user asks. Ready-made issue material for `bitrefill/agents`: `docs/FEEDBACK.md` (skill `mcp.md` documents the shut-down `/mcp/<key>` URL and 7 of 12 tools; REST balance shows only the BTC sub-account).
+3. **User tasks, any time** (browser; the explorer returns 403 to scripts): `evidence/4-explorer.png` ← https://testnet.zcashexplorer.app/transactions/699da94e77a47b53a2ef29a8f985926778fe64b9fd2568d79c8145da3d358d8f (submission txid); `evidence/2-explorer.png` ← https://testnet.zcashexplorer.app/transactions/ed33c8ad78d597432f68e7d05d0b2e5ebebb505d2c12842f07a5fd2368fe17bb; `evidence/4-bitrefill-order.png` ← log in at https://www.bitrefill.com/account/ and screenshot order `ccdd51a2…38f0` (delivered) with the phone number masked; `evidence/1-cli-verify.txt` (`npx -y @bitrefill/cli login --email …`, `verify`, then `npx -y @bitrefill/cli --json get-invoice-by-id --invoice_id ccdd51a2-1d65-46ed-811b-81cb478638f0 > evidence/1-cli-verify.txt`, also read-only).
+4. **Stadium submission txid**: use `699da94e77a47b53a2ef29a8f985926778fe64b9fd2568d79c8145da3d358d8f` (Ironwood output to the agent UA, linked to a real invoice).
 
 ## Working rules (from the user)
 
@@ -61,6 +63,11 @@ Local state that later phases depend on: `state/ledger.json` (gitignored) holds 
 - **`wallet balance` output** is a Rust debug dump followed by summary lines (`Balance:`, `Sapling/Orchard/Ironwood Spendable:`); `parseBalance` reads the summary. Spendable is 0 until the wallet is synced; doctor syncs first.
 - **Fresh TAZ needs ~4 min of confirmations** before it is spendable (Phase 5: faucet drip 0.1 TAZ received at doctor run 3, spendable at run 9, 20 s apart). The faucet's 24 h limit appears to be per address: a new address got a drip ~22.5 h after our Phase 0 drip.
 - **Don't run `doctor` while the agent is running**: both sync the same wallet DB.
+- **`.gitignore` rules need a leading `/`** for top-level dirs: plain `wallets/` silently hid the Bitrefill skill's `references/wallets/` (Phase 6). Now `/wallets/`.
+- **REST v2 vs MCP** (Phase 6): same Bearer key works on `https://api.bitrefill.com/v2`. REST invoice: `status: all_delivered`, `payment.status: complete`, plus the account e-mail under `user` (dropped by `restFallback.js`). REST `/accounts/balance` shows only the primary BTC sub-account; the USD balance is visible only via MCP `get-balances`. `/ping` is limited to 1 request per 3 s.
+- **Noir composer** must be opened on `http://localhost` (WebCrypto and extension injection need a secure context). Headless Edge on Windows doesn't print `--dump-dom` to a pipe; `--screenshot` via PowerShell `Start-Process -Wait` works.
+- **Noir memo + LIVE agent = real purchase.** A valid ₹10 Noir memo passes the guardrails like any other; run the agent with `DRY_RUN=1` when it arrives so it is decided once without buying.
+- **`git push` returned HTTP 500 twice** (Phase 6) with GitHub status green; it went through on the next commit's push. Retry later, never force.
 
 ## Environment
 
@@ -76,5 +83,5 @@ Local-only state (not in git; a fresh clone must recreate it):
 
 - **Commit `9f621ac`** ("Add PocketPilot planning scaffold") is dated 2026-11-03 15:31 IST, before the 11:00 IST Nov 4 start, and is pushed. Options: ask an organizer whether pre-hack planning docs are acceptable, or rebuild history in a fresh repo with real (current) timestamps and a message saying the docs were prepared beforehand. The agent declined to backdate or forward-date commit timestamps.
 - The `DEMO_PHONE_E164` line received two delivered Airtel top-ups today, which settles the "is it Airtel prepaid" question in practice.
-- Optional: install the Noir Wallet testnet extension (Phase 0.6, bonus prep for Phase 6).
+- Noir Wallet testnet extension: install + fund + one send through the composer (Phase 6's open item, see "Next actions" 1).
 - Browser screenshots: `evidence/4-explorer.png`, `evidence/2-explorer.png`, `evidence/4-bitrefill-order.png` (links in "Next actions" 2). Rows for them already exist in `docs/EVIDENCE.md` as [PLANNED] (user).

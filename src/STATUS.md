@@ -1,6 +1,6 @@
 # src/ status
 
-Branches stack: `phase-5` is built on `phase-4`, which is built on `phase-3`, which is built on `phase-2`, which is built on `phase-1`, which is built on `main`.
+Phases 1–5 were built on stacked `phase-N` branches, all merged into `main`; from Phase 6 on, work happens on `main` (ADR 019).
 
 ## Built (Phase 1, branch `phase-1`)
 - `config.js`: loads `.env`, fail-fast accessors. No mock fallbacks.
@@ -34,6 +34,11 @@ Branches stack: `phase-5` is built on `phase-4`, which is built on `phase-3`, wh
 - `agent/handleIntent.js`: `dryRun` (`DRY_RUN=1`, default in `.env.example`): every step except `buy-products`; outcome `dry_run`, settled `not_bought` (ADR 018). `config.js`: `dryRunEnabled()`.
 - `zcash/devtool.js`: `parseBalance` and `parseAddresses` (against real output, `tests/fixtures/balance-user.txt`), `listAddresses`, `initWallet` (output withheld: it can show the mnemonic), `--entrypoint` support in `dockerArgs`.
 - Outside `src/`: `scripts/setup.mjs`, `scripts/doctor.mjs`, `scripts/faucet.mjs`, `scripts/lint-no-fake.mjs` (first step of `npm test`).
+
+## Built (Phase 6, on `main`)
+- `bitrefill/restFallback.js`: read-only REST v2 client (ping, balance, invoice read-back; Bearer key; drops the account's user/e-mail; masks phones). No purchase path (ADR 020). Script: `scripts/rest-check.mjs`.
+- `intent/pp1.js`: PP1 rules with no Node built-ins (`decodeIntent`, `buildMemo`, `signingInput`, WebCrypto `authTagAsync`), shared with the browser composer. `schema.js` and `auth.js` re-export from it and keep their APIs.
+- Outside `src/`: `web/` (Noir composer: `composer.js` logic, `app.js` DOM, `index.html`), `scripts/web.mjs` (esbuild bundle + 127.0.0.1 server), `.claude/skills/bitrefill/` (official skill), `.mcp.json`, `.claude/settings.json`.
 
 Unit tests for all phases: `tests/unit/` (`npm test`).
 

@@ -20,7 +20,7 @@ Status key: **[PLANNED]** = commands not built yet, **[BUILT]** = commands exist
 | 3 Policy engine | `phase-3` (on `phase-2`) | No (offline) | 0 | [VERIFIED] |
 | 4 Connected agent | `phase-4` (on `phase-3`) | **Yes** (paired purchase only) | 1 (spent) | [VERIFIED]: invoice `ccdd51a2…38f0` complete, linked to txid `699da94e…8d8f` |
 | 5 Easy (setup/doctor/demo) | `phase-5`, merged | No (`DRY_RUN=1`; `doctor` reads the balance) | 0 | [VERIFIED]: fresh clone → detected memo in 10 min 9 s, nothing bought |
-| 6 Bitrefill breadth + Noir bonus | `main` | No | 0 | [PLANNED] |
+| 6 Bitrefill breadth + Noir bonus | `main` | No (REST/MCP read-only calls; Noir send is testnet TAZ only, agent in `DRY_RUN=1`) | 0 | [BUILT]: skill + REST fallback verified; Noir send pending (user, browser) |
 | 7 Continuing + Needed | `main` | No | 0 | [PLANNED] |
 | 8 Docs, video, submission | `main` | **Yes** (video purchase) | 1 | [PLANNED] |
 | 9 Optional NL memo | `main` | No (needs a Claude API key instead) | 0 | [PLANNED] |
@@ -122,8 +122,21 @@ npm run send-intent -- --alias family_1 --pv 10   # terminal 2: testnet TAZ only
 - **The dev box `.env` has no `DRY_RUN` line, so `npm run demo` and `npm start` there are LIVE** and an allowed memo buys a real top-up. That is intended for the Phase 8 video and the stage demo; for anything else, put `DRY_RUN=1` in front of the command.
 - A txid handled in dry-run mode is marked in the ledger and never buys later, so switching to `DRY_RUN=0` needs a new memo.
 
-### Phase 6: no credits needed [PLANNED]
-Skill install, REST fallback docs, Noir composer (testnet TAZ only).
+### Phase 6: no credits needed [BUILT on `main`]
+No funded step and no purchase. Bitrefill calls in this phase are all reads: REST `GET /ping`, `/accounts/balance`, `/invoices/<id>`, and MCP `get-invoice-by-id` / `get-balances`. Purchases used after this phase: still **2 of 5**.
+
+- **Skill install** (done, `evidence/6-skill-install.txt`): `npx -y skills@1.7.6 add bitrefill/agents -a claude-code -s bitrefill --copy -y`. No Bitrefill call.
+- **REST fallback** (done, `evidence/6-rest-fallback.txt`), read-only, re-runnable any time:
+  ```bash
+  npm run bitrefill:rest-check -- --invoice ccdd51a2-1d65-46ed-811b-81cb478638f0
+  ```
+  `restFallback.js` has no purchase path (ADR 020), so it cannot spend. REST `/accounts/balance` shows only the primary BTC sub-account (0); use `node scripts/mcp-call.mjs get-balances` to see the USD balance that pays.
+- **Noir composer send** (open, user in a browser): testnet TAZ only. The agent must run with `DRY_RUN=1` when the Noir memo arrives, or it would buy a real top-up for it (a valid ₹10 memo passes the guardrails). On the dev box the `.env` has no `DRY_RUN`, so:
+  ```bash
+  DRY_RUN=1 npm run demo                 # terminal 1 (Git Bash); the Noir txid is decided once, in dry run, and never buys later
+  npm run web                            # terminal 2; open http://localhost:5173, compose ₹10 for family_1, send with Noir Wallet
+  ```
+  Then save the txid and the agent's decision line to `evidence/6-noir-txid.txt` and a screenshot of the page with the txid to `evidence/6-noir.png`.
 
 ### Phase 7: no credits needed [PLANNED]
 Upstream PR, issue, validation conversations.

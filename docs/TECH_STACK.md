@@ -1,6 +1,6 @@
 # Tech Stack
 
-Status: rows are [PLANNED] until their code exists and is verified. Verified so far (see `docs/EVIDENCE.md`): hosted MCP client + fulfil (Phase 1, real delivered top-up), zcash-devtool wrapper + PP1 memo + HMAC tag (Phase 2, testnet round-trip), guardrails + JSON ledger (Phase 3, offline), connected agent + receipt (Phase 4: real memo → real purchase → receipt, three rejections on-chain, replay-safe restart), `setup` / `faucet` / `doctor` / `demo`, `DRY_RUN` and `lint-no-fake` (Phase 5: fresh clone → first detected memo in 10 min 9 s). Not built yet: REST fallback and Noir composer (Phase 6).
+Status: rows are [PLANNED] until their code exists and is verified. Verified so far (see `docs/EVIDENCE.md`): hosted MCP client + fulfil (Phase 1, real delivered top-up), zcash-devtool wrapper + PP1 memo + HMAC tag (Phase 2, testnet round-trip), guardrails + JSON ledger (Phase 3, offline), connected agent + receipt (Phase 4: real memo → real purchase → receipt, three rejections on-chain, replay-safe restart), `setup` / `faucet` / `doctor` / `demo`, `DRY_RUN` and `lint-no-fake` (Phase 5: fresh clone → first detected memo in 10 min 9 s). Phase 6: official Agent Skill installed in-repo and the read-only REST v2 fallback, both verified (`evidence/6-skill-install.txt`, `evidence/6-rest-fallback.txt`); Noir composer [BUILT] and unit-tested, not yet run with the real extension.
 
 ## Runtime
 
@@ -10,14 +10,14 @@ Status: rows are [PLANNED] until their code exists and is verified. Verified so 
 | Bitrefill commerce | Official hosted MCP `https://api.bitrefill.com/mcp` + `Authorization: Bearer <API_KEY>` via `@modelcontextprotocol/sdk` (`StreamableHTTPClientTransport`) | Maximum "use of Bitrefill stack" score with the least code. |
 | TOON decoding | `@toon-format/toon` `decode()` | Fallback only: read tools were observed returning JSON in Phase 0; decode TOON if JSON parse fails. |
 | Bitrefill verification | `@bitrefill/cli` (`bitrefill --json get-invoice-by-id --invoice_id <id>`) | Independent second surface to verify invoices. |
-| Bitrefill Agent Skill | `npx skills add bitrefill/agents` (adds `.mcp.json`, `references/safeguards.md`) | Shows skill usage; we cite the safeguards we follow. |
-| Bitrefill REST v2 | `POST /invoices` with `products[]`, `payment_method:"balance"`, `auto_pay:true` | Documented fallback only. |
+| Bitrefill Agent Skill | `npx skills add bitrefill/agents` → `.claude/skills/bitrefill/` (pinned in `skills-lock.json`); our own `.mcp.json` (Bearer header) and `.claude/settings.json` (coding agent may not call `buy-products`) | Shows skill usage; ADR 020 lists the `safeguards.md` rules we follow and the one we replace. |
+| Bitrefill REST v2 | `src/bitrefill/restFallback.js`: `GET /ping`, `/accounts/balance`, `/invoices/<id>` with the same Bearer key; `npm run bitrefill:rest-check` | Read-only fallback to check an unfinished purchase when the MCP is down (ADR 014, 020). Never buys. |
 | Zcash wallet | `zcash-devtool` in Docker (`docker/zcash-devtool.Dockerfile`), network `test`, server `zecrocks` (`testnet.zec.rocks:443`). Prebuilt image `docker.io/sankalp771/pocketpilot-zcash-devtool:1` (linux/amd64), pulled by `npm run setup` (ADR 018) | Only verified CLI that both sends a memo and prints received memos. The source build takes ~28 min, so a fresh clone pulls the image instead. |
 | Testnet funds | `zcash-faucet@1.2.1` in a `node:24-slim` container (`npm run faucet`) | Its proof-of-work needs Node ≥ 24.7; the dev box has 22. 0.1 TAZ per drip. |
 | State | `state/ledger.json` (`src/policy/ledger.js`), temp file + fsync + rename | No SQLite / native modules on Windows. |
 | Policy | `src/policy/guardrails.js`, pure `evaluate()` | Deterministic, unit-tested; no network, no LLM (ADR 003, 016). |
-| Auth tag | `node:crypto` HMAC-SHA256, 16 hex chars | Stops strangers triggering the agent with dust. |
-| Bonus UI | Static `web/` page + `@noir-wallet/sdk`, bundled with esbuild | Noir Wallet testnet extension sends the intent memo. |
+| Auth tag | `node:crypto` HMAC-SHA256, 16 hex chars; the browser computes the same tag with WebCrypto (`src/intent/pp1.js` `authTagAsync`, tested equal) | Stops strangers triggering the agent with dust. |
+| Bonus UI | Static `web/` page + `@noir-wallet/sdk@0.1.9`, bundled with `esbuild@0.28.2` (dev dependencies), served on 127.0.0.1 by `npm run web` | Noir Wallet testnet extension sends the intent memo. |
 | Optional LLM | Claude via Anthropic SDK for `PP1-NL` memos only | Guardrails stay deterministic; LLM never sees phone numbers. |
 
 Removed from earlier drafts: TypeScript build, SQLite, Next.js dashboard, Python agent, `ths` (Thus Spoke Zakura) as a hard dependency. `ths` remains an optional local regtest for offline iteration; its txids are never evidence.

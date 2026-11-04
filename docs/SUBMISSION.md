@@ -19,7 +19,7 @@ Fill every `<…>` only from a file in `evidence/`. Do not submit with placehold
 
 ## Agentic Commerce track
 - **Real Bitrefill invoice id (status complete):** `ccdd51a2-1d65-46ed-811b-81cb478638f0` (from `evidence/4-e2e.txt`; Airtel India ₹10, paid from balance, order `delivered`, bought by the agent for the txid above; receipt `evidence/receipts/699da94e…8d8f.json`)
-- **What we reused vs built:** Reused Bitrefill's hosted MCP tools (`search-products`, `get-product-details`, `buy-products`, `get-invoice-by-id`); the official Agent Skill and the CLI are Phase 6/7 items, claim them only once `evidence/` has them. Built the Zcash intent watcher, the PP1 memo protocol with HMAC authorisation, the deterministic guardrail engine with persisted ledger, the private alias registry, and the receipt linkage.
+- **What we reused vs built:** Reused Bitrefill's hosted MCP tools (`search-products`, `get-product-details`, `buy-products`, `get-invoice-by-id`, `get-balances`), the official Agent Skill installed in the repo (`evidence/6-skill-install.txt`; we follow its `safeguards.md`, ADR 020), and REST v2 as a read-only fallback that reads invoices back with the same key (`evidence/6-rest-fallback.txt`). The CLI is not claimed until `evidence/1-cli-verify.txt` exists. Built the Zcash intent watcher, the PP1 memo protocol with HMAC authorisation, the deterministic guardrail engine with persisted ledger, the private alias registry, and the receipt linkage.
 - **Guardrails:** daily cap, per-purchase cap, purchases/day cap, cooldown, txid + nonce replay rejection, product/package allow-list, HMAC auth — all in code before any Bitrefill call.
 - **Feedback:** paste `docs/FEEDBACK.md` (real observations only).
 

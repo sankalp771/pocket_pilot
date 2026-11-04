@@ -2,7 +2,7 @@
 
 > Free Society Hackathon (Zcash + Bitrefill), Mumbai. Tracks: Privacy (Zcash) + Agentic Commerce (Bitrefill).
 
-**Status:** Phase 0 is [VERIFIED]. Phase 1 (Bitrefill rail) is [VERIFIED] and merged: one real ₹10 Airtel top-up was bought through the hosted MCP from the account balance and delivered (invoice `c9e16be2-a031-46d6-80da-016427581a28`, [evidence/1-invoice.txt](evidence/1-invoice.txt)). Phase 2 (Zcash rail) is [VERIFIED] and merged: a signed PP1 memo has round-tripped on the public testnet (`npm run send-intent`, `LIVE=1 npm run test:live:memo`). Phase 3 (offline policy engine: guardrails + ledger) is [VERIFIED] and merged. Phase 4 (connected agent) is [VERIFIED] and merged: a PP1 memo on the public testnet (txid `699da94e…8d8f`) was detected by the agent, passed the guardrails, and bought a real ₹10 top-up (invoice `ccdd51a2…38f0`, `complete`), linked in [evidence/receipts/699da94e…8d8f.json](evidence/receipts/699da94e77a47b53a2ef29a8f985926778fe64b9fd2568d79c8145da3d358d8f.json); three rejection memos were refused on-chain and a restart replayed nothing ([evidence/4-rejections.txt](evidence/4-rejections.txt)). Phase 5 (easy setup) is [VERIFIED] and merged: a fresh clone following the Quickstart below reached its first detected memo in 10 min 9 s ([evidence/5-fresh-clone-timing.txt](evidence/5-fresh-clone-timing.txt)). Phases 6–8 are [PLANNED]. See [docs/PLAN.md](docs/PLAN.md) for the build plan and [docs/EVIDENCE.md](docs/EVIDENCE.md) for what has actually been verified.
+**Status:** Phase 0 is [VERIFIED]. Phase 1 (Bitrefill rail) is [VERIFIED] and merged: one real ₹10 Airtel top-up was bought through the hosted MCP from the account balance and delivered (invoice `c9e16be2-a031-46d6-80da-016427581a28`, [evidence/1-invoice.txt](evidence/1-invoice.txt)). Phase 2 (Zcash rail) is [VERIFIED] and merged: a signed PP1 memo has round-tripped on the public testnet (`npm run send-intent`, `LIVE=1 npm run test:live:memo`). Phase 3 (offline policy engine: guardrails + ledger) is [VERIFIED] and merged. Phase 4 (connected agent) is [VERIFIED] and merged: a PP1 memo on the public testnet (txid `699da94e…8d8f`) was detected by the agent, passed the guardrails, and bought a real ₹10 top-up (invoice `ccdd51a2…38f0`, `complete`), linked in [evidence/receipts/699da94e…8d8f.json](evidence/receipts/699da94e77a47b53a2ef29a8f985926778fe64b9fd2568d79c8145da3d358d8f.json); three rejection memos were refused on-chain and a restart replayed nothing ([evidence/4-rejections.txt](evidence/4-rejections.txt)). Phase 5 (easy setup) is [VERIFIED] and merged: a fresh clone following the Quickstart below reached its first detected memo in 10 min 9 s ([evidence/5-fresh-clone-timing.txt](evidence/5-fresh-clone-timing.txt)). Phase 6 (Bitrefill breadth + Noir bonus) is [BUILT] on `main`: the official Bitrefill Agent Skill is installed in-repo and a read-only REST v2 fallback reads invoices back ([evidence/6-rest-fallback.txt](evidence/6-rest-fallback.txt)); the Noir Wallet composer page is built and tested but has not sent a real transaction yet, so the bonus is not claimed. Phases 7–8 are [PLANNED]. See [docs/PLAN.md](docs/PLAN.md) for the build plan and [docs/EVIDENCE.md](docs/EVIDENCE.md) for what has actually been verified.
 
 ## What it does
 
@@ -49,7 +49,7 @@ Notes: `setup` pulls a prebuilt `zcash-devtool` image (linux/amd64; emulated on 
 ## Tests
 
 ```bash
-npm test                        # [VERIFIED] lint-no-fake (no hard-coded ids in src/) + 110 offline unit tests
+npm test                        # [VERIFIED] lint-no-fake (no hard-coded ids in src/) + 127 offline unit tests (evidence/6-unit-tests.txt)
 npm run doctor                  # [VERIFIED] read-only PASS/WARN/FAIL table (evidence/5-doctor.txt)
 npm run bitrefill:dry-run       # [BUILT] live search + details + balance check; buys nothing
 LIVE=1 npm run test:live:bitrefill   # [VERIFIED] real ₹10 purchase via hosted MCP (consumes 1 of 5 daily top-ups; refuses to re-run once evidence/1-invoice.txt exists)
@@ -61,7 +61,18 @@ LIVE=1 npm run test:e2e         # [BUILT] both of the above in one run (4 sends,
 npm start                       # [VERIFIED] connected agent: watches the agent wallet and fulfils allowed memos (--once for one pass)
 npm run demo                    # [VERIFIED] the same agent with plain-language narration (evidence/5-fresh-clone-timing.txt); DRY_RUN=1 stops before buy-products
 npm run setup / npm run faucet  # [VERIFIED] fresh-clone setup and testnet TAZ (evidence/5-fresh-clone-timing.txt)
+npm run bitrefill:rest-check -- --invoice <id>   # [VERIFIED] read-only REST v2 fallback: ping, balance, invoice read-back vs MCP (evidence/6-rest-fallback.txt)
+npm run web                     # [BUILT] Noir composer on http://localhost:5173 (see below)
 ```
+
+## Noir Wallet composer (bonus) [BUILT, not yet claimed]
+
+A one-page alternative to `npm run send-intent`: it builds the same PP1 memo, computes the auth tag **in the browser** (WebCrypto) from the secret you paste (cleared right after, never stored or sent), and sends it from [Noir Wallet](https://github.com/NoirWallet/noir-wallet-sdk) with `zcash.sendTransaction({ to, amount: "0.0001", memo, fundingSource: "shielded" })`. It refuses mainnet wallets and mainnet agent addresses. The bonus counts only once a real txid sent through it is in `evidence/6-noir-txid.txt`.
+
+1. Install the **testnet** build of Noir Wallet: download `noir-wallet-v1.0.40-…-testnet.zip` from the [releases page](https://github.com/NoirWallet/noir-wallet-sdk/releases), unzip, then in Chrome or Edge open `chrome://extensions` → Developer mode → Load unpacked → the unzipped folder. Create a wallet and fund its shielded address with testnet TAZ (faucet: https://faucet.testnet.valargroup.dev).
+2. `npm run web` and open http://localhost:5173 (it must be `localhost`: WebCrypto and the extension need a secure context).
+3. In another terminal, run the agent: `npm run demo`. Keep `DRY_RUN=1` in `.env` (the default) so the memo is decided without buying.
+4. Connect, check the agent address (filled from `AGENT_UA`), pick ₹10, paste `INTENT_SECRET`, **Compose memo**, then **Send with Noir Wallet** and approve in the extension. The page shows the txid and an explorer link; terminal 1 shows the agent decoding it.
 
 ## Guardrails (code, not prompts) [VERIFIED offline, `evidence/3-unit-tests.txt`]
 
