@@ -1,6 +1,6 @@
 # Handoff: start here in a new chat
 
-Read in this order: this file → `LOGS/DEV_LOG.md` (what is done, with evidence) → `docs/PLAN.md` §2 (verified facts) and §6 (phases and gates) → `LOGS/DECISIONS.md` (ADRs 001–015; 013–014 are on `phase-1`, 015 on `phase-2`). Then run `git branch -a` and `git log --oneline --graph --all` to confirm the state below.
+Read in this order: this file → `CLAUDE.md` (session rules) → `docs/BITREFILL_CREDITS.md` (which phases need Bitrefill credits and how to pass their gates once funded) → `LOGS/DEV_LOG.md` (what is done, with evidence) → `docs/PLAN.md` §2 (verified facts) and §6 (phases and gates) → `LOGS/DECISIONS.md` (ADRs 001–015; 013–014 are on `phase-1`, 015 on `phase-2`). Then run `git branch -a` and `git log --oneline --graph --all` to confirm the state below.
 
 ## Where things stand
 

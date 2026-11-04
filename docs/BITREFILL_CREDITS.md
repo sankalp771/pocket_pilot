@@ -1,0 +1,111 @@
+# Bitrefill credits: what each phase needs and how to pass its gate once funded
+
+We build phase by phase without waiting for Bitrefill credits. This file is the single place that says, for every phase in `docs/PLAN.md` §6, **whether the gate needs a funded Bitrefill balance** and, if it does, **the exact steps to pass that gate once funding arrives**.
+
+Rule (also in `CLAUDE.md`): whenever a phase is built or its gate commands change, update its section here in the same commit. A phase that needs credits stays unmerged until its funded steps below have been run and their evidence exists.
+
+Status key: **[PLANNED]** = commands not built yet, **[BUILT]** = commands exist but haven't been run funded, **[VERIFIED]** = gate passed, evidence linked.
+
+---
+
+## Summary
+
+| Phase | Branch | Needs Bitrefill credits for its gate? | Purchases (of 5/day) | Gate status |
+|---|---|---|---|---|
+| 0 External dependencies | `main` | No (balance check is read-only) | 0 | [VERIFIED] |
+| 1 Bitrefill rail | `phase-1` | **Yes** | 1 | [BUILT], waiting on funding |
+| 2 Zcash rail | `phase-2` | No (testnet TAZ only) | 0 | [VERIFIED] (explorer PNG pending) |
+| 3 Policy engine | not created | No (offline) | 0 | [PLANNED] |
+| 4 Connected agent | not created | **Yes** | 1 | [PLANNED] |
+| 5 Easy (setup/doctor/demo) | not created | No for the gate; `doctor` shows the balance | 0 | [PLANNED] |
+| 6 Bitrefill breadth + Noir bonus | not created | No | 0 | [PLANNED] |
+| 7 Continuing + Needed | not created | No | 0 | [PLANNED] |
+| 8 Docs, video, submission | not created | **Yes** (video purchase) | 1 | [PLANNED] |
+| 9 Optional NL memo | not created | No (needs a Claude API key instead) | 0 | [PLANNED] |
+| Reserve + live stage demo | — | **Yes** | 2 | — |
+
+Total: 5 real purchases, matching the 5 phone top-ups per account per day limit (ADR 011). Code default is `MAX_PURCHASES_PER_DAY=3`; raise it to 5 only on demo day.
+
+---
+
+## 1. Funding the account (done by the user)
+
+The agent cannot fund the account. What we know from the live server (`evidence/0-bitrefill-balance.txt`, `evidence/0-airtel-details.txt`):
+
+- Balances are held in **BTC, EUR or USD sub-accounts**. There is no INR balance; the ₹10 Airtel package is priced in INR and converted, so the cost moves with FX (₹10.59–₹10.66 observed).
+- Each purchase costs about **₹11**. All 5 cost about **₹55**; leave a margin for FX.
+- Sources: add funds to the account balance on bitrefill.com, or ask the Bitrefill mentor at the venue for event credits. We haven't checked deposit minimums or the top-up UI ourselves.
+- The API key in `.env` (`BITREFILL_API_KEY`) must belong to the funded account. Use a dedicated low-balance account (Bitrefill `safeguards.md`).
+- `DEMO_PHONE_E164` must be your own **Airtel prepaid** number (ends in 77; the operator is not checked by any MCP tool).
+
+### Confirm the funding (read-only, buys nothing)
+
+```bash
+node scripts/mcp-call.mjs get-balances --out evidence/0-bitrefill-balance.txt
+```
+
+Pass: at least one sub-account is worth ≥ ₹11 (× the purchases you're about to make). The Phase 1 dry run below shows the INR equivalent per sub-account.
+
+---
+
+## 2. Per-phase steps
+
+### Phase 0: no credits needed [VERIFIED]
+The gate only lists tools and reads product details. Re-run the balance check above after funding so `evidence/0-bitrefill-balance.txt` shows the funded state.
+
+### Phase 1: needs credits, purchase 1 of 5 [BUILT on `phase-1`]
+Gate: a real invoice id with `status: complete`.
+
+```bash
+git checkout phase-1
+node scripts/mcp-call.mjs get-balances --out evidence/0-bitrefill-balance.txt   # read-only
+npm run bitrefill:dry-run                 # search + details + balance check, nothing bought → evidence/1-dry-run.txt
+LIVE=1 npm run test:live:bitrefill        # REAL ₹10 top-up → evidence/1-invoice.txt
+npx -y @bitrefill/cli --json get-invoice-by-id --invoice_id <id printed above> > evidence/1-cli-verify.txt
+```
+
+- Run the dry run first. If it says `INSUFFICIENT_BALANCE`, the account isn't funded enough; don't run the live test.
+- The live test refuses to buy again once `evidence/1-invoice.txt` exists (override: `FORCE_PURCHASE=1`, which spends another purchase).
+- **Never re-run after a timeout or error** (ADR 014). A failed run writes `evidence/1-invoice-error.txt` with any invoice id; check it with `get-invoice-by-id` before trying again, because the invoice may still complete.
+- Then: mark the Phase 1 rows [VERIFIED] in `docs/EVIDENCE.md`, update `LOGS/DEV_LOG.md`, the Phase 1 status in `docs/PLAN.md` and this table, and merge `phase-1` into `main`.
+
+### Phase 2: no credits needed [VERIFIED on `phase-2`]
+Gate: memo round-trips on testnet. Needs only TAZ in the user wallet.
+```bash
+LIVE=1 npm run test:live:memo             # → evidence/2-txid.txt
+```
+
+### Phase 3: no credits needed [PLANNED]
+Offline unit tests (`npm test` → `evidence/3-unit-tests.txt`).
+
+### Phase 4: needs credits, purchase 2 of 5 [PLANNED]
+Gate: one paired (txid, invoice id) receipt + three on-chain rejections + replay-safe restart.
+Needs Phases 1–3 merged, a funded balance, and TAZ for 4 sends (1 real intent + 3 rejection memos; the rejections never reach Bitrefill).
+Planned command: `LIVE=1 npm run test:e2e` → `evidence/4-e2e.txt`, `evidence/4-rejections.txt`, `evidence/receipts/<txid>.json`.
+Build-without-credits path: build and unit-test the watcher, receipt and rejections; the rejection memos can be proven on-chain unfunded. Only the paired purchase waits for funding. **Update this section with exact commands when Phase 4 is built.**
+
+### Phase 5: no credits needed for the gate [PLANNED]
+Gate: README timed from a fresh clone to the first detected memo (`evidence/5-fresh-clone-timing.txt`). `npm run doctor` reports the Bitrefill balance read-only; an empty balance should show as a warning, not block the timing run. **Update when built.**
+
+### Phase 6: no credits needed [PLANNED]
+Skill install, REST fallback docs, Noir composer (testnet TAZ only).
+
+### Phase 7: no credits needed [PLANNED]
+Upstream PR, issue, validation conversations.
+
+### Phase 8: needs credits, purchase 3 of 5 [PLANNED]
+The demo video shows one real end-to-end purchase per `docs/DEMO_SCRIPT.md`. Run the Phase 4 e2e flow on camera. No PII on screen.
+
+### Phase 9: no Bitrefill credits [PLANNED]
+Uses the same guardrails and fulfilment path; needs a Claude API key. A purchase is only needed if you choose to demo it end to end (take it from the reserve).
+
+### Reserve and live stage demo: purchases 4 and 5
+Before the stage demo: `get-balances` (read-only), then set `MAX_PURCHASES_PER_DAY=5` for that run only.
+
+---
+
+## 3. Funding-day checklist (in order)
+1. Fund the account → `get-balances` shows ≥ ₹11 × planned purchases.
+2. Phase 1 funded steps → merge `phase-1`.
+3. If Phase 4 is built: run its funded step → merge.
+4. Record each purchase in `docs/EVIDENCE.md` and the count in `LOGS/HANDOFF.md` ("Real purchases used so far").
