@@ -1,6 +1,6 @@
 # Architecture
 
-Status: [PLANNED]. This describes the target design; nothing below is verified until `docs/EVIDENCE.md` says so.
+Status: target design, verified part by part (`docs/EVIDENCE.md` is the source of truth). [VERIFIED]: PP1 memo round-trip on testnet (§3, Phase 2), guardrails + ledger offline (§4, Phase 3). [BUILT, unfunded]: Bitrefill fulfilment (§5, Phase 1). [PLANNED]: watcher loop, receipt, connected agent (Phase 4).
 
 ## 1. Roles
 
@@ -15,10 +15,11 @@ We never claim Zcash pays Bitrefill.
 ```mermaid
 flowchart TD
     U([User wallet / Noir Wallet]) -->|"1. shielded TAZ + encrypted PP1 memo"| T[("Zcash NU7 testnet<br/>Ironwood pool")]
-    T -->|"2. sync + list-tx"| W[Watcher]
+    T -->|"2. sync + enhance + list-tx"| W[Watcher]
     W -->|"3. decode + auth tag"| P{Guardrails<br/>pure code}
-    P -->|rejected| R[Log rejection with txid]
-    P -->|allowed| A[Alias registry<br/>family_1 → +91…]
+    L[("state/ledger.json<br/>txids, nonces, spend")] --> P
+    P -->|"rejected (code)"| R[Log rejection with txid]
+    P -->|"allowed: record pending in ledger"| A[Alias from .env<br/>family_1 → +91…]
     A --> M[Bitrefill hosted MCP<br/>search → details → buy → poll]
     M -->|"status: complete"| X[Receipt<br/>txid ↔ invoice id]
 ```

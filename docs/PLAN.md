@@ -48,7 +48,7 @@ Checked against primary sources before writing this plan. If a Phase 0 schema du
 3. **No hard-coded txids or invoice ids in `src/`.** `scripts/lint-no-fake.mjs` fails `npm test` if a 64-hex literal or `inv_` literal appears in `src/`.
 4. **No PII or codes in logs.** Phone numbers masked to last 2 digits. Redemption data never printed. `.env`, `wallets/`, `state/` git-ignored.
 5. **Docs describe what exists.** Sections carry `[PLANNED]/[BUILT]/[VERIFIED]`. Final pass deletes anything not shipped.
-6. **Purchase budget = 5.** 1 go/no-go (Phase 1), 1 e2e (Phase 4), 1 video (Phase 8), 1 reserve, 1 live stage demo. Default `MAX_PURCHASES_PER_DAY=3`; raise to 5 only on demo day via env.
+6. **Purchase budget = 5.** 1 go/no-go (Phase 1), 1 e2e (Phase 4), 1 video (Phase 8), 1 reserve, 1 live stage demo. Default `MAX_PURCHASES_PER_DAY=3`, `DAILY_CAP_INR=50`; raise to 5 and 60 only on demo day via env (real prices ≈ ₹10.6 each count against the cap, ADR 016).
 7. **Repo is created on hack day.** Judges inspect commit history. Prepare locally; first commit after hacking starts; then commit small and often.
 
 ---
@@ -77,7 +77,7 @@ Memo (≤512 bytes, ASCII, ~80 bytes):
 ## 5. Target layout
 
 ```
-package.json                 "type":"module"; deps: @modelcontextprotocol/sdk, @toon-format/toon, dotenv; devDeps: esbuild (bonus only)
+package.json                 "type":"module"; deps: @modelcontextprotocol/sdk, @toon-format/toon (.env via Node's process.loadEnvFile, ADR 014); devDeps: esbuild (bonus only)
 .env.example                 see file
 .gitignore                   node_modules, .env, wallets/, state/, web/bundle.js
 .mcp.json                    hosted Bitrefill MCP entry (from the official skill)
@@ -113,7 +113,7 @@ web/index.html, web/app.js   bonus Noir composer
 docs/                        this plan + corrected docs + EVIDENCE.md + VALIDATION.md + DEMO_SCRIPT.md
 ```
 
-Remove from the old scaffold: `src/agent.py`, `src/guardrails.py` (old fake-settlement story — removed), `src/zcashClient.js` (docker-exec `ths` with a fake fallback txid), `src/zcashWatcher.js` (simulation). Keep the guardrail check order and the step-by-step console narration style from the old `src/guardrails.js` / `src/agent.js`.
+Remove from the old scaffold: `src/agent.py`, `src/guardrails.py` (old fake-settlement story — removed), `src/zcashClient.js` (docker-exec `ths` with a fake fallback txid), `src/zcashWatcher.js` (simulation). Keep the step-by-step console narration style from the old `src/agent.js` (the old `src/guardrails.js` was replaced by `src/policy/` and removed in Phase 3).
 
 ---
 
@@ -262,8 +262,8 @@ Pass the memo as a single argv element from Node (`spawn` without a shell) to av
 
 1. `npm test` (unit + lint-no-fake).
 2. `npm run doctor` all PASS.
-3. `LIVE=1 npm run test:memo` → real txid with memo.
-4. `LIVE=1 npm run test:bitrefill` → real invoice `complete`.
+3. `LIVE=1 npm run test:live:memo` → real txid with memo.
+4. `LIVE=1 npm run test:live:bitrefill` → real invoice `complete`.
 5. `LIVE=1 npm run test:e2e` → paired txid↔invoice + 3 rejections + replay-safe restart.
 6. Fresh clone into `D:\tmp\pp-judge`; follow README only; time it.
 7. Explorer page for the submission txid shows a shielded action; paste into Stadium; wait for badge.

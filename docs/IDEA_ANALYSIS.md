@@ -60,8 +60,8 @@
 
 Before any polish, three live checks must pass and leave evidence files (see `docs/EVIDENCE.md`):
 
-1. **Bitrefill rail (`LIVE=1 npm run test:bitrefill`)** — hosted MCP: search → details (exact `package_value "10"`, `recipient_type`) → `buy-products` with `refill_input` and `payment_method:"balance"` → poll until `complete`. Consumes 1 of 5 daily top-ups.
-2. **Zcash rail (`LIVE=1 npm run test:memo`)** — send a PP1 memo from the user wallet to the agent UA on public NU7 testnet; the watcher decodes it from `list-tx`. No purchase.
+1. **Bitrefill rail (`LIVE=1 npm run test:live:bitrefill`)** — hosted MCP: search → details (exact `package_value "10"`, `recipient_type`) → `buy-products` with `refill_input` and `payment_method:"balance"` → poll until `complete`. Consumes 1 of 5 daily top-ups.
+2. **Zcash rail (`LIVE=1 npm run test:live:memo`)** — send a PP1 memo from the user wallet to the agent UA on public NU7 testnet; the watcher decodes it from `list-tx`. No purchase.
 3. **Connected loop (`LIVE=1 npm run test:e2e`)** — real memo → real purchase → receipt links txid ↔ invoice; then over-cap, unknown-alias, bad-auth memos are rejected on-chain and a restart skips already-processed txids.
 
 Nothing in this document is evidence. Only `docs/EVIDENCE.md` rows with artifact files count.

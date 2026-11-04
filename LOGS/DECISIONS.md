@@ -34,7 +34,7 @@ Accepted. A 16-hex HMAC-SHA256 tag over the canonical fields fits easily in the 
 Accepted. Mock mode requires `MOCK=1` and is labelled `[MOCK — NOT EVIDENCE]`; live tests fail loudly without credentials; `lint-no-fake` blocks hard-coded txids/invoice ids in `src/`; docs carry `[PLANNED]/[BUILT]/[VERIFIED]`; `docs/EVIDENCE.md` is the only source of "done".
 
 ## ADR 011 — Purchase budget
-Accepted. Bitrefill allows 5 phone top-ups per account per day. Allocation: Phase 1 go/no-go, Phase 4 e2e, video, reserve, stage demo. Default code cap 3/day; raised to 5 only on demo day.
+Accepted. Bitrefill allows 5 phone top-ups per account per day. Allocation: Phase 1 go/no-go, Phase 4 e2e, video, reserve, stage demo. Default code cap 3/day; raised to 5 only on demo day (with `DAILY_CAP_INR=60`, see ADR 016).
 
 ## ADR 012 — Noir Wallet as bonus, Nym as roadmap
 Accepted. Noir Wallet has a testnet extension build and an SDK `sendTransaction` with memo, so a composer page is feasible and claimed only with a real txid. Nym has no usable SDK for this; it stays in the 30-day roadmap.

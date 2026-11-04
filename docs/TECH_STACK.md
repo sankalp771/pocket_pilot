@@ -1,6 +1,6 @@
 # Tech Stack
 
-Status: [PLANNED] until each row's code exists and is verified.
+Status: rows are [PLANNED] until their code exists and is verified. Built so far (see `docs/EVIDENCE.md`): hosted MCP client + fulfil (Phase 1, unfunded), zcash-devtool wrapper + PP1 memo + HMAC tag (Phase 2, verified on testnet), guardrails + JSON ledger (Phase 3, verified offline).
 
 ## Runtime
 
@@ -13,7 +13,8 @@ Status: [PLANNED] until each row's code exists and is verified.
 | Bitrefill Agent Skill | `npx skills add bitrefill/agents` (adds `.mcp.json`, `references/safeguards.md`) | Shows skill usage; we cite the safeguards we follow. |
 | Bitrefill REST v2 | `POST /invoices` with `products[]`, `payment_method:"balance"`, `auto_pay:true` | Documented fallback only. |
 | Zcash wallet | `zcash-devtool` built in Docker (`docker/zcash-devtool.Dockerfile`), network `test`, server `zecrocks` (`testnet.zec.rocks:443`) | Only verified CLI that both sends a memo and prints received memos. |
-| State | `state/ledger.json` with atomic temp-file rename | No SQLite / native modules on Windows. |
+| State | `state/ledger.json` (`src/policy/ledger.js`), temp file + fsync + rename | No SQLite / native modules on Windows. |
+| Policy | `src/policy/guardrails.js`, pure `evaluate()` | Deterministic, unit-tested; no network, no LLM (ADR 003, 016). |
 | Auth tag | `node:crypto` HMAC-SHA256, 16 hex chars | Stops strangers triggering the agent with dust. |
 | Bonus UI | Static `web/` page + `@noir-wallet/sdk`, bundled with esbuild | Noir Wallet testnet extension sends the intent memo. |
 | Optional LLM | Claude via Anthropic SDK for `PP1-NL` memos only | Guardrails stay deterministic; LLM never sees phone numbers. |
@@ -42,16 +43,18 @@ wallet -w <dir> sync -s zecrocks
 wallet -w <dir> list-addresses
 wallet -w <dir> balance
 wallet -w <dir> send -i <dir>/key.txt -s zecrocks --address <utest1…> --value <zatoshis> --memo "<text>"
+wallet -w <dir> enhance -s zecrocks   # fetch full txs; without it the recipient's list-tx shows no memo (ADR 015)
 wallet -w <dir> list-tx          # text mode prints "Memo: …" per output; --json omits memos
 ```
 
-## Scripts [PLANNED]
+## Scripts
 
 ```
-npm run setup        # deps, docker image, wallets, print UA + faucet links
-npm run doctor       # dependency PASS/FAIL table
-npm run demo         # watcher with narrated output
-npm run send-intent  # user-side sender
-npm test             # unit + lint-no-fake
-LIVE=1 npm run test:memo | test:bitrefill | test:e2e
+npm test                            # [BUILT] offline unit tests (lint-no-fake [PLANNED])
+npm run send-intent -- --alias family_1 --pv 10   # [BUILT] user-side sender
+npm run bitrefill:dry-run           # [BUILT] live search + details + balance check; buys nothing
+LIVE=1 npm run test:live:memo       # [VERIFIED] testnet memo round-trip, no purchase
+LIVE=1 npm run test:live:bitrefill  # [BUILT] real ₹10 purchase (unfunded so far)
+npm run setup | doctor | demo       # [PLANNED] Phase 5
+LIVE=1 npm run test:e2e             # [PLANNED] Phase 4
 ```

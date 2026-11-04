@@ -30,9 +30,9 @@ digraph PocketPilotArchitecture {
 
         MemoWatcher [label="Zcash Intent Watcher\n• Viewing key detection\n• Decrypts encrypted memo\n• Extracts structured JSON", fillcolor="#e1d5e7", color="#9673a6"];
         
-        LocalDB [label="Local Ledger (state/ledger.json)\n• Alias Map: 'family_1' -> '+91…'\n• Processed TxIDs & Nonces\n• TxID <-> Invoice Mapping", shape=cylinder, fillcolor="#fff2cc", color="#d6b656"];
+        LocalDB [label="Local Ledger (state/ledger.json)\n• Processed TxIDs & authenticated nonces\n• Purchases: alias, INR price, status\n• TxID <-> Invoice Mapping\n(alias -> phone lives in .env, never here)", shape=cylinder, fillcolor="#fff2cc", color="#d6b656"];
 
-        PolicyEngine [label="Deterministic Policy Engine\n• Daily Cap (₹50), per-purchase, purchases/day\n• Cooldown\n• HMAC auth tag", fillcolor="#d5e8d4", color="#82b366"];
+        PolicyEngine [label="Deterministic Policy Engine (src/policy/guardrails.js)\n• HMAC auth tag, alias, product/package allow-list\n• txid + nonce replay\n• Cooldown 30 s\n• ₹50/purchase, 3/day, ₹50/day (IST)", fillcolor="#d5e8d4", color="#82b366"];
 
         AgentCore [label="PocketPilot Agent Core\n(Node.js ESM Orchestrator)", fillcolor="#d5e8d4", color="#82b366"];
     end
@@ -46,7 +46,7 @@ digraph PocketPilotArchitecture {
         HostedMCP [label="Official Hosted MCP\n(https://api.bitrefill.com/mcp)\n• search-products\n• get-product-details\n• buy-products\n• get-invoice-by-id", shape=cylinder, fillcolor="#ffe6cc", color="#d79b00"];
 
         BitrefillBackend [label="Bitrefill Settlement & Fulfillment\n(Settled via Balance / Event Credits)", fillcolor="#ffe6cc", color="#d79b00"];
-        Carrier [label="Indian Mobile Carrier\n(Airtel / Jio Talktime)", shape=ellipse, fillcolor="#ffe6cc", color="#d79b00"];
+        Carrier [label="Indian Mobile Carrier\n(Airtel Talktime)", shape=ellipse, fillcolor="#ffe6cc", color="#d79b00"];
     end
 
     // Sequence Connections
@@ -55,11 +55,10 @@ digraph PocketPilotArchitecture {
     NU7Testnet -> MemoWatcher [label="3. Watcher detects payment"];
     MemoWatcher -> AgentCore [label="4. Decrypted Intent"];
     
-    AgentCore -> LocalDB [label="5. Nonce check & alias lookup"];
-    LocalDB -> AgentCore [label="Target verified"];
-
-    AgentCore -> PolicyEngine [label="6. Validate against daily cap"];
-    PolicyEngine -> AgentCore [label="Approved (<= ₹50)"];
+    AgentCore -> PolicyEngine [label="5. evaluate(ledger, memo)"];
+    LocalDB -> PolicyEngine [label="txids, nonces, today's spend"];
+    PolicyEngine -> AgentCore [label="6. ALLOWED + maxInr, or a rejection code"];
+    AgentCore -> LocalDB [label="Record decision\n(pending purchase saved before buy)"];
 
     AgentCore -> HostedMCP [label="7. search-products & details\n(package_value: '10')"];
     HostedMCP -> AgentCore [label="Pricing & packages"];
