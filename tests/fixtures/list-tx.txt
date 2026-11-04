@@ -1,0 +1,11 @@
+Transactions:
+181534918ec79f876e0d25934fcedab80c25b96cee99f98c1f8ea2857569e808
+     Mined: 4581198 (2026-11-04 6:46:36.0 +00:00:00)
+    Amount:   0.00010000 TAZ
+  Fee paid:   0.00010000 TAZ
+  Sent 0 notes, received 1 notes, 1 memos
+  Output 1 (Ironwood)
+    Value:   0.00010000 TAZ
+    Received by account: 54c014c3-3813-4e21-96f7-4f08bb980331 (agent)
+    To: utest1yka7hyrh8cyynhpsw653ml9dte7tnaag0j25s3g7pgmyzs5x73t57qcjy5gadmd8l9qdmtr3z42gwla0cwnz96ajp9g7wvysll9lz64aehenfcrw54x3tgfvr93k3962m5249zge9pd2psa5qkupk079rm6a9e5dvgkmpw75rsv2hg9zfnuu008nt7aas6tz9gwtwepq54uvq8yehqp
+    Memo: Memo::Text("{"v":"PP1","p":"airtel","pv":"10","to":"family_1","n":1793774776,"a":"cad48d83eb690c3a"}")
