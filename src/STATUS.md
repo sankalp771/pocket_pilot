@@ -26,7 +26,7 @@ Branches stack: `phase-4` is built on `phase-3`, which is built on `phase-2`, wh
 - `agent/receipt.js`: `evidence/receipts/<txid>.json` for complete purchases; masked phone, no redemption data.
 - `agent/runtime.js`: `createAgent()` wires it together and sets `watchFromHeight` on the first run. `cli/agent.js`: `npm start` (loop) or `--once`.
 - `policy/ledger.js` gained `watchFromHeight`; `zcash/devtool.js` gained `chainTipHeight`; `bitrefill/fulfil.js` attaches the quoted price to errors after `buy-products` may have been sent.
-- Live test: `tests/live/test3_e2e.mjs` (`npm run test:e2e`, or `test:e2e:rejections` for the no-purchase part).
+- Live test: `tests/live/test3_e2e.mjs` (`test:e2e:rejections` for the no-purchase part, `test:e2e:paired` for the purchase, `test:e2e` for both). Both halves ran and passed (`evidence/4-rejections.txt`, `evidence/4-e2e.txt`).
 - Removed in Phase 4: the old CommonJS `agent.js` and `tests/test3_connected_loop.js` (both mock-only, both broken under `"type":"module"`).
 
 Unit tests for all phases: `tests/unit/` (`npm test`).

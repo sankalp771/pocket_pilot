@@ -1,6 +1,6 @@
 # Privacy & Trust Note
 
-Status: [PLANNED] draft; final text must match what shipped. Limit 3000 characters.
+Status: [BUILT] draft that matches what shipped in Phases 1–4 (`docs/EVIDENCE.md`); final wording in Phase 8. Limit 3000 characters.
 
 **1. What stays private?**
 The instruction itself. The purchase intent (product, denomination, recipient alias, nonce, auth tag) travels only inside the encrypted memo of a shielded Ironwood transaction on the Zcash NU7 testnet. On-chain observers see a shielded transaction and nothing else: no sender, no recipient, no amount, no memo. The recipient's phone number is never on-chain; the memo carries an alias (`family_1`) that only the agent's local registry can resolve. The agent uses no LLM in the decision path, so no phone number or intent is sent to any model provider. Spending policy (caps, cooldowns, replay checks) runs locally in code.

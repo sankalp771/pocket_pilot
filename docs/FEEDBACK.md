@@ -1,11 +1,17 @@
 # Bitrefill Developer Feedback
 
-Status: [PLANNED]. This file is empty on purpose. It is filled in Phase 8 **only** from observations recorded in `evidence/` during Phases 0, 1 and 4. Each item must cite the evidence file and the exact request/response (masked). No hypothetical friction.
+Status: [BUILT] from Phase 0, 1 and 4 evidence; final wording in Phase 8. Every item cites the evidence file and the exact request/response (masked). No hypothetical friction.
 
 ## What worked
 - **Observed** (`evidence/1-invoice.txt`, Phase 1, 2026-11-04): `buy-products` with `payment_method: "balance"` and `balance_currency: "USD"` for `airtel-india` package `"10"`: `payment_confirmed_time` 1.5 s after `created_time`, order `delivered` 19 s after; charged USD 0.11. No prepayment step, no confirmation prompt, nothing to redeem. Exactly what an unattended agent needs.
 - **Observed** (`evidence/1-dry-run.txt`): `get-product-details` with `currency: "INR"` returns `account_balances` with each sub-account's `equivalent_in_product_currency`, so a pre-purchase affordability check needs no extra call.
 - The `agent_instructions` string on the `buy-products` reply ("Balance payment initiated. Invoice will confirm automatically. Poll status: get-invoice-by-id…") is accurate and would have saved us the error below had we read it from the reply at runtime.
+- **Observed** (`evidence/4-e2e.txt`, Phase 4, 2026-11-04): with the shape fixes in place, the unattended agent's 3 s poll saw `unpaid` → `payment_confirmed` → `complete` and the order `delivered` well inside its 60 s budget, second purchase of the day, no human in the loop.
+
+## Suggestions we would adopt ourselves
+- Unwrap `{ response, agent_instructions }` defensively and read `invoice_status ?? status` (done in `src/bitrefill/fulfil.js`).
+- Treat `payment_link`, `checkout_url` and `access_link` as credentials: never log them (done in `redact()`).
+- Read `agent_instructions` at runtime and surface it in logs; it is the most reliable description of what just happened.
 
 ## What didn't / friction
 Format per item: **Observed** (evidence file, what we sent, what came back) → **Impact** → **Suggestion**.
@@ -17,8 +23,5 @@ Format per item: **Observed** (evidence file, what we sent, what came back) → 
 - **Observed** (`evidence/1-invoice.txt`): `payment_link`, `checkout_url` and `orders[].access_link` embed a `#<token>` fragment that opens the invoice/order page without login. → **Impact**: any agent that logs raw tool output leaks an access credential; we had to add three keys to our redaction list. → **Suggestion**: mark those fields as sensitive in the schema, or return the token separately so clients can drop it.
 - _(still to verify, not to assume: 429 behaviour and headers; CLI vs MCP parity — the CLI logs in by e-mail code, not by API key, so it is not a drop-in cross-check for an API-key integration)_
 
-## Suggestions we would adopt ourselves
-- _(only after they are grounded in an observed item above)_
-
 ## Surfaces used
-- Hosted MCP (primary), `@bitrefill/cli` (verification), Agent Skill (installed), REST v2 (documented fallback, used: yes/no).
+- Hosted MCP (primary; every purchase and read in `evidence/` went through it). `@bitrefill/cli`: installed and inspected, not used for verification yet (it logs in by e-mail code, see above). Agent Skill: Phase 6, not installed yet. REST v2: documented fallback only, not used.

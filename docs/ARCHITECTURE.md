@@ -1,6 +1,6 @@
 # Architecture
 
-Status: target design, verified part by part (`docs/EVIDENCE.md` is the source of truth). [VERIFIED]: PP1 memo round-trip on testnet (§3, Phase 2), guardrails + ledger offline (§4, Phase 3). [BUILT, unfunded]: Bitrefill fulfilment (§5, Phase 1). [BUILT, Phase 4]: watcher, decision handler, receipt and `npm start`; their gate needs the funded purchase and is recorded in `docs/EVIDENCE.md`.
+Status: [VERIFIED] end to end (`docs/EVIDENCE.md` is the source of truth). Bitrefill fulfilment with a real delivered top-up (§5, Phase 1); PP1 memo round-trip on testnet (§3, Phase 2); guardrails + ledger offline (§4, Phase 3); the whole loop §2 on real rails: memo txid `699da94e…8d8f` → agent → invoice `ccdd51a2…38f0` `complete`, receipt in `evidence/receipts/` (§6), three rejections refused on-chain and a replay-safe restart (§7) (Phase 4, `evidence/4-e2e.txt`, `evidence/4-rejections.txt`).
 
 ## 1. Roles
 

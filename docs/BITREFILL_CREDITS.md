@@ -108,7 +108,7 @@ LIVE=1 npm run test:e2e:paired             # dry-run preflight (buys nothing) �
 - The test refuses to send the paid memo if the read-only preflight finds the balance short, and refuses to run again once `evidence/4-e2e.txt` exists (override `FORCE_PURCHASE=1` spends another purchase; don't).
 - `LIVE=1 npm run test:e2e` (full) would redo the three rejections and the purchase in one run: 4 sends, ~20 min, same single purchase. Use `test:e2e:paired` when `4-rejections.txt` already exists.
 - Cross-verify the invoice id printed in `evidence/4-e2e.txt` with `npx -y @bitrefill/cli --json get-invoice-by-id --invoice_id <id>` if you want a second source; it is read-only.
-- Then: mark the Phase 4 rows [VERIFIED] in `docs/EVIDENCE.md`, update `LOGS/DEV_LOG.md`, `docs/PLAN.md` §6 and this table, merge `phase-4` into `main`.
+- Done after the run: Phase 4 rows [VERIFIED] in `docs/EVIDENCE.md`, `LOGS/DEV_LOG.md`, `docs/PLAN.md` §6 and this table updated, `phase-4` merged into `main`.
 
 ### Phase 5: no credits needed for the gate [PLANNED]
 Gate: README timed from a fresh clone to the first detected memo (`evidence/5-fresh-clone-timing.txt`). `npm run doctor` reports the Bitrefill balance read-only; an empty balance should show as a warning, not block the timing run. **Update when built.**
@@ -131,7 +131,7 @@ Before the stage demo: `get-balances` (read-only), then set `MAX_PURCHASES_PER_D
 ---
 
 ## 3. Funding-day checklist (in order)
-1. Fund the account → `get-balances` shows ≥ ₹11 × planned purchases.
-2. Phase 1 funded steps on `phase-1` → merge `phase-1` into `main` → merge it forward into `phase-2`, `phase-3`, … → merge the gated later phases into `main` in order.
-3. If Phase 4 is built: run its funded step → merge.
-4. Record each purchase in `docs/EVIDENCE.md` and the count in `LOGS/HANDOFF.md` ("Real purchases used so far").
+1. ~~Fund the account~~ done 2026-11-04 (USD 25, not refillable).
+2. ~~Phase 1 funded step → merge → forward merges~~ done (`a2976bf`).
+3. ~~Phase 4 funded step → merge~~ done (`383957b`).
+4. Still ahead: Phase 8 video (purchase 3), reserve (4), stage demo (5). Before each: `get-balances` (read-only), then the one `LIVE=1` run, then record it in `docs/EVIDENCE.md` and the count in `LOGS/HANDOFF.md` ("Real purchases used").

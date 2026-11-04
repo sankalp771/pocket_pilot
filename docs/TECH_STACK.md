@@ -1,6 +1,6 @@
 # Tech Stack
 
-Status: rows are [PLANNED] until their code exists and is verified. Built so far (see `docs/EVIDENCE.md`): hosted MCP client + fulfil (Phase 1, verified with a real delivered top-up), zcash-devtool wrapper + PP1 memo + HMAC tag (Phase 2, verified on testnet), guardrails + JSON ledger (Phase 3, verified offline), connected agent + receipt (Phase 4, rejections proven on-chain; paired purchase per `docs/BITREFILL_CREDITS.md`).
+Status: rows are [PLANNED] until their code exists and is verified. Verified so far (see `docs/EVIDENCE.md`): hosted MCP client + fulfil (Phase 1, real delivered top-up), zcash-devtool wrapper + PP1 memo + HMAC tag (Phase 2, testnet round-trip), guardrails + JSON ledger (Phase 3, offline), connected agent + receipt (Phase 4: real memo → real purchase → receipt, three rejections on-chain, replay-safe restart). Not built yet: `setup`, `doctor`, `demo`, `lint-no-fake` (Phase 5), REST fallback and Noir composer (Phase 6).
 
 ## Runtime
 
@@ -54,9 +54,11 @@ npm test                            # [BUILT] offline unit tests (lint-no-fake [
 npm run send-intent -- --alias family_1 --pv 10   # [BUILT] user-side sender
 npm run bitrefill:dry-run           # [BUILT] live search + details + balance check; buys nothing
 LIVE=1 npm run test:live:memo       # [VERIFIED] testnet memo round-trip, no purchase
-LIVE=1 npm run test:live:bitrefill  # [BUILT] real ₹10 purchase (unfunded so far)
+LIVE=1 npm run test:live:bitrefill  # [VERIFIED] real ₹10 purchase; refuses to re-run while evidence/1-invoice.txt exists
+node tests/live/test1_bitrefill.mjs --verify-invoice <id>   # [BUILT] read-only read-back of an invoice
 npm run setup | doctor | demo       # [PLANNED] Phase 5
-npm start                           # [BUILT] Phase 4 connected agent (--once for one pass)
-LIVE=1 npm run test:e2e:rejections  # [BUILT] Phase 4 on-chain rejections + restart, testnet only
-LIVE=1 npm run test:e2e             # [BUILT] Phase 4 full gate; the purchase part needs funding
+npm start                           # [VERIFIED] Phase 4 connected agent (--once for one pass)
+LIVE=1 npm run test:e2e:rejections  # [VERIFIED] Phase 4 on-chain rejections + restart, testnet only
+LIVE=1 npm run test:e2e:paired      # [VERIFIED] Phase 4 real memo → real purchase → receipt; refuses to re-run while evidence/4-e2e.txt exists
+LIVE=1 npm run test:e2e             # [BUILT] both of the above in one run (4 sends, 1 purchase); not needed again
 ```

@@ -43,7 +43,7 @@
   - `search-products` (with `intent`)
   - `get-product-details` (verifying exact `package_value: "10"` and `recipient_type`)
   - `buy-products` (`cart_items[{ product_id:"airtel-india", package_value:"10", refill_input:"91…" }]`, `payment_method:"balance"`)
-  - `get-invoice-by-id` (polled until `status: complete`)
+  - `get-invoice-by-id` (polled until `invoice_status: complete`)
 - **Real Indian Products**: Airtel talktime from ₹10 (the cheapest real demo purchase in the catalog).
 - **Codes are Cash**: top-ups carry no code; nothing from `redemption_info` is ever logged.
 - **Breadth**: official Agent Skill installed in the repo; CLI used to independently verify invoices; REST v2 documented as fallback.
@@ -56,12 +56,12 @@
 
 ---
 
-## 4. The 3 Go/No-Go Checks (status: [PLANNED], none run yet)
+## 4. The 3 Go/No-Go Checks (status: all three [VERIFIED] on 2026-11-04)
 
-Before any polish, three live checks must pass and leave evidence files (see `docs/EVIDENCE.md`):
+Three live checks had to pass and leave evidence files (see `docs/EVIDENCE.md`):
 
-1. **Bitrefill rail (`LIVE=1 npm run test:live:bitrefill`)** — hosted MCP: search → details (exact `package_value "10"`, `recipient_type`) → `buy-products` with `refill_input` and `payment_method:"balance"` → poll until `complete`. Consumes 1 of 5 daily top-ups.
-2. **Zcash rail (`LIVE=1 npm run test:live:memo`)** — send a PP1 memo from the user wallet to the agent UA on public NU7 testnet; the watcher decodes it from `list-tx`. No purchase.
-3. **Connected loop (`LIVE=1 npm run test:e2e`)** — real memo → real purchase → receipt links txid ↔ invoice; then over-cap, unknown-alias, bad-auth memos are rejected on-chain and a restart skips already-processed txids.
+1. **Bitrefill rail (`LIVE=1 npm run test:live:bitrefill`)** — hosted MCP: search → details (exact `package_value "10"`, `recipient_type`) → `buy-products` with `refill_input` and `payment_method:"balance"` → poll until `invoice_status: complete`. **Passed**: invoice `c9e16be2…1a28`, delivered in 19 s (`evidence/1-invoice.txt`). 1 of 5 daily top-ups.
+2. **Zcash rail (`LIVE=1 npm run test:live:memo`)** — send a PP1 memo from the user wallet to the agent UA on public NU7 testnet; the watcher decodes it from `list-tx`. **Passed**: txid `ed33c8ad…17bb`, decoded 33.6 s after broadcast (`evidence/2-txid.txt`). No purchase.
+3. **Connected loop (`LIVE=1 npm run test:e2e:rejections` + `test:e2e:paired`)** — real memo → real purchase → receipt links txid ↔ invoice; over-cap, unknown-alias, bad-auth memos rejected on-chain; a restart skips already-processed txids. **Passed**: txid `699da94e…8d8f` ↔ invoice `ccdd51a2…38f0` (`evidence/4-e2e.txt`), rejections `2216…4c05` / `24ab…d3a5` / `c93d…81df` (`evidence/4-rejections.txt`). 1 more top-up.
 
 Nothing in this document is evidence. Only `docs/EVIDENCE.md` rows with artifact files count.

@@ -48,9 +48,10 @@ npm run bitrefill:dry-run       # [BUILT] live search + details + balance check;
 LIVE=1 npm run test:live:bitrefill   # [VERIFIED] real ₹10 purchase via hosted MCP (consumes 1 of 5 daily top-ups; refuses to re-run once evidence/1-invoice.txt exists)
 node tests/live/test1_bitrefill.mjs --verify-invoice <id>   # [BUILT] read-only read-back of an existing invoice
 LIVE=1 npm run test:live:memo   # [VERIFIED] real testnet send + detect (no purchase)
-LIVE=1 npm run test:e2e:rejections   # [BUILT] 3 on-chain rejections + replay-safe restart; testnet TAZ only, no purchase
-LIVE=1 npm run test:e2e         # [BUILT] the above + real memo → real purchase (needs a funded balance; refuses to send otherwise)
-npm start                       # [BUILT] connected agent: watches the agent wallet and fulfils allowed memos (--once for one pass)
+LIVE=1 npm run test:e2e:rejections   # [VERIFIED] 3 on-chain rejections + replay-safe restart; testnet TAZ only, no purchase
+LIVE=1 npm run test:e2e:paired  # [VERIFIED] real memo → agent buys a real top-up → receipt; refuses to re-run once evidence/4-e2e.txt exists
+LIVE=1 npm run test:e2e         # [BUILT] both of the above in one run (4 sends, 1 purchase); not needed again
+npm start                       # [VERIFIED] connected agent: watches the agent wallet and fulfils allowed memos (--once for one pass)
 ```
 
 ## Guardrails (code, not prompts) [VERIFIED offline, `evidence/3-unit-tests.txt`]
