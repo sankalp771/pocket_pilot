@@ -16,7 +16,7 @@ Read in this order: this file → `CLAUDE.md` (session rules, including the no-r
 
 **Real purchases used: 2 of 5** (Phase 1 `c9e16be2…`, Phase 4 `ccdd51a2…`). Balance ≈ USD 24.78, **not refillable**. Remaining: Phase 8 video (1), reserve (1), stage demo (1). The dev ledger shows ₹10.65 of ₹50 and 1 of 3 purchases used today (IST), so the video purchase passes the default caps.
 
-Wallets: user ≈ 0.0936 TAZ (11 sends so far). The user's Noir wallet (v1.0.41, seed held by the user) has ≈ 0.0039 TAZ left. Agent wallet holds 9 memos, all in the ledger (7 decisions + 2 below `watchFromHeight`).
+Wallets: user ≈ 0.0932 TAZ (13 sends so far). The user's Noir wallet (v1.0.41, seed held by the user) has ≈ 0.0039 TAZ left. Agent wallet holds 11 memos, all in the ledger (9 decisions + 2 below `watchFromHeight`). User-facing manual: `docs/MANUAL.md` (walkthrough run: `evidence/8-manual-run.txt`).
 
 ## Next actions
 
@@ -55,7 +55,7 @@ Wallets: user ≈ 0.0936 TAZ (11 sends so far). The user's Noir wallet (v1.0.41,
 
 - `.env`: Bitrefill key, `DEMO_PHONE_E164` (ends in 77), `AGENT_UA`, `INTENT_SECRET`, `ANTHROPIC_API_KEY` (added by the user for Phase 9); no `DRY_RUN`, no `NL_MEMO`.
 - `wallets/user`, `wallets/agent`; `wallets/walkthrough` (Phase 7 throwaway, safe to delete).
-- `state/ledger.json`: `watchFromHeight` 4581317, 7 decisions (incl. the two Phase 9 txids), 1 complete purchase. **Keep it.**
+- `state/ledger.json`: `watchFromHeight` 4581317, 9 decisions (incl. the two Phase 9 txids and the two manual-walkthrough txids), 1 complete purchase. **Keep it.**
 - `C:\Users\PC\noir-wallet-v1.0.41-testnet` (the loaded extension; don't delete while it's in Chrome). `D:\tmp\noir-1041`, `D:\tmp\noir-wallet`, `D:\tmp\zcash-devtool-upstream` (Phase 7 PR branch; remote `fork` = `sankalp771/zcash-devtool`), `D:\tmp\pp-judge`: all safe to delete except the extension folder.
 
 ## Open decisions for the user

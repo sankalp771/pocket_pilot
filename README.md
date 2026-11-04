@@ -90,6 +90,7 @@ Daily INR cap (default ₹50), per-purchase max (₹50), purchases/day max (3), 
 
 ## Docs
 
+- [docs/MANUAL.md](docs/MANUAL.md) — user manual: modes, daily use, refusals, browser sender, plain-text memos, troubleshooting
 - [docs/PLAN.md](docs/PLAN.md) — build plan / PRD, verified facts, phases, rubric map
 - [docs/EVIDENCE.md](docs/EVIDENCE.md) — evidence ledger
 - [docs/BITREFILL_CREDITS.md](docs/BITREFILL_CREDITS.md) — which phases spend Bitrefill balance, and the exact funded steps
