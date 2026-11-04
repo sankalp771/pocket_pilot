@@ -7,11 +7,11 @@ Read in this order: this file → `LOGS/DEV_LOG.md` (what is done, with evidence
 | Phase | Branch | Status | Gate |
 |---|---|---|---|
 | 0 External dependencies | `main` | [VERIFIED] | Passed: tools listed, Airtel `"10"` confirmed, zcash-devtool runs, user wallet has TAZ |
-| 1 Bitrefill rail | `phase-1` | [BUILT], not merged | **Not passed**: needs a real invoice `complete`. Blocked only by the Bitrefill balance being 0 |
+| 1 Bitrefill rail | `phase-1` | [VERIFIED] | **Passed**: invoice `c9e16be2-a031-46d6-80da-016427581a28` `complete`, delivered (`evidence/1-invoice.txt`). Open: `evidence/1-cli-verify.txt` needs the user's e-mail login to the CLI |
 | 2 Zcash rail | not created | [PLANNED] | Memo round-trips on public testnet |
 | 3–9 | not created | [PLANNED] | See `docs/PLAN.md` §6 |
 
-Real purchases used so far: **0 of 5** per day.
+Real purchases used so far: **1 of 5** today (Phase 1, 2026-11-04). Bitrefill balance USD 25 → ≈ 24.89, **not refillable**: one purchase per gate, dry run first, no re-runs.
 
 ## Next actions
 

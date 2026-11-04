@@ -2,7 +2,7 @@
 
 > Free Society Hackathon (Zcash + Bitrefill), Mumbai. Tracks: Privacy (Zcash) + Agentic Commerce (Bitrefill).
 
-**Status:** Phase 0 (external dependencies) is [VERIFIED]. Phase 1 (Bitrefill rail) is [BUILT] on branch `phase-1`, but its live purchase has not run yet because the Bitrefill account is unfunded. Phases 2–8 are [PLANNED]. No real intent txid or invoice id exists yet. See [docs/PLAN.md](docs/PLAN.md) for the build plan and [docs/EVIDENCE.md](docs/EVIDENCE.md) for what has actually been verified.
+**Status:** Phase 0 (external dependencies) is [VERIFIED]. Phase 1 (Bitrefill rail) is [VERIFIED] on branch `phase-1`: one real ₹10 Airtel top-up was bought through the hosted MCP from the account balance and delivered (invoice `c9e16be2-a031-46d6-80da-016427581a28`, [evidence/1-invoice.txt](evidence/1-invoice.txt)). Phases 2–8 are [PLANNED] on this branch. No real intent txid exists yet. See [docs/PLAN.md](docs/PLAN.md) for the build plan and [docs/EVIDENCE.md](docs/EVIDENCE.md) for what has actually been verified.
 
 ## What it does
 
@@ -20,7 +20,7 @@ Zcash is the private, pre-authorised **command rail**. Bitrefill is the **fulfil
 |---|---|
 | Public testnet txid (Ironwood) | _not yet_ |
 | Explorer link | _not yet_ (`https://testnet.zcashexplorer.app/transactions/<txid>`) |
-| Bitrefill invoice id (`complete`) | _not yet_ |
+| Bitrefill invoice id (`complete`) | `c9e16be2-a031-46d6-80da-016427581a28`: Airtel India ₹10, paid from balance, order `delivered` ([evidence/1-invoice.txt](evidence/1-invoice.txt)) |
 | Demo video | _not yet_ |
 
 ## Quickstart [PLANNED]
@@ -43,7 +43,8 @@ Offline exploration requires `MOCK=1` and is clearly labelled `[MOCK — NOT EVI
 ```bash
 npm test                        # [BUILT] offline unit tests (lint-no-fake [PLANNED])
 npm run bitrefill:dry-run       # [BUILT] live search + details + balance check; buys nothing
-LIVE=1 npm run test:live:bitrefill   # [BUILT] real ₹10 purchase via hosted MCP (consumes 1 of 5 daily top-ups)
+LIVE=1 npm run test:live:bitrefill   # [VERIFIED] real ₹10 purchase via hosted MCP (consumes 1 of 5 daily top-ups; refuses to re-run once evidence/1-invoice.txt exists)
+node tests/live/test1_bitrefill.mjs --verify-invoice <id>   # [BUILT] read-only read-back of an existing invoice
 LIVE=1 npm run test:memo        # [PLANNED] real testnet send + detect (no purchase)
 LIVE=1 npm run test:e2e         # [PLANNED] real memo → real purchase + 3 on-chain rejections + replay-safe restart
 ```

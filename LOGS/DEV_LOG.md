@@ -11,16 +11,20 @@ Rules: no schedule, no estimates, no "in progress". A line is added only when th
 - [x] Phase 0.4 user + agent wallets initialised on public testnet, agent UA in .env — evidence/0-wallets.txt
 - [x] Phase 0.5 user wallet funded 0.1 TAZ (faucet txid 4178b404…9b7c, block 4578345) — evidence/0-funding.txt
 - [x] Phase 1 code built on branch `phase-1` (mcpClient, fulfil, live test); 21 offline unit tests pass — evidence/1-unit-tests.txt
-- [x] Phase 1 live dry run: search + details OK against the live server, stops at balance check (₹10.66 needed, 0 held); nothing bought — evidence/1-dry-run.txt
+- [x] Phase 1 live dry run (unfunded): search + details OK against the live server, stops at balance check (₹10.66 needed, 0 held); nothing bought — evidence/1-dry-run.txt (since overwritten by the funded dry run below)
+- [x] Bitrefill account funded by the user: USD 25.00 on the balance; dry run shows ₹10.65 payable from USD — evidence/0-bitrefill-balance.txt, evidence/1-dry-run.txt
+- [x] Phase 1 gate: real ₹10 Airtel top-up through the hosted MCP, invoice `c9e16be2-a031-46d6-80da-016427581a28`, balance payment confirmed in 1.5 s, order `delivered` in 19 s (purchase 1 of 5) — evidence/1-invoice-error.txt (buy-products reply), evidence/1-invoice.txt (read-back, `invoice_status: complete`)
+- [x] Phase 1 finding: the live `buy-products` reply is `{ response: { invoice_id, … }, agent_instructions }` and `get-invoice-by-id` reports `invoice_status`, not `status`; the first run therefore ended `NO_INVOICE_ID` after paying. Not retried (ADR 014). `fulfil.js` now unwraps `response`, reads `invoice_status`, and redacts `payment_link` / `checkout_url` / `access_link` (they carry access fragments); 26 unit tests pin the real shapes — evidence/1-unit-tests.txt, tests/fixtures/buy-products.json, tests/fixtures/invoice-complete.json
 
 ## Not done (everything else)
 See docs/PLAN.md §6 for the phase list. Items move up only with evidence.
 
 Branches (ADR 013): one per phase, merged into `main` only after its gate passes.
-- `phase-1`: built, **gate not passed** (Bitrefill balance 0). Gate steps: LOGS/HANDOFF.md "Next actions".
+- `phase-1`: **gate passed** (evidence/1-invoice.txt). Merges into `main`.
 
 Phase 0 leftovers (Phase 0 gate otherwise met):
-- [ ] Bitrefill balance > 0 (or event credits). Blocks the Phase 1 gate. Check: `node scripts/mcp-call.mjs get-balances --out evidence/0-bitrefill-balance.txt`
+- [x] Bitrefill balance > 0: USD 25.00, not refillable (spend rule in CLAUDE.md on later branches) — evidence/0-bitrefill-balance.txt
+- [ ] `evidence/1-cli-verify.txt`: `@bitrefill/cli` needs an e-mail login (`npx -y @bitrefill/cli login --email …`, then `verify`), so the user runs `npx -y @bitrefill/cli --json get-invoice-by-id --invoice_id c9e16be2-a031-46d6-80da-016427581a28 > evidence/1-cli-verify.txt` when convenient. Optional: the MCP read-back already confirms `complete`.
 - [ ] Confirm the number in `DEMO_PHONE_E164` (set; ends in 77) is an Airtel prepaid line. No MCP tool checks the operator.
 - [ ] Phase 0.6 Noir Wallet testnet extension (optional bonus prep, browser, done by the user).
 - [x] Phase 0.7 repo exists and commits are being made after hack start (first: `8362122`, 2026-11-04 11:28 IST). `9f621ac` predates the start: open user decision, see LOGS/HANDOFF.md.
