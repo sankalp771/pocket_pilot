@@ -13,7 +13,7 @@ import { fileURLToPath } from "node:url";
 const ROOT = join(fileURLToPath(import.meta.url), "..", "..");
 const ENV = join(ROOT, ".env");
 // Prebuilt from docker/zcash-devtool.Dockerfile (linux/amd64; runs emulated on Apple Silicon). ADR 018.
-export const PREBUILT_IMAGE = "docker.io/REPLACE_ME/pocketpilot-zcash-devtool:1";
+export const PREBUILT_IMAGE = "docker.io/sankalp771/pocketpilot-zcash-devtool:1";
 
 const step = (n, text) => console.log(`\n[setup ${n}/5] ${text}`);
 const ok = (text) => console.log(`  ✔ ${text}`);
