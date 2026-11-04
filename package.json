@@ -21,7 +21,8 @@
     "test:e2e": "node tests/live/test3_e2e.mjs",
     "test:e2e:rejections": "node tests/live/test3_e2e.mjs --rejections-only",
     "test:e2e:paired": "node tests/live/test3_e2e.mjs --paired-only",
-    "mcp:dump": "node scripts/mcp-dump-tools.mjs"
+    "mcp:dump": "node scripts/mcp-dump-tools.mjs",
+    "web": "node scripts/web.mjs"
   },
   "keywords": [
     "zcash",
@@ -39,5 +40,9 @@
   "dependencies": {
     "@modelcontextprotocol/sdk": "^1.32.2",
     "@toon-format/toon": "^4.4.0"
+  },
+  "devDependencies": {
+    "@noir-wallet/sdk": "0.1.9",
+    "esbuild": "0.28.2"
   }
 }

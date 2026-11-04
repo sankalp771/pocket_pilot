@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; connect-src 'self'">
+  <title>PocketPilot · Noir Intent Composer (testnet)</title>
+  <style>
+    body { font: 15px/1.5 system-ui, sans-serif; max-width: 44rem; margin: 2rem auto; padding: 0 1rem; color: #1a1a1a; }
+    h1 { font-size: 1.4rem; margin-bottom: .2rem; }
+    .sub { color: #555; margin-top: 0; }
+    fieldset { border: 1px solid #ddd; border-radius: 8px; margin: 1rem 0; padding: .8rem 1rem 1rem; }
+    legend { font-weight: 600; padding: 0 .3rem; }
+    label { display: block; margin: .6rem 0 .2rem; font-weight: 500; }
+    input, select { width: 100%; box-sizing: border-box; padding: .45rem; font: inherit; border: 1px solid #bbb; border-radius: 6px; }
+    button { margin-top: .8rem; padding: .5rem 1rem; font: inherit; border: 0; border-radius: 6px; background: #1f4fd1; color: #fff; cursor: pointer; }
+    button:disabled { background: #9aa8cf; cursor: not-allowed; }
+    code, pre { font-family: ui-monospace, monospace; font-size: .85rem; }
+    pre { background: #f4f4f4; padding: .6rem; border-radius: 6px; white-space: pre-wrap; word-break: break-all; }
+    .hint { color: #666; font-size: .85rem; margin: .2rem 0 0; }
+    .ok { color: #11692b; } .err { color: #a11; }
+  </style>
+</head>
+<body>
+  <h1>Noir Intent Composer</h1>
+  <p class="sub">Signs a PocketPilot PP1 intent in your browser and sends it from Noir Wallet as an encrypted memo to the agent, on the Zcash <strong>testnet</strong>.</p>
+
+  <fieldset>
+    <legend>1 · Wallet</legend>
+    <p id="wallet-status">Looking for Noir Wallet…</p>
+    <button id="connect" disabled>Connect Noir Wallet</button>
+  </fieldset>
+
+  <fieldset>
+    <legend>2 · Intent</legend>
+    <label for="agent">Agent address</label>
+    <input id="agent" autocomplete="off" spellcheck="false" placeholder="utest1…">
+    <p class="hint">From <code>AGENT_UA</code> in <code>.env</code>, filled in by the local server.</p>
+    <label for="pv">Package (₹)</label>
+    <select id="pv"></select>
+    <label for="alias">Recipient alias</label>
+    <input id="alias" value="family_1" autocomplete="off" spellcheck="false">
+    <p class="hint">An alias, never a phone number. The agent resolves it locally.</p>
+    <label for="secret">Intent secret</label>
+    <input id="secret" type="password" autocomplete="off" placeholder="INTENT_SECRET from .env">
+    <p class="hint">Used once to compute the auth tag in this tab, then cleared. Never stored or sent anywhere.</p>
+    <button id="compose" disabled>Compose memo</button>
+    <pre id="memo" hidden></pre>
+  </fieldset>
+
+  <fieldset>
+    <legend>3 · Send</legend>
+    <p class="hint" id="amount-hint"></p>
+    <button id="send" disabled>Send with Noir Wallet</button>
+    <p id="result"></p>
+  </fieldset>
+
+  <script type="module" src="bundle.js"></script>
+</body>
+</html>
