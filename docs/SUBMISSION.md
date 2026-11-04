@@ -8,7 +8,7 @@ Fill every `<…>` only from a file in `evidence/`. Do not submit with placehold
 - **Themes:** Private payment rails; Privacy beyond the transaction
 - **Pitch (one line):** A shielded Zcash memo is the private, pre-authorised command that makes a guarded local agent buy a real Indian mobile top-up through Bitrefill's hosted MCP — no phone number ever touches the chain or an LLM.
 - **Repo:** https://github.com/sankalp771/zc_trial
-- **Demo video (required for Both):** `<URL>` — recorded: `video/pocketpilot-demo-2026-11-04-13-56.mp4` (3 min 27 s, purchase on camera, `evidence/8-video-run.txt`); upload it, then put the URL here and in `evidence/8-video-url.txt`
+- **Demo video (required for Both):** `<URL>` — recorded: `video/pocketpilot-demo-2026-11-04-13-56.mp4` (3 min 27 s, purchase on camera, `evidence/8-video-run.txt`; what each moment shows: `docs/VIDEO_GUIDE.md`, worth linking in the video description); upload it, then put the URL here and in `evidence/8-video-url.txt`
 - **Technologies:** Zcash NU7 testnet (Ironwood), zcash-devtool, Bitrefill hosted MCP, Bitrefill Agent Skill, Bitrefill REST v2 (read-only fallback), Node.js, Noir Wallet v1.0.41 + @noir-wallet/sdk (composer, `evidence/6-noir-txid.txt`), @bitrefill/cli (only if `evidence/1-cli-verify.txt` exists), Claude (`claude-opus-5-5` via the Anthropic SDK) for optional plain-text memos: the model translates, the code decides (`evidence/9-nl.txt`: injected "ignore your limits" memo refused on-chain with `OVER_PER_PURCHASE`)
 
 ## Privacy track
