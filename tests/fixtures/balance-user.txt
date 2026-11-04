@@ -1,0 +1,123 @@
+WalletSummary {
+    account_balances: {
+        AccountUuid(
+            24220002-e150-483d-8034-a0e73b006c22,
+        ): AccountBalance {
+            sapling_balance: Balance {
+                spendable_value: Zatoshis(
+                    0,
+                ),
+                locked_value: Zatoshis(
+                    0,
+                ),
+                change_pending_confirmation: Zatoshis(
+                    0,
+                ),
+                value_pending_spendability: Zatoshis(
+                    0,
+                ),
+                uneconomic_value: Zatoshis(
+                    0,
+                ),
+            },
+            orchard_balance: Balance {
+                spendable_value: Zatoshis(
+                    0,
+                ),
+                locked_value: Zatoshis(
+                    0,
+                ),
+                change_pending_confirmation: Zatoshis(
+                    0,
+                ),
+                value_pending_spendability: Zatoshis(
+                    0,
+                ),
+                uneconomic_value: Zatoshis(
+                    0,
+                ),
+            },
+            ironwood_balance: Balance {
+                spendable_value: Zatoshis(
+                    0,
+                ),
+                locked_value: Zatoshis(
+                    0,
+                ),
+                change_pending_confirmation: Zatoshis(
+                    9880000,
+                ),
+                value_pending_spendability: Zatoshis(
+                    0,
+                ),
+                uneconomic_value: Zatoshis(
+                    0,
+                ),
+            },
+            unshielded_regular_balance: Balance {
+                spendable_value: Zatoshis(
+                    0,
+                ),
+                locked_value: Zatoshis(
+                    0,
+                ),
+                change_pending_confirmation: Zatoshis(
+                    0,
+                ),
+                value_pending_spendability: Zatoshis(
+                    0,
+                ),
+                uneconomic_value: Zatoshis(
+                    0,
+                ),
+            },
+            unshielded_coinbase_balance: Balance {
+                spendable_value: Zatoshis(
+                    0,
+                ),
+                locked_value: Zatoshis(
+                    0,
+                ),
+                change_pending_confirmation: Zatoshis(
+                    0,
+                ),
+                value_pending_spendability: Zatoshis(
+                    0,
+                ),
+                uneconomic_value: Zatoshis(
+                    0,
+                ),
+            },
+        },
+    },
+    chain_tip_height: BlockHeight(
+        4581409,
+    ),
+    fully_scanned_height: BlockHeight(
+        4581409,
+    ),
+    progress: Progress {
+        scan: Ratio {
+            numerator: 70,
+            denominator: 70,
+        },
+        recovery: Some(
+            Ratio {
+                numerator: 0,
+                denominator: 0,
+            },
+        ),
+    },
+    next_sapling_subtree_index: 5,
+    next_orchard_subtree_index: 2,
+    next_ironwood_subtree_index: 11,
+}
+Some("utest10qwmkv2tvztkqygd0uvyk9el46cfsqlr3u0drkqu2zz24dx0f2qz92dx22lpjzf4khsvvezpjkwfsxxlqeeuz9g7rwly8nkfp2rta49que7s2rwkkndmtxqewmncngjwz6azu8q67pwdw0m3alwap4jluyf4arz6fhsls5zaea0z3a48ywc64dc0t52g56chfg6jstr48cngcg49p8u")
+     Height: 4581409
+     Synced: 100.000%
+     Recovered: NaN%
+    Balance:   0.09880000 TAZ
+     Sapling Spendable:   0.00000000 TAZ
+     Orchard Spendable:   0.00000000 TAZ
+    Ironwood Spendable:   0.00000000 TAZ
+  Unshielded Spendable:   0.00000000 TAZ

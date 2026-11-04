@@ -21,7 +21,7 @@ export class FulfilError extends Error {
   }
 }
 
-// "+91 98765-43210" → "919876543210". The live schema example has no "+".
+// "+91 98XXX-XXXXX" → "9198XXXXXXXX" (digits only). The live schema example has no "+".
 export function toRefillInput(phone) {
   const digits = String(phone ?? "").replace(/[\s()-]/g, "").replace(/^\+/, "");
   if (!/^\d{8,15}$/.test(digits)) throw new FulfilError("BAD_PHONE", "Phone must be 8-15 digits with country code, e.g. +9198XXXXXXXX.");

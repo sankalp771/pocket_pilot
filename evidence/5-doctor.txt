@@ -1,0 +1,23 @@
+$ npm run doctor
+Captured: 2026-11-04T08:45:24.751Z
+
+PASS  Node >= 22               22.20.0
+PASS  .env                     present
+PASS  BITREFILL_API_KEY        set (not shown)
+PASS  INTENT_SECRET            set, 64 chars (not shown)
+PASS  DEMO_PHONE_E164          **********77 (alias family_1)
+PASS  AGENT_UA                 utest1yka7hy…8yehqp
+PASS  Guardrails + ledger      ₹10.65/₹50 and 1/3 purchases used today (IST); products airtel
+INFO  Mode                     LIVE: an allowed memo buys a real top-up
+PASS  Docker                   29.7.2
+PASS  zcash-devtool image      pocketpilot/zcash-devtool
+PASS  user wallet              wallets/user
+PASS  agent wallet             wallets/agent
+PASS  AGENT_UA = agent wallet  match
+PASS  Agent wallet sync        chain tip 4581485 (lightwalletd zecrocks)
+PASS  User wallet TAZ          0.09880000 spendable, enough for 494 intents
+PASS  Bitrefill hosted MCP     12 tools, including search-products, get-product-details, buy-products, get-invoice-by-id, get-balances
+PASS  Airtel India "10"        offered, ₹10.65
+PASS  Bitrefill balance        USD balance covers ₹10.65
+
+All required checks pass. Next: npm run demo
