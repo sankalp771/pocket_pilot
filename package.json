@@ -2,14 +2,15 @@
   "name": "pocketpilot-shielded-agent",
   "version": "2.0.0",
   "description": "PocketPilot: Shielded Intent-to-Commerce Agent powered by Zcash NU7 Ironwood memos and Bitrefill Hosted MCP",
-  "main": "src/agent.js",
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
   "scripts": {
-    "start": "node src/agent.js",
-    "demo": "node src/agent.js --auto --cap 50 --carrier Airtel",
-    "test": "node src/tests/test3_connected_loop.js",
-    "test:bitrefill": "node src/tests/test1_bitrefill.js",
-    "test:memo": "node src/tests/test2_zcash_memo.js",
-    "test:e2e": "node src/tests/test3_connected_loop.js"
+    "test": "node --test \"tests/unit/*.test.js\"",
+    "test:live:bitrefill": "node tests/live/test1_bitrefill.mjs",
+    "bitrefill:dry-run": "node tests/live/test1_bitrefill.mjs --dry-run",
+    "mcp:dump": "node scripts/mcp-dump-tools.mjs"
   },
   "keywords": [
     "zcash",
