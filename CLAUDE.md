@@ -2,7 +2,7 @@
 
 Start with `LOGS/HANDOFF.md` on the latest phase branch (`git branch -a`).
 
-- **One branch per phase** (`phase-N`, cut from `main`), merged only after its gate passes with evidence (ADR 013). Commit small and often; push only when the user asks.
+- **One branch per phase, stacked.** Cut `phase-N` from `phase-(N-1)` (the previous phase's branch), **never from `main`**, so every phase builds on the one before it (ADR 013). Merge into `main` in order, each only after its own gate and all earlier gates have passed with evidence. When an earlier branch gets new commits, merge it forward into each later branch. Commit small and often; push only when the user asks.
 - **Stop at each phase boundary.** Finish the phase, update the logs and `LOGS/HANDOFF.md`, then wait for the user.
 - **Evidence or it didn't happen.** "Done" means a file in `evidence/` plus a row in `docs/EVIDENCE.md`. No mocks presented as results, no timestamps or schedules in plans.
 - **Bitrefill credits note is mandatory.** `docs/BITREFILL_CREDITS.md` must say, for every phase, whether its gate needs a funded Bitrefill balance and the exact funded steps to pass it. When you build a phase or change its gate commands, update its section and the summary table in the same commit. A phase that needs credits stays unmerged until its funded steps have run with evidence.

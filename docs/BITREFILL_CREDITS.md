@@ -4,6 +4,8 @@ We build phase by phase without waiting for Bitrefill credits. This file is the 
 
 Rule (also in `CLAUDE.md`): whenever a phase is built or its gate commands change, update its section here in the same commit. A phase that needs credits stays unmerged until its funded steps below have been run and their evidence exists.
 
+Branches stack (ADR 013): each phase branch is cut from the previous one (`main` → `phase-1` → `phase-2` → …), and they merge into `main` in order. So an unfunded phase holds back the `main` merge of every later phase, but not their building or their own gates. Run each funded step on **its own phase branch**, then merge that branch forward into every later phase branch, in order.
+
 Status key: **[PLANNED]** = commands not built yet, **[BUILT]** = commands exist but haven't been run funded, **[VERIFIED]** = gate passed, evidence linked.
 
 ---
@@ -14,7 +16,7 @@ Status key: **[PLANNED]** = commands not built yet, **[BUILT]** = commands exist
 |---|---|---|---|---|
 | 0 External dependencies | `main` | No (balance check is read-only) | 0 | [VERIFIED] |
 | 1 Bitrefill rail | `phase-1` | **Yes** | 1 | [BUILT], waiting on funding |
-| 2 Zcash rail | `phase-2` | No (testnet TAZ only) | 0 | [VERIFIED] (explorer PNG pending) |
+| 2 Zcash rail | `phase-2` (on `phase-1`) | No (testnet TAZ only) | 0 | [VERIFIED] (explorer PNG pending) |
 | 3 Policy engine | not created | No (offline) | 0 | [PLANNED] |
 | 4 Connected agent | not created | **Yes** | 1 | [PLANNED] |
 | 5 Easy (setup/doctor/demo) | not created | No for the gate; `doctor` shows the balance | 0 | [PLANNED] |
@@ -67,7 +69,7 @@ npx -y @bitrefill/cli --json get-invoice-by-id --invoice_id <id printed above> >
 - Run the dry run first. If it says `INSUFFICIENT_BALANCE`, the account isn't funded enough; don't run the live test.
 - The live test refuses to buy again once `evidence/1-invoice.txt` exists (override: `FORCE_PURCHASE=1`, which spends another purchase).
 - **Never re-run after a timeout or error** (ADR 014). A failed run writes `evidence/1-invoice-error.txt` with any invoice id; check it with `get-invoice-by-id` before trying again, because the invoice may still complete.
-- Then: mark the Phase 1 rows [VERIFIED] in `docs/EVIDENCE.md`, update `LOGS/DEV_LOG.md`, the Phase 1 status in `docs/PLAN.md` and this table, and merge `phase-1` into `main`.
+- Then: mark the Phase 1 rows [VERIFIED] in `docs/EVIDENCE.md`, update `LOGS/DEV_LOG.md`, the Phase 1 status in `docs/PLAN.md` and this table, merge `phase-1` into `main`, then merge `phase-1` forward into `phase-2` (and later phase branches, in order).
 
 ### Phase 2: no credits needed [VERIFIED on `phase-2`]
 Gate: memo round-trips on testnet. Needs only TAZ in the user wallet.
@@ -106,6 +108,6 @@ Before the stage demo: `get-balances` (read-only), then set `MAX_PURCHASES_PER_D
 
 ## 3. Funding-day checklist (in order)
 1. Fund the account → `get-balances` shows ≥ ₹11 × planned purchases.
-2. Phase 1 funded steps → merge `phase-1`.
+2. Phase 1 funded steps on `phase-1` → merge `phase-1` into `main` → merge it forward into `phase-2`, `phase-3`, … → merge the gated later phases into `main` in order.
 3. If Phase 4 is built: run its funded step → merge.
 4. Record each purchase in `docs/EVIDENCE.md` and the count in `LOGS/HANDOFF.md` ("Real purchases used so far").

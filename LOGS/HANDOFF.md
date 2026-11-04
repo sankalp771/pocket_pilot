@@ -1,6 +1,8 @@
 # Handoff: start here in a new chat
 
-Read in this order: this file → `CLAUDE.md` (session rules) → `docs/BITREFILL_CREDITS.md` (which phases need Bitrefill credits and how to pass their gates once funded) → `LOGS/DEV_LOG.md` (what is done, with evidence) → `docs/PLAN.md` §2 (verified facts) and §6 (phases and gates) → `LOGS/DECISIONS.md` (ADRs 001–015; 013–014 are on `phase-1`, 015 on `phase-2`). Then run `git branch -a` and `git log --oneline --graph --all` to confirm the state below.
+Read in this order: this file → `CLAUDE.md` (session rules) → `docs/BITREFILL_CREDITS.md` (which phases need Bitrefill credits and how to pass their gates once funded) → `LOGS/DEV_LOG.md` (what is done, with evidence) → `docs/PLAN.md` §2 (verified facts) and §6 (phases and gates) → `LOGS/DECISIONS.md` (ADRs 001–015). Then run `git branch -a` and `git log --oneline --graph --all` to confirm the state below.
+
+Branches stack (ADR 013): `main` → `phase-1` → `phase-2`. The latest phase branch (`phase-2`) contains all of Phase 1 and Phase 2.
 
 ## Where things stand
 
@@ -8,7 +10,7 @@ Read in this order: this file → `CLAUDE.md` (session rules) → `docs/BITREFIL
 |---|---|---|---|
 | 0 External dependencies | `main` | [VERIFIED] | Passed: tools listed, Airtel `"10"` confirmed, zcash-devtool runs, user wallet has TAZ |
 | 1 Bitrefill rail | `phase-1` | [BUILT], not merged | **Not passed**: needs a real invoice `complete`. Blocked only by the Bitrefill balance being 0 |
-| 2 Zcash rail | `phase-2` | [VERIFIED], not merged | **Passed**: PP1 memo round-trip, txid `ed33c8ad…17bb`, 33.6 s to decode (`evidence/2-txid.txt`). Missing before merge: `evidence/2-explorer.png` (user, browser) |
+| 2 Zcash rail | `phase-2` (on top of `phase-1`) | [VERIFIED], not merged | **Passed**: PP1 memo round-trip, txid `ed33c8ad…17bb`, 33.6 s to decode (`evidence/2-txid.txt`). Before merge: `evidence/2-explorer.png` (user, browser) **and** `phase-1` merged first |
 | 3–9 | not created | [PLANNED] | See `docs/PLAN.md` §6 |
 
 Real purchases used so far: **0 of 5** per day. User wallet TAZ spent on Phase 2: 2 sends × (10,000 + 10,000 fee) zats; ~0.0996 TAZ left.
@@ -20,13 +22,15 @@ Real purchases used so far: **0 of 5** per day. User wallet TAZ spent on Phase 2
    2. `npm run bitrefill:dry-run` (buys nothing; rewrites `evidence/1-dry-run.txt`).
    3. `LIVE=1 npm run test:live:bitrefill`. This spends 1 of 5 purchases, writes `evidence/1-invoice.txt`, and refuses to run again once that file exists.
    4. Run the CLI cross-verify command it prints → `evidence/1-cli-verify.txt`.
-   5. Update `docs/EVIDENCE.md`, `LOGS/DEV_LOG.md`, the Phase 1 status line in `docs/PLAN.md`, then merge `phase-1` into `main`.
-2. **Phase 2 merge** (on `phase-2`): once the user adds `evidence/2-explorer.png` (screenshot of https://testnet.zcashexplorer.app/transactions/ed33c8ad78d597432f68e7d05d0b2e5ebebb505d2c12842f07a5fd2368fe17bb), mark that EVIDENCE row [VERIFIED] and merge `phase-2` into `main`. Expected conflicts with `phase-1` (whichever merges second): `package.json` scripts (keep both sets), `src/STATUS.md` (keep both "Built" sections), `LOGS/HANDOFF.md`/`DEV_LOG.md`/`DECISIONS.md`/`docs/PLAN.md`/`README.md`/`docs/EVIDENCE.md` (keep both sides). `src/config.js` is identical on both branches.
-3. **Phase 3 (offline policy engine)**, only when the user asks: `git checkout main && git checkout -b phase-3`. Pure `src/policy/guardrails.js` + `ledger.js`; use `verifyAuthTag` from `src/intent/auth.js` for `BAD_AUTH`, and `decodeIntent` codes (`BAD_MEMO`/`BAD_VERSION`/`BAD_FORMAT`) feed the `BAD_VERSION` slot of the order in PLAN §8. If `phase-2` isn't merged yet, cut `phase-3` from `phase-2` instead and say so in the ADR log.
+   5. Update `docs/EVIDENCE.md`, `LOGS/DEV_LOG.md`, the Phase 1 status line in `docs/PLAN.md` and `docs/BITREFILL_CREDITS.md`, then merge `phase-1` into `main`.
+   6. Merge `phase-1` forward into `phase-2` (and any later phase branches, in order). Expect small conflicts in the shared logs; keep both sides.
+2. **Phase 2 merge**, after Phase 1 is merged: once the user adds `evidence/2-explorer.png` (screenshot of https://testnet.zcashexplorer.app/transactions/ed33c8ad78d597432f68e7d05d0b2e5ebebb505d2c12842f07a5fd2368fe17bb), mark that EVIDENCE row [VERIFIED] and merge `phase-2` into `main`.
+3. **Phase 3 (offline policy engine)**, only when the user asks: `git checkout phase-2 && git checkout -b phase-3` (stacked, never from `main`). Pure `src/policy/guardrails.js` + `ledger.js`; use `verifyAuthTag` from `src/intent/auth.js` for `BAD_AUTH`, and `decodeIntent` codes (`BAD_MEMO`/`BAD_VERSION`/`BAD_FORMAT`) feed the `BAD_VERSION` slot of the order in PLAN §8. Add its section to `docs/BITREFILL_CREDITS.md` (no credits needed).
 
 ## Working rules (from the user)
 
-- **One branch per phase**, cut from `main`, merged only after its gate passes with evidence (ADR 013). Commit small and often on the phase branch. The user normally pushes via Codex; push only when asked.
+- **One branch per phase, stacked**: cut each new phase branch from the previous phase branch, never from `main`; merge into `main` in order, each only after its gate and all earlier gates pass with evidence (ADR 013).
+- **Keep `docs/BITREFILL_CREDITS.md` current** for every phase: whether credits are needed, plus the funded gate steps. Commit small and often on the phase branch. The user normally pushes via Codex; push only when asked.
 - **Stop at each phase boundary**: finish the phase, update logs and this file, then wait for the user.
 - **Evidence or it didn't happen**: a DEV_LOG line needs an `evidence/` file; `docs/EVIDENCE.md` is the ledger. No mocks presented as results.
 - **Never print or commit** the API key, the full phone number (mask to last 2 digits) or redemption codes. `.env`, `wallets/` and `state/` are gitignored.

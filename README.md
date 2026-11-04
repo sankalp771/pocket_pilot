@@ -2,7 +2,7 @@
 
 > Free Society Hackathon (Zcash + Bitrefill), Mumbai. Tracks: Privacy (Zcash) + Agentic Commerce (Bitrefill).
 
-**Status: Zcash rail [VERIFIED] (Phase 2, branch `phase-2`); everything else [PLANNED] or on its own branch.** A signed PP1 memo has round-tripped on the public testnet (`npm run send-intent`, `LIVE=1 npm run test:live:memo`). No Bitrefill invoice id exists yet, and the agent loop that links the two is not built. See [docs/PLAN.md](docs/PLAN.md) for the build plan and [docs/EVIDENCE.md](docs/EVIDENCE.md) for what has actually been verified.
+**Status:** Phase 0 is [VERIFIED]. Phase 1 (Bitrefill rail) is [BUILT] on `phase-1`, but its live purchase hasn't run because the Bitrefill account is unfunded. Phase 2 (Zcash rail) is [VERIFIED] on `phase-2`, which is built on top of `phase-1`. Phases 3–8 are [PLANNED]. A signed PP1 memo has round-tripped on the public testnet (`npm run send-intent`, `LIVE=1 npm run test:live:memo`). No Bitrefill invoice id exists yet, and the agent loop that links the two is not built. See [docs/PLAN.md](docs/PLAN.md) for the build plan and [docs/EVIDENCE.md](docs/EVIDENCE.md) for what has actually been verified.
 
 ## What it does
 

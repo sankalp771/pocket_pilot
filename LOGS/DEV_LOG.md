@@ -19,14 +19,15 @@ Rules: no schedule, no estimates, no "in progress". A line is added only when th
 ## Not done (everything else)
 See docs/PLAN.md §6 for the phase list. Items move up only with evidence.
 
-Branches (ADR 013): one per phase, merged into `main` only after its gate passes.
-- `phase-1`: built, **gate not passed** (Bitrefill balance 0). Gate steps: LOGS/HANDOFF.md "Next actions".
-- `phase-2`: **gate passed** (evidence/2-txid.txt). Before merging: add evidence/2-explorer.png (browser screenshot of the txid page).
+Branches (ADR 013): one per phase, **stacked** (`main` → `phase-1` → `phase-2`), merged into `main` in order after each gate passes.
+- `phase-1`: built, **gate not passed** (Bitrefill balance 0). Gate steps: docs/BITREFILL_CREDITS.md.
+- `phase-2` (on top of `phase-1`): **gate passed** (evidence/2-txid.txt). Merges after `phase-1`, once evidence/2-explorer.png exists.
 
 Leftovers:
-- [ ] Bitrefill balance > 0 (or event credits). Blocks the Phase 1 gate.
-- [ ] Confirm `DEMO_PHONE_E164` (ends in 77) is an Airtel prepaid line.
+- [ ] Bitrefill balance > 0 (or event credits). Blocks the Phase 1 gate. Check: `node scripts/mcp-call.mjs get-balances --out evidence/0-bitrefill-balance.txt`
+- [ ] Confirm `DEMO_PHONE_E164` (ends in 77) is an Airtel prepaid line. No MCP tool checks the operator.
 - [ ] Phase 0.6 Noir Wallet testnet extension (optional bonus prep, done by the user).
+- [x] Phase 0.7 repo exists and commits are being made after hack start (first: `8362122`, 2026-11-04 11:28 IST). `9f621ac` predates the start: open user decision, see LOGS/HANDOFF.md.
 - [ ] evidence/2-explorer.png (done by the user; explorer returns 403 to scripts).
 
 Handoff for a new session: **LOGS/HANDOFF.md**.
