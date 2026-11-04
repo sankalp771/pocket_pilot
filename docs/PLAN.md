@@ -2,7 +2,7 @@
 
 Status key used across this repo: **[PLANNED]** = not started, **[BUILT]** = code exists and runs, **[VERIFIED]** = evidence file exists in `evidence/` and a row exists in `EVIDENCE.md`. Nothing may be called done without **[VERIFIED]**.
 
-Current overall status: Phases 0–5 **[VERIFIED]** (all merged into `main`; from Phase 6 on work happens directly on `main`, ADR 019); Phase 6 **[VERIFIED]** (skill + REST fallback verified; Noir bonus claimed: Noir Wallet v1.0.41 sent PP1 memo txid `5cb820d6…5f64`, decoded and allowed by the agent in dry run, `evidence/6-noir-txid.txt`); Phase 7 **[BUILT]** (PR zcash/zcash-devtool#271 and issue bitrefill/agents#18 published; validation conversations open); Phases 8–9 **[PLANNED]**. A fresh clone reached its first detected memo in 10 min 9 s (`evidence/5-fresh-clone-timing.txt`). The loop works end to end on real rails: PP1 memo txid `699da94e…8d8f` on the public testnet → agent → Bitrefill invoice `ccdd51a2…38f0` `complete`, linked in `evidence/receipts/699da94e…8d8f.json` (`evidence/4-e2e.txt`). Three rejections proven on-chain (`evidence/4-rejections.txt`). Purchases used: 2 of 5. Per-phase status lines are in §6; `docs/EVIDENCE.md` is the source of truth.
+Current overall status: Phases 0–5 **[VERIFIED]** (all merged into `main`; from Phase 6 on work happens directly on `main`, ADR 019); Phase 6 **[VERIFIED]** (skill + REST fallback verified; Noir bonus claimed: Noir Wallet v1.0.41 sent PP1 memo txid `5cb820d6…5f64`, decoded and allowed by the agent in dry run, `evidence/6-noir-txid.txt`); Phase 7 **[BUILT]** (PR zcash/zcash-devtool#271 and issue bitrefill/agents#18 published; validation conversations open); Phase 8 **[BUILT]** (docs final and mechanically checked, `evidence/8-submission-check.txt`; the video with purchase 3 of 5 and the Stadium draft are the user's); Phase 9 **[BUILT]** (PP1-NL memos via Claude, offline-tested, `evidence/9-unit-tests.txt`; live step waits for a Claude API key). A fresh clone reached its first detected memo in 10 min 9 s (`evidence/5-fresh-clone-timing.txt`). The loop works end to end on real rails: PP1 memo txid `699da94e…8d8f` on the public testnet → agent → Bitrefill invoice `ccdd51a2…38f0` `complete`, linked in `evidence/receipts/699da94e…8d8f.json` (`evidence/4-e2e.txt`). Three rejections proven on-chain (`evidence/4-rejections.txt`). Purchases used: 2 of 5. Per-phase status lines are in §6; `docs/EVIDENCE.md` is the source of truth.
 
 ---
 
@@ -100,6 +100,8 @@ src/zcash/memoParser.js      list-tx text → [{txid, height, value, memo}]
 src/intent/pp1.js            PP1 rules with no Node built-ins (shared with the browser) + WebCrypto tag
 src/intent/schema.js         encode/decode/validate PP1
 src/intent/auth.js           HMAC tag
+src/intent/nl.js             PP1-NL memo rules: tag over text + nonce, no phone digits, model answer → PP1 fields (Phase 9)
+src/intent/interpret.js      Claude via @anthropic-ai/sdk: signed text → {product, package_value, alias}, structured output (Phase 9)
 src/policy/guardrails.js     pure evaluate(ledger, intent, nowMs, cfg) → {allowed, code, reason}
 src/policy/ledger.js         state/ledger.json, atomic write
 src/agent/watcher.js         sync → enhance → list-tx; mined text memos, each handled once
@@ -114,6 +116,9 @@ tests/fixtures/list-tx.txt   real captured output
 tests/live/test1_bitrefill.mjs  LIVE=1, consumes 1 purchase
 tests/live/test2_memo.mjs       LIVE=1, no purchase
 tests/live/test3_e2e.mjs        LIVE=1, consumes 1 purchase + 3 rejection memos
+tests/live/test4_nl.mjs         LIVE=1 + NL_MEMO=1 + ANTHROPIC_API_KEY, 2 PP1-NL memos, agent forced into dry run, no purchase
+scripts/nl-interpret.mjs        npm run nl:interpret: Claude answer + code verdict for given texts, no chain
+scripts/check-submission.mjs    npm run check:submission: privacy note length, placeholders, evidence paths, secret scan
 evidence/                    raw outputs <phase>-<what>.txt/.png (masked)
 web/index.html, web/app.js   bonus Noir composer (DOM); web/composer.js its tested logic
 scripts/web.mjs              npm run web: esbuild bundle + 127.0.0.1 server
@@ -188,9 +193,11 @@ Each phase ends with a gate and named evidence files. Phases are ordered by risk
 - `PRIVACY_NOTE.md` ≤3000 chars, 4 questions.
 - Record 2–3 min video per `DEMO_SCRIPT.md` (purchase 3 of 5). No PII on screen.
 - Stadium draft before the evening batch cutoff; finalize; keep editable until code freeze.
+**Status: [BUILT] on `main`, no purchase yet.** Docs final: `PRIVACY_NOTE.md` (4 questions, pasted part ≤ 3000 chars, now also covers the optional PP1-NL path), `FEEDBACK.md` (final wording, "not tested" items named), `SUBMISSION.md` (only the video URL open), `DEMO_SCRIPT.md` (recording checklist, Noir beat now verified), `EVIDENCE.md` final pass. `npm run check:submission` checks those mechanically and scans every committed text file for `.env` secrets (`evidence/8-submission-check.txt`). **Open (user):** the video (purchase 3 of 5, on camera, steps in `docs/BITREFILL_CREDITS.md` §Phase 8) and the Stadium draft.
 
 ### Phase 9 — Optional NL memo (only after Phase 8 is submitted)
 - `PP1-NL` → Claude → strict JSON → same guardrails. Load the `claude-api` skill before writing it.
+**Status: [BUILT] on `main`, no purchase, no Claude call made yet (no API key on the dev box).** Memo `{"v":"PP1-NL","t":"<text>","n":…,"a":…}` with the tag over text + nonce (`src/intent/nl.js`); `npm run send-intent -- --nl "…"` sends one. With `NL_MEMO=1` + `ANTHROPIC_API_KEY`, the agent checks tag and nonce first, then asks Claude (`claude-opus-5-5`, Anthropic SDK, structured output, `src/intent/interpret.js`) for `{product, package_value, alias}`, re-encodes them as a PP1 intent and runs the unchanged guardrails (ADR 022). Text with 8+ consecutive digits is refused before any call, so the model never sees a phone number. Off by default: PP1-NL memos are `BAD_VERSION` as before. 24 offline tests with a labelled fake model, 151 in total (`evidence/9-unit-tests.txt`); narration and `doctor` show the mode (`evidence/9-demo-once.txt`). **Open:** `npm run nl:interpret` (`evidence/9-interpret.txt`) and `LIVE=1 npm run test:live:nl` (`evidence/9-nl.txt`, two testnet memos, agent in dry run) once a key exists.
 
 ---
 
@@ -266,6 +273,7 @@ Pass the memo as a single argv element from Node (`spawn` without a shell) to av
 | Bitrefill stack | Hosted MCP + skill installed + read-only REST fallback (+ CLI verification, open) | schema dump, `evidence/6-skill-install.txt`, `evidence/6-rest-fallback.txt`, `.mcp.json` (`evidence/1-cli-verify.txt` open) |
 | Requirements | Real invoice id; <15-min README; code guardrails; FEEDBACK.md | as above |
 | Innovation | Private pre-authorised command rail + deterministic policy + on-chain rejection proofs | video |
+| P2 optional | Plain-text memo interpreted by Claude, decided by code; injected "ignore limits" refused | `evidence/9-unit-tests.txt` (offline); `evidence/9-nl.txt` once a key exists |
 
 ---
 

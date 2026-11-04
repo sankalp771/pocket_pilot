@@ -1,6 +1,6 @@
 # Stadium Submission Copy
 
-Fill every `<…>` only from a file in `evidence/`. Do not submit with placeholders.
+Fill every `<…>` only from a file in `evidence/`. Do not submit with placeholders. `npm run check:submission` lists what is still open (`evidence/8-submission-check.txt`); at Phase 8 end only the video URL is.
 
 ## Common fields
 - **Project name:** PocketPilot — Shielded Intent-to-Commerce Agent
@@ -8,8 +8,8 @@ Fill every `<…>` only from a file in `evidence/`. Do not submit with placehold
 - **Themes:** Private payment rails; Privacy beyond the transaction
 - **Pitch (one line):** A shielded Zcash memo is the private, pre-authorised command that makes a guarded local agent buy a real Indian mobile top-up through Bitrefill's hosted MCP — no phone number ever touches the chain or an LLM.
 - **Repo:** https://github.com/sankalp771/zc_trial
-- **Demo video (required for Both):** `<URL>` (2–3 min)
-- **Technologies:** Zcash NU7 testnet (Ironwood), zcash-devtool, Bitrefill hosted MCP, Bitrefill Agent Skill, Bitrefill REST v2 (read-only fallback), Node.js, Noir Wallet v1.0.41 + @noir-wallet/sdk (composer, `evidence/6-noir-txid.txt`), @bitrefill/cli (only if `evidence/1-cli-verify.txt` exists)
+- **Demo video (required for Both):** `<URL>` (2–3 min, recorded per `docs/DEMO_SCRIPT.md`; the URL goes into `evidence/8-video-url.txt` first)
+- **Technologies:** Zcash NU7 testnet (Ironwood), zcash-devtool, Bitrefill hosted MCP, Bitrefill Agent Skill, Bitrefill REST v2 (read-only fallback), Node.js, Noir Wallet v1.0.41 + @noir-wallet/sdk (composer, `evidence/6-noir-txid.txt`), @bitrefill/cli (only if `evidence/1-cli-verify.txt` exists), Claude via the Anthropic SDK for optional plain-text memos (mention only if `evidence/9-nl.txt` exists; the model translates, the code decides)
 
 ## Privacy track
 - **Txid (64 hex, Ironwood output):** `699da94e77a47b53a2ef29a8f985926778fe64b9fd2568d79c8145da3d358d8f` (from `evidence/4-e2e.txt`; the memo that triggered the purchase below) — explorer https://testnet.zcashexplorer.app/transactions/699da94e77a47b53a2ef29a8f985926778fe64b9fd2568d79c8145da3d358d8f
@@ -20,7 +20,7 @@ Fill every `<…>` only from a file in `evidence/`. Do not submit with placehold
 ## Agentic Commerce track
 - **Real Bitrefill invoice id (status complete):** `ccdd51a2-1d65-46ed-811b-81cb478638f0` (from `evidence/4-e2e.txt`; Airtel India ₹10, paid from balance, order `delivered`, bought by the agent for the txid above; receipt `evidence/receipts/699da94e…8d8f.json`)
 - **What we reused vs built:** Reused Bitrefill's hosted MCP tools (`search-products`, `get-product-details`, `buy-products`, `get-invoice-by-id`, `get-balances`), the official Agent Skill installed in the repo (`evidence/6-skill-install.txt`; we follow its `safeguards.md`, ADR 020), and REST v2 as a read-only fallback that reads invoices back with the same key (`evidence/6-rest-fallback.txt`). The CLI is not claimed until `evidence/1-cli-verify.txt` exists. Built the Zcash intent watcher, the PP1 memo protocol with HMAC authorisation, the deterministic guardrail engine with persisted ledger, the private alias registry, and the receipt linkage.
-- **Guardrails:** daily cap, per-purchase cap, purchases/day cap, cooldown, txid + nonce replay rejection, product/package allow-list, HMAC auth — all in code before any Bitrefill call.
+- **Guardrails:** daily cap, per-purchase cap, purchases/day cap, cooldown, txid + nonce replay rejection, product/package allow-list, HMAC auth — all in code before any Bitrefill call. Three rejections proven on-chain (`evidence/4-rejections.txt`); a restart replays nothing. The coding agent in the repo is denied `buy-products` (`.claude/settings.json`).
 - **Feedback:** paste `docs/FEEDBACK.md` (real observations only).
 
 ## Bonus

@@ -42,6 +42,9 @@ Rules: no schedule, no estimates, no "in progress". A line is added only when th
 - [x] Phase 7: bitrefill/agents issue drafted from the Phase 1 `buy-products` envelope friction; checked against open PR #14, which already fixes our `/mcp/<key>`, 12-tool and `invoice_status` items, so those are not re-filed — docs/upstream/bitrefill-agents-issue.md, docs/UPSTREAM.md
 - [x] Phase 7: published with the user's go-ahead: zcash/zcash-devtool PR #271 (walkthrough memos) and bitrefill/agents issue #18 (`buy-products` envelope), both open — evidence/7-pr-url.txt, evidence/7-issue-url.txt
 - [x] Phase 7: 30-day milestone (view-only UFVK agent, Tor sync, Noir as default sender, PP1 spec, upstream landed) with a "done when" per item — docs/ROADMAP.md
+- [x] Phase 9: PP1-NL memo path built (`src/intent/nl.js`, `src/intent/interpret.js`, NL branch in `handleIntent.js`, `send-intent --nl`, `npm run nl:interpret`, `test:live:nl`), off by default, tag + nonce checked before any model call, model answer judged by the unchanged guardrails (ADR 022); 24 offline tests with a labelled fake model, `npm test` 151 pass — evidence/9-unit-tests.txt
+- [x] Phase 9: narrated dry-run pass and `doctor` with PP1-NL off: intro line says off, 7 old memos skipped (incl. the Noir txid), nothing bought — evidence/9-demo-once.txt
+- [x] Phase 8: submission docs final (PRIVACY_NOTE ≤ 3000 chars incl. the PP1-NL sentence, FEEDBACK final, SUBMISSION with only the video URL open, DEMO_SCRIPT recording checklist) and checked by `npm run check:submission`, which also scans every committed text file for `.env` secrets — evidence/8-submission-check.txt
 
 ## Not done (everything else)
 See docs/PLAN.md §6 for the phase list. Items move up only with evidence.
@@ -58,5 +61,7 @@ Leftovers:
 - [ ] Confirm `DEMO_PHONE_E164` (ends in 77) is an Airtel prepaid line. No MCP tool checks the operator. (The Phase 1 top-up was `delivered`, which is as close as Bitrefill gets to confirming it.)
 - [x] Phase 0.7 repo exists and commits are being made after hack start (first: `8362122`, 2026-11-04 11:28 IST). `9f621ac` predates the start: open user decision, see LOGS/HANDOFF.md.
 - [ ] evidence/2-explorer.png (done by the user; explorer returns 403 to scripts).
+- [ ] Phase 8 video (purchase 3 of 5, user on camera) → evidence/8-video-url.txt; Stadium draft → evidence/8-stadium.png.
+- [ ] Phase 9 live steps need `ANTHROPIC_API_KEY`: `npm run nl:interpret … --out evidence/9-interpret.txt`, then `NL_MEMO=1 LIVE=1 npm run test:live:nl` → evidence/9-nl.txt (no purchase).
 
 Handoff for a new session: **LOGS/HANDOFF.md**.

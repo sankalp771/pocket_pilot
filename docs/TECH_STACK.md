@@ -1,6 +1,6 @@
 # Tech Stack
 
-Status: rows are [PLANNED] until their code exists and is verified. Verified so far (see `docs/EVIDENCE.md`): hosted MCP client + fulfil (Phase 1, real delivered top-up), zcash-devtool wrapper + PP1 memo + HMAC tag (Phase 2, testnet round-trip), guardrails + JSON ledger (Phase 3, offline), connected agent + receipt (Phase 4: real memo → real purchase → receipt, three rejections on-chain, replay-safe restart), `setup` / `faucet` / `doctor` / `demo`, `DRY_RUN` and `lint-no-fake` (Phase 5: fresh clone → first detected memo in 10 min 9 s). Phase 6: official Agent Skill installed in-repo and the read-only REST v2 fallback, both verified (`evidence/6-skill-install.txt`, `evidence/6-rest-fallback.txt`); Noir composer [BUILT] and unit-tested, not yet run with the real extension.
+Status: rows are [PLANNED] until their code exists and is verified. Verified so far (see `docs/EVIDENCE.md`): hosted MCP client + fulfil (Phase 1, real delivered top-up), zcash-devtool wrapper + PP1 memo + HMAC tag (Phase 2, testnet round-trip), guardrails + JSON ledger (Phase 3, offline), connected agent + receipt (Phase 4: real memo → real purchase → receipt, three rejections on-chain, replay-safe restart), `setup` / `faucet` / `doctor` / `demo`, `DRY_RUN` and `lint-no-fake` (Phase 5: fresh clone → first detected memo in 10 min 9 s). Phase 6: official Agent Skill installed in-repo and the read-only REST v2 fallback, both verified (`evidence/6-skill-install.txt`, `evidence/6-rest-fallback.txt`); Noir composer verified with Noir v1.0.41 (`evidence/6-noir-txid.txt`). Phase 9: optional PP1-NL memos via Claude, [BUILT] and offline-tested (`evidence/9-unit-tests.txt`), live step pending a key.
 
 ## Runtime
 
@@ -18,7 +18,7 @@ Status: rows are [PLANNED] until their code exists and is verified. Verified so 
 | Policy | `src/policy/guardrails.js`, pure `evaluate()` | Deterministic, unit-tested; no network, no LLM (ADR 003, 016). |
 | Auth tag | `node:crypto` HMAC-SHA256, 16 hex chars; the browser computes the same tag with WebCrypto (`src/intent/pp1.js` `authTagAsync`, tested equal) | Stops strangers triggering the agent with dust. |
 | Bonus UI | Static `web/` page + `@noir-wallet/sdk@0.1.9`, bundled with `esbuild@0.28.2` (dev dependencies), served on 127.0.0.1 by `npm run web` | Noir Wallet testnet extension sends the intent memo. |
-| Optional LLM [PLANNED, Phase 9, not built] | Claude via Anthropic SDK for `PP1-NL` memos only | Guardrails stay deterministic; LLM never sees phone numbers. |
+| Optional LLM [BUILT, Phase 9] | `claude-opus-5-5` via `@anthropic-ai/sdk` (`client.messages.create` with `output_config.format` JSON schema, effort low), only for `PP1-NL` memos and only with `NL_MEMO=1` + `ANTHROPIC_API_KEY` (`src/intent/interpret.js`, `src/intent/nl.js`) | Translates signed text into `{product, package_value, alias}`; guardrails stay deterministic; the model never sees phone numbers, the ledger or the caps (ADR 022). |
 
 Removed from earlier drafts: TypeScript build, SQLite, Next.js dashboard, Python agent, `ths` (Thus Spoke Zakura) as a hard dependency. `ths` remains an optional local regtest for offline iteration; its txids are never evidence.
 
@@ -56,7 +56,11 @@ npm run setup                       # [VERIFIED] Phase 5 fresh-clone setup: deps
 npm run faucet                      # [VERIFIED] Phase 5 testnet TAZ for the user wallet
 npm run doctor                      # [VERIFIED] Phase 5 read-only PASS/WARN/FAIL table
 npm run demo                        # [VERIFIED] Phase 5 narrated agent; DRY_RUN=1 stops before buy-products
-npm test                            # [VERIFIED] lint-no-fake + offline unit tests (127, evidence/6-unit-tests.txt)
+npm test                            # [VERIFIED] lint-no-fake + offline unit tests (151, evidence/9-unit-tests.txt)
+npm run check:submission            # [VERIFIED] Phase 8 read-only checks on the submission docs + secret scan (evidence/8-submission-check.txt)
+npm run nl:interpret -- "<text>"    # [BUILT] Phase 9: Claude's answer + the code's verdict for a text, no chain (needs ANTHROPIC_API_KEY)
+npm run send-intent -- --nl "<text>"   # [BUILT] Phase 9: send a PP1-NL memo
+LIVE=1 npm run test:live:nl         # [BUILT] Phase 9: two PP1-NL memos on testnet, agent forced into dry run, no purchase (needs NL_MEMO=1 + key)
 npm run bitrefill:rest-check -- --invoice <id>   # [VERIFIED] Phase 6 read-only REST v2 read-back vs MCP
 node scripts/mcp-call.mjs <read-only tool> '<json>'   # [VERIFIED] one read-only MCP call (refuses buy-products)
 npm run web                         # [BUILT] Phase 6 Noir composer on http://localhost:5173
