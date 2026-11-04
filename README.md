@@ -2,7 +2,7 @@
 
 > Free Society Hackathon (Zcash + Bitrefill), Mumbai. Tracks: Privacy (Zcash) + Agentic Commerce (Bitrefill).
 
-**Status:** Phase 0 is [VERIFIED]. Phase 1 (Bitrefill rail) is [VERIFIED] and merged: one real ₹10 Airtel top-up was bought through the hosted MCP from the account balance and delivered (invoice `c9e16be2-a031-46d6-80da-016427581a28`, [evidence/1-invoice.txt](evidence/1-invoice.txt)). Phase 2 (Zcash rail) is [VERIFIED] and merged: a signed PP1 memo has round-tripped on the public testnet (`npm run send-intent`, `LIVE=1 npm run test:live:memo`). Phase 3 (offline policy engine: guardrails + ledger) is [VERIFIED] and merged. Phase 4 (connected agent) is [VERIFIED] on `phase-4`: a PP1 memo on the public testnet (txid `699da94e…8d8f`) was detected by the agent, passed the guardrails, and bought a real ₹10 top-up (invoice `ccdd51a2…38f0`, `complete`), linked in [evidence/receipts/699da94e…8d8f.json](evidence/receipts/699da94e77a47b53a2ef29a8f985926778fe64b9fd2568d79c8145da3d358d8f.json); three rejection memos were refused on-chain and a restart replayed nothing ([evidence/4-rejections.txt](evidence/4-rejections.txt)). Phases 5–8 are [PLANNED]. See [docs/PLAN.md](docs/PLAN.md) for the build plan and [docs/EVIDENCE.md](docs/EVIDENCE.md) for what has actually been verified.
+**Status:** Phase 0 is [VERIFIED]. Phase 1 (Bitrefill rail) is [VERIFIED] and merged: one real ₹10 Airtel top-up was bought through the hosted MCP from the account balance and delivered (invoice `c9e16be2-a031-46d6-80da-016427581a28`, [evidence/1-invoice.txt](evidence/1-invoice.txt)). Phase 2 (Zcash rail) is [VERIFIED] and merged: a signed PP1 memo has round-tripped on the public testnet (`npm run send-intent`, `LIVE=1 npm run test:live:memo`). Phase 3 (offline policy engine: guardrails + ledger) is [VERIFIED] and merged. Phase 4 (connected agent) is [VERIFIED] on `phase-4`: a PP1 memo on the public testnet (txid `699da94e…8d8f`) was detected by the agent, passed the guardrails, and bought a real ₹10 top-up (invoice `ccdd51a2…38f0`, `complete`), linked in [evidence/receipts/699da94e…8d8f.json](evidence/receipts/699da94e77a47b53a2ef29a8f985926778fe64b9fd2568d79c8145da3d358d8f.json); three rejection memos were refused on-chain and a restart replayed nothing ([evidence/4-rejections.txt](evidence/4-rejections.txt)). Phase 5 (easy setup) is [VERIFIED] on `phase-5`: a fresh clone following the Quickstart below reached its first detected memo in 10 min 9 s ([evidence/5-fresh-clone-timing.txt](evidence/5-fresh-clone-timing.txt)). Phases 6–8 are [PLANNED]. See [docs/PLAN.md](docs/PLAN.md) for the build plan and [docs/EVIDENCE.md](docs/EVIDENCE.md) for what has actually been verified.
 
 ## What it does
 
@@ -25,9 +25,9 @@ Zcash is the private, pre-authorised **command rail**. Bitrefill is the **fulfil
 | Earlier rail checks | memo round-trip `ed33c8ad…17bb` ([evidence/2-txid.txt](evidence/2-txid.txt)); direct purchase `c9e16be2…1a28` ([evidence/1-invoice.txt](evidence/1-invoice.txt)) |
 | Demo video | _not yet_ |
 
-## Quickstart [BUILT]
+## Quickstart [VERIFIED]
 
-Target: from a fresh clone to the agent detecting your first shielded memo in under 15 minutes. You need **Node 22+**, **Docker Desktop (running)** and **git**, plus a **Bitrefill API key** (https://www.bitrefill.com/account/api-keys). A funded balance and an Airtel India prepaid number are needed only to buy for real. Commands are the same in PowerShell, Git Bash, macOS and Linux.
+From a fresh clone to the agent detecting your first shielded memo: **10 min 9 s** measured on our machine, most of it the faucet's proof-of-work and waiting for the TAZ to confirm ([evidence/5-fresh-clone-timing.txt](evidence/5-fresh-clone-timing.txt); with cold Docker and npm caches expect ~13-15 min). You need **Node 22+**, **Docker Desktop (running)** and **git**, plus a **Bitrefill API key** (https://www.bitrefill.com/account/api-keys). A funded balance and an Airtel India prepaid number are needed only to buy for real. Commands are the same in PowerShell, Git Bash, macOS and Linux.
 
 ```bash
 git clone https://github.com/sankalp771/zc_trial pocketpilot && cd pocketpilot
@@ -59,7 +59,8 @@ LIVE=1 npm run test:e2e:rejections   # [VERIFIED] 3 on-chain rejections + replay
 LIVE=1 npm run test:e2e:paired  # [VERIFIED] real memo → agent buys a real top-up → receipt; refuses to re-run once evidence/4-e2e.txt exists
 LIVE=1 npm run test:e2e         # [BUILT] both of the above in one run (4 sends, 1 purchase); not needed again
 npm start                       # [VERIFIED] connected agent: watches the agent wallet and fulfils allowed memos (--once for one pass)
-npm run demo                    # [BUILT] the same agent with plain-language narration (evidence/5-demo-once.txt); DRY_RUN=1 stops before buy-products
+npm run demo                    # [VERIFIED] the same agent with plain-language narration (evidence/5-fresh-clone-timing.txt); DRY_RUN=1 stops before buy-products
+npm run setup / npm run faucet  # [VERIFIED] fresh-clone setup and testnet TAZ (evidence/5-fresh-clone-timing.txt)
 ```
 
 ## Guardrails (code, not prompts) [VERIFIED offline, `evidence/3-unit-tests.txt`]

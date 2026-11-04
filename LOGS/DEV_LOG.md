@@ -25,13 +25,19 @@ Rules: no schedule, no estimates, no "in progress". A line is added only when th
 - [x] Phase 4 gate, unfunded half: three rejection memos sent on testnet and rejected by the running agent with real txids (2216…4c05 OVER_PER_PURCHASE, 24ab…d3a5 UNKNOWN_ALIAS, c93d…81df BAD_AUTH), Bitrefill never called; fresh `agent --once` skipped all three — evidence/4-rejections.txt
 - [x] Phase 4 finding: the agent wallet already held the Phase 2 memo (authenticated, `pv:"10"`), so a first run would have bought ₹10; the ledger now records `watchFromHeight` on first run (ADR 017) and the run above shows it skipping that memo — evidence/4-rejections.txt
 - [x] Phase 4 gate, funded half: memo txid 699da94e…8d8f sent on testnet, detected by the agent, `ALLOWED`, bought ₹10.65 (invoice ccdd51a2…38f0, `complete`, `delivered`), receipt links txid ↔ invoice, fresh process replayed nothing (purchase 2 of 5; `npm test` 99 pass after the forward merges) — evidence/4-e2e.txt, evidence/receipts/699da94e…8d8f.json, evidence/4-unit-tests.txt
+- [x] Phase 5 code: `npm run setup` / `faucet` / `doctor` / `demo`, `DRY_RUN` (default on in `.env.example`), `scripts/lint-no-fake.mjs` first in `npm test`; lint caught a realistic phone example in a `fulfil.js` comment (replaced); `npm test` 110 pass (branch `phase-5`) — evidence/5-unit-tests.txt
+- [x] Phase 5: `npm run doctor` all 17 checks PASS on the dev box, read-only — evidence/5-doctor.txt; narrated demo pass skipped all 6 old memos — evidence/5-demo-once.txt
+- [x] Phase 5 finding: the source build of the zcash-devtool image (~28 min) alone exceeds the 15-min README target; the image is now published as `docker.io/sankalp771/pocketpilot-zcash-devtool:1` (same digest, anonymous pull OK) and `setup` pulls it (ADR 018) — evidence/5-image-push.txt
+- [x] Phase 5 finding: `wallet balance` now prints a Rust debug dump followed by the summary lines (`Balance:`, `<pool> Spendable:`), not only the short form seen in Phase 0; `parseBalance` reads the summary — tests/fixtures/balance-user.txt
+- [x] Phase 5 gate: fresh clone into D:\tmp\pp-judge, README only, new wallets, `DRY_RUN=1`: first memo (d10cc01e…139d) detected in 10 min 9 s of command time; faucet 260 s and TAZ confirmations 227 s dominate; nothing bought (still 2 of 5) — evidence/5-fresh-clone-timing.txt
 
 ## Not done (everything else)
 See docs/PLAN.md §6 for the phase list. Items move up only with evidence.
 
 Branches (ADR 013): one per phase, **stacked** (`main` → `phase-1` → `phase-2` → `phase-3` → `phase-4`), merged into `main` in order after each gate passes.
 - `phase-1`, `phase-2`, `phase-3`: **gates passed**, merged into `main` (`a2976bf`, `5f64d0a`, `13d57c5`). evidence/2-explorer.png is the user's browser screenshot and stays open.
-- `phase-4` (on top of `phase-3`): **gate passed** (evidence/4-e2e.txt, evidence/4-rejections.txt). Merges into `main` next.
+- `phase-4` (on top of `phase-3`): **gate passed** (evidence/4-e2e.txt, evidence/4-rejections.txt), merged into `main`.
+- `phase-5` (on top of `phase-4`): **gate passed** (evidence/5-fresh-clone-timing.txt). Merges into `main` next, when the user says so.
 
 Leftovers:
 - [x] Bitrefill balance > 0: USD 25.00, not refillable (spend rule in CLAUDE.md) — evidence/0-bitrefill-balance.txt

@@ -1,0 +1,146 @@
+Phase 5 gate: README quickstart timed from a fresh clone into D:\tmp\pp-judge
+Captured: 2026-11-04T09:13:38Z (run started 2026-11-04T09:01:37Z)
+Clone: git clone -b phase-5 https://github.com/sankalp771/zc_trial pp-judge  (commit 96058d4; main gets Phase 5 only after this gate)
+Followed: README.md "Quickstart" only, in order. New wallets, new .env, new ledger. DRY_RUN=1 (from .env.example): nothing bought.
+
+Step timings (each command's own wall-clock duration; time between commands is not counted)
+  1. git clone                                         3 s
+  2. npm run setup                                    28 s   npm ci, .env + INTENT_SECRET, image pull, 2 wallets, AGENT_UA
+  3. fill BITREFILL_API_KEY + DEMO_PHONE_E164 in .env  0 s   copied by script from the dev .env (values never printed)
+  4. npm run faucet                                  260 s   proof-of-work 179.4 s, 0.1 TAZ, txid 637d2b1d…f206
+  5. npm run doctor, re-run until TAZ spendable      227 s   9 runs ~20 s apart; run 9 all PASS
+  6a. npm run demo until its intro is printed          6.4 s  first run set watchFromHeight 4581554
+  6b. npm run send-intent -- --alias family_1 --pv 10 13.0 s txid d10cc01e…139d
+  6c. send-intent finished → memo detected + decided  71.3 s  "✓ … passed every guardrail; … DRY RUN stopped before buy-products"
+  -----------------------------------------------------------
+  Total                                              608.7 s = 10 min 9 s   (target: under 15 min)
+
+How this run was easier than a judge's machine (be honest about the 10 min):
+  - Step 3 was scripted. A human opening .env and pasting two values: add ~1-2 min.
+  - Docker already had most image layers: the pull of docker.io/sankalp771/pocketpilot-zcash-devtool:1
+    reported 4 layers "Already exists" (local content store kept them after `docker rmi`), and
+    node:24-slim (faucet) was cached from Phase 0. Cold, the zcash-devtool image is 105 MB compressed and
+    node:24-slim must be pulled too: add roughly 1-3 min depending on bandwidth (not measured).
+  - npm's cache was warm (npm ci: 6 s). Cold: add ~30 s (not measured).
+  - Prerequisites (Node 22, Docker Desktop running, git) were already installed; the README lists them.
+  Estimated cold-machine total: ~13-15 min. Measured total on this machine: 10 min 9 s.
+  The faucet drip worked although our Phase 0 drip (to another address) was ~22.5 h earlier.
+
+Purchases: none. Bitrefill was called read-only only (doctor: tools/list + get-product-details;
+agent: search-products + get-product-details). Count stays 2 of 5.
+
+Raw timing log (D:\tmp\pp-timing.log):
+  STEP clone 3s
+  STEP setup 28s
+  STEP env-edit 0s (scripted copy of 2 values; a human pastes them by hand)
+  STEP faucet 260s exit=0
+  STEP doctor-until-TAZ-spendable 227s exit=0
+  STEP demo-ready 6.4s
+  STEP send-intent 13.0s exit=0
+  STEP send-to-detected 71.3s
+
+=== npm run setup (docker pull progress lines omitted) ===
+> pocketpilot-shielded-agent@2.0.0 setup
+> node scripts/setup.mjs
+[setup 1/5] Node and Docker
+  ✔ Node 22.20.0
+  ✔ Docker 29.7.2
+[setup 2/5] npm dependencies
+added 96 packages in 6s
+  ✔ installed
+[setup 3/5] .env
+  ✔ created .env from .env.example
+  ✔ generated INTENT_SECRET (64 hex, not printed)
+[setup 4/5] zcash-devtool image (pocketpilot/zcash-devtool)
+1: Pulling from sankalp771/pocketpilot-zcash-devtool
+44136fa355b3: Already exists
+e3d887e8eb64: Already exists
+80fd29e1fb6a: Already exists
+4e7c701c732e: Already exists
+80fd29e1fb6a: Pull complete
+e3d887e8eb64: Pull complete
+4e7c701c732e: Pull complete
+f4eeaf6cbad4: Download complete
+Digest: sha256:3665fec6cf2979223d228d40b96da61edfb2b39957e8d9300f75549d571944d6
+Status: Downloaded newer image for sankalp771/pocketpilot-zcash-devtool:1
+docker.io/sankalp771/pocketpilot-zcash-devtool:1
+  ✔ pulled docker.io/sankalp771/pocketpilot-zcash-devtool:1
+[setup 5/5] wallets (public Zcash testnet)
+  ✔ user wallet created (birthday = chain tip; mnemonic age-encrypted in wallets/user/, gitignored)
+  ✔ agent wallet created (birthday = chain tip; mnemonic age-encrypted in wallets/agent/, gitignored)
+  ✔ AGENT_UA written to .env
+Done. Your user wallet (sends the intents):
+  utest1q3x5cxl6qyltk6alyrd7q00j658t2ndj386mhchprucv6s8l9vj8uk2x2g6e3u38ynptu0j92vt7ugfl5e9x48m5x7hye7wdqzg48nhag9t9p600rpjs5tnsuc4nen7vkhly5estdykm9x043cjzxxtw5fvz39xqmnesejh3hw8nkkk3vh88c6ht5d2jyyve6edhwkkxn6rxwnlznk2
+Next:
+  1. In .env, fill BITREFILL_API_KEY (https://www.bitrefill.com/account/api-keys) and DEMO_PHONE_E164
+     (your own Airtel India prepaid number, e.g. +9198XXXXXXXX). DRY_RUN=1 means nothing is bought.
+  2. Fund the user wallet with testnet TAZ (free):
+       npm run faucet        # zcash-faucet in Docker, ~4 min proof-of-work, 0.1 TAZ
+     or paste the address above into https://faucet.testnet.valargroup.dev
+  3. npm run doctor        # every row PASS (a WARN on TAZ means: wait for confirmations)
+  4. npm run demo          # terminal 1;  terminal 2: npm run send-intent -- --alias family_1 --pv 10
+
+=== npm run faucet (tail) ===
+    '-.____.-'         t e s t n e t   ·   f a u c e t
+… Mining proof-of-work (Argon2id, difficulty 12, usually under a minute)…
+✔ Proof-of-work done (8,995 hashes in 179.4s, no account needed)
+… Sending 0.1 TAZ (building a shielded transaction takes ~10-60s)…
+  ⓩ  0.1 TAZ on its way to utest1q3x5cxl6…nlznk2
+  txid      637d2b1d1debc4cfea4f2ade3ecac39282473779d3a6456cf6aea08732c0f206
+  explorer  https://testnet.zcashexplorer.app/transactions/637d2b1d1debc4cfea4f2ade3ecac39282473779d3a6456cf6aea08732c0f206
+  Arrives after ~1 block (75s). Done testing? Give it back: npx zcash-faucet --donate
+Next: npm run doctor. The TAZ becomes spendable after some confirmations; doctor shows WARN until then.
+
+=== npm run doctor (run 9) ===
+PocketPilot doctor: syncing both wallets and querying Bitrefill (read-only)…
+
+PASS  Node >= 22               22.20.0
+PASS  .env                     present
+PASS  BITREFILL_API_KEY        set (not shown)
+PASS  INTENT_SECRET            set, 64 chars (not shown)
+PASS  DEMO_PHONE_E164          **********77 (alias family_1)
+PASS  AGENT_UA                 utest1rrlrp4…5y3p3a
+PASS  Guardrails + ledger      ₹0/₹50 and 0/3 purchases used today (IST); products airtel
+INFO  Mode                     DRY_RUN=1: the agent stops before buy-products
+PASS  Docker                   29.7.2
+PASS  zcash-devtool image      pocketpilot/zcash-devtool
+PASS  user wallet              wallets/user
+PASS  agent wallet             wallets/agent
+PASS  AGENT_UA = agent wallet  match
+PASS  Agent wallet sync        chain tip 4581553 (lightwalletd zecrocks)
+PASS  User wallet TAZ          0.10000000 spendable, enough for 500 intents
+PASS  Bitrefill hosted MCP     12 tools, including search-products, get-product-details, buy-products, get-invoice-by-id, get-balances
+PASS  Airtel India "10"        offered, ₹10.65
+PASS  Bitrefill balance        USD balance covers ₹10.65
+
+All required checks pass. Next: npm run demo
+
+=== npm run send-intent -- --alias family_1 --pv 10 ===
+[send-intent] memo (88 bytes): {"v":"PP1","p":"airtel","pv":"10","to":"family_1","n":1793783489,"a":"dc1f1011a00ab497"}
+[send-intent] syncing user wallet...
+[send-intent] sending 10000 zats to agent utest1rrlrp4…5y3p3a
+[send-intent] txid d10cc01ec09aa3952ca763ca48b30c946139b72f8e313bb9df362fbee929139d
+[send-intent] explorer https://testnet.zcashexplorer.app/transactions/d10cc01ec09aa3952ca763ca48b30c946139b72f8e313bb9df362fbee929139d
+
+=== npm run demo (terminal 1) ===
+[demo] starting: syncing the agent wallet and connecting to Bitrefill's hosted MCP…
+[agent] first run: acting on memos mined at height 4581554 or later; older memos are ignored
+[demo] ─── PocketPilot demo ───
+[demo] Zcash is the private command rail; Bitrefill is the fulfilment rail.
+[demo] Mode: DRY RUN (DRY_RUN=1). Every step runs except buy-products; nothing is bought.
+[demo] Watching agent wallet utest1rrlrp4…vq5y3p3a on the public NU7 testnet, every 30 s; memos mined at height 4581554 or later.
+[demo] Guardrails (code, not prompts): ₹50/day, ₹50 per purchase, 3 purchases/day, 30 s cooldown, HMAC auth tag, txid + nonce replay check.
+[demo] Today (IST): ₹0 of ₹50 spent, 0 of 3 purchases used
+[demo] Alias family_1 → **********77 (resolved here; the number is never on-chain).
+[demo] In another terminal: npm run send-intent -- --alias family_1 --pv 10
+[agent] pass done: 0 memo(s) seen, 0 new
+[demo] no new mined memo yet; next check in 30 s (blocks are ~25 s apart)
+[agent] pass done: 0 memo(s) seen, 0 new
+[demo] no new mined memo yet; next check in 30 s (blocks are ~25 s apart)
+search-products: "Airtel" in IN
+get-product-details: airtel-india
+package "10" costs ₹10.65; paying from USD balance
+dry run: would call buy-products for **********77; nothing bought
+[agent] d10cc01ec09aa3952ca763ca48b30c946139b72f8e313bb9df362fbee929139d dry run: would buy airtel-india "10" for ₹10.65 → **********77; buy-products not called
+[agent] pass done: 1 memo(s) seen, 1 new
+[demo] ✓ d10cc01ec0…e929139d passed every guardrail; Bitrefill quoted ₹10.65 for "10" → **********77.
