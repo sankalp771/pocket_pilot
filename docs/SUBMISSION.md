@@ -9,7 +9,7 @@ Fill every `<…>` only from a file in `evidence/`. Do not submit with placehold
 - **Pitch (one line):** A shielded Zcash memo is the private, pre-authorised command that makes a guarded local agent buy a real Indian mobile top-up through Bitrefill's hosted MCP — no phone number ever touches the chain or an LLM.
 - **Repo:** https://github.com/sankalp771/zc_trial
 - **Demo video (required for Both):** `<URL>` (2–3 min)
-- **Technologies:** Zcash NU7 testnet (Ironwood), zcash-devtool, Bitrefill hosted MCP, @bitrefill/cli, Bitrefill Agent Skill, Node.js, Noir Wallet (if bonus verified)
+- **Technologies:** Zcash NU7 testnet (Ironwood), zcash-devtool, Bitrefill hosted MCP, Bitrefill Agent Skill, Bitrefill REST v2 (read-only fallback), Node.js, Noir Wallet (only if `evidence/6-noir-txid.txt` exists), @bitrefill/cli (only if `evidence/1-cli-verify.txt` exists)
 
 ## Privacy track
 - **Txid (64 hex, Ironwood output):** `699da94e77a47b53a2ef29a8f985926778fe64b9fd2568d79c8145da3d358d8f` (from `evidence/4-e2e.txt`; the memo that triggered the purchase below) — explorer https://testnet.zcashexplorer.app/transactions/699da94e77a47b53a2ef29a8f985926778fe64b9fd2568d79c8145da3d358d8f

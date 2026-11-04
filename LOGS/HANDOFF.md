@@ -84,4 +84,4 @@ Local-only state (not in git; a fresh clone must recreate it):
 - **Commit `9f621ac`** ("Add PocketPilot planning scaffold") is dated 2026-11-03 15:31 IST, before the 11:00 IST Nov 4 start, and is pushed. Options: ask an organizer whether pre-hack planning docs are acceptable, or rebuild history in a fresh repo with real (current) timestamps and a message saying the docs were prepared beforehand. The agent declined to backdate or forward-date commit timestamps.
 - The `DEMO_PHONE_E164` line received two delivered Airtel top-ups today, which settles the "is it Airtel prepaid" question in practice.
 - Noir Wallet testnet extension: install + fund + one send through the composer (Phase 6's open item, see "Next actions" 1).
-- Browser screenshots: `evidence/4-explorer.png`, `evidence/2-explorer.png`, `evidence/4-bitrefill-order.png` (links in "Next actions" 2). Rows for them already exist in `docs/EVIDENCE.md` as [PLANNED] (user).
+- Browser screenshots: `evidence/4-explorer.png`, `evidence/2-explorer.png`, `evidence/4-bitrefill-order.png` (links in "Next actions" 3). Rows for them already exist in `docs/EVIDENCE.md` as [PLANNED] (user).

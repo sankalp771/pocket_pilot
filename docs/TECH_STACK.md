@@ -9,7 +9,7 @@ Status: rows are [PLANNED] until their code exists and is verified. Verified so 
 | Agent runtime | Node.js 22 (ESM), plain JavaScript | Installed on the dev box; no build step; zero native dependencies. |
 | Bitrefill commerce | Official hosted MCP `https://api.bitrefill.com/mcp` + `Authorization: Bearer <API_KEY>` via `@modelcontextprotocol/sdk` (`StreamableHTTPClientTransport`) | Maximum "use of Bitrefill stack" score with the least code. |
 | TOON decoding | `@toon-format/toon` `decode()` | Fallback only: read tools were observed returning JSON in Phase 0; decode TOON if JSON parse fails. |
-| Bitrefill verification | `@bitrefill/cli` (`bitrefill --json get-invoice-by-id --invoice_id <id>`) | Independent second surface to verify invoices. |
+| Bitrefill verification | MCP `get-invoice-by-id` read-back (`node tests/live/test1_bitrefill.mjs --verify-invoice <id>`) and REST v2 read-back (`npm run bitrefill:rest-check`). `@bitrefill/cli` is not used yet: it logs in by e-mail code, not by API key (`evidence/1-cli-verify.txt` open) | Two independent read paths with the same key. |
 | Bitrefill Agent Skill | `npx skills add bitrefill/agents` → `.claude/skills/bitrefill/` (pinned in `skills-lock.json`); our own `.mcp.json` (Bearer header) and `.claude/settings.json` (coding agent may not call `buy-products`) | Shows skill usage; ADR 020 lists the `safeguards.md` rules we follow and the one we replace. |
 | Bitrefill REST v2 | `src/bitrefill/restFallback.js`: `GET /ping`, `/accounts/balance`, `/invoices/<id>` with the same Bearer key; `npm run bitrefill:rest-check` | Read-only fallback to check an unfinished purchase when the MCP is down (ADR 014, 020). Never buys. |
 | Zcash wallet | `zcash-devtool` in Docker (`docker/zcash-devtool.Dockerfile`), network `test`, server `zecrocks` (`testnet.zec.rocks:443`). Prebuilt image `docker.io/sankalp771/pocketpilot-zcash-devtool:1` (linux/amd64), pulled by `npm run setup` (ADR 018) | Only verified CLI that both sends a memo and prints received memos. The source build takes ~28 min, so a fresh clone pulls the image instead. |
@@ -18,7 +18,7 @@ Status: rows are [PLANNED] until their code exists and is verified. Verified so 
 | Policy | `src/policy/guardrails.js`, pure `evaluate()` | Deterministic, unit-tested; no network, no LLM (ADR 003, 016). |
 | Auth tag | `node:crypto` HMAC-SHA256, 16 hex chars; the browser computes the same tag with WebCrypto (`src/intent/pp1.js` `authTagAsync`, tested equal) | Stops strangers triggering the agent with dust. |
 | Bonus UI | Static `web/` page + `@noir-wallet/sdk@0.1.9`, bundled with `esbuild@0.28.2` (dev dependencies), served on 127.0.0.1 by `npm run web` | Noir Wallet testnet extension sends the intent memo. |
-| Optional LLM | Claude via Anthropic SDK for `PP1-NL` memos only | Guardrails stay deterministic; LLM never sees phone numbers. |
+| Optional LLM [PLANNED, Phase 9, not built] | Claude via Anthropic SDK for `PP1-NL` memos only | Guardrails stay deterministic; LLM never sees phone numbers. |
 
 Removed from earlier drafts: TypeScript build, SQLite, Next.js dashboard, Python agent, `ths` (Thus Spoke Zakura) as a hard dependency. `ths` remains an optional local regtest for offline iteration; its txids are never evidence.
 
@@ -30,11 +30,11 @@ Removed from earlier drafts: TypeScript build, SQLite, Next.js dashboard, Python
 | `get-product-details` | `product_id`, `currency:"INR"` | Confirm exact `package_value` (`"10"`), `recipient_type`, INR price, and (from `account_balances`) which balance covers it. Also the read-only balance check in `npm run doctor` |
 | `get-balances` | none | Manual read-only balance snapshot (`node scripts/mcp-call.mjs get-balances`); `doctor` only checks that the tool exists |
 | `buy-products` | `cart_items:[{ product_id:"airtel-india", package_value:"10", refill_input:"91…" }]`, `payment_method:"balance"` | Create and auto-confirm the invoice from balance |
-| `get-invoice-by-id` | `invoice_id` | Poll until `status:"complete"` |
+| `get-invoice-by-id` | `invoice_id` | Poll every 3 s, up to 60 s, until `invoice_status: "complete"` (the live field; the reply has no `status`) |
 
-Invoice statuses: `unpaid`, `payment_detected`, `payment_confirmed`, `pending`, `complete`; errors `blocked`, `denied`, `payment_error`. Only `complete` counts.
+Invoice statuses (`invoice_status`): `unpaid`, `payment_detected`, `payment_confirmed`, `pending`, `complete`; errors `blocked`, `denied`, `payment_error`. Only `complete` counts. Seen live: `unpaid` → `payment_confirmed` → `complete` within ~20 s (`evidence/4-e2e.txt`).
 
-Exact schemas are dumped at hack start to `docs/mcp-tools-schema.json`; code follows the dump, not this table.
+Exact schemas were dumped in Phase 0 to `docs/mcp-tools-schema.json`; code follows the dump and the captured live replies (`tests/fixtures/`), not this table.
 
 ## zcash-devtool commands used
 
@@ -56,7 +56,10 @@ npm run setup                       # [VERIFIED] Phase 5 fresh-clone setup: deps
 npm run faucet                      # [VERIFIED] Phase 5 testnet TAZ for the user wallet
 npm run doctor                      # [VERIFIED] Phase 5 read-only PASS/WARN/FAIL table
 npm run demo                        # [VERIFIED] Phase 5 narrated agent; DRY_RUN=1 stops before buy-products
-npm test                            # [VERIFIED] lint-no-fake + offline unit tests (110)
+npm test                            # [VERIFIED] lint-no-fake + offline unit tests (127, evidence/6-unit-tests.txt)
+npm run bitrefill:rest-check -- --invoice <id>   # [VERIFIED] Phase 6 read-only REST v2 read-back vs MCP
+node scripts/mcp-call.mjs <read-only tool> '<json>'   # [VERIFIED] one read-only MCP call (refuses buy-products)
+npm run web                         # [BUILT] Phase 6 Noir composer on http://localhost:5173
 npm run send-intent -- --alias family_1 --pv 10   # [BUILT] user-side sender
 npm run bitrefill:dry-run           # [BUILT] live search + details + balance check; buys nothing
 LIVE=1 npm run test:live:memo       # [VERIFIED] testnet memo round-trip, no purchase

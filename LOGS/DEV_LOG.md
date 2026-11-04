@@ -39,7 +39,7 @@ Rules: no schedule, no estimates, no "in progress". A line is added only when th
 ## Not done (everything else)
 See docs/PLAN.md §6 for the phase list. Items move up only with evidence.
 
-Branches (ADR 013): one per phase, **stacked** (`main` → `phase-1` → `phase-2` → `phase-3` → `phase-4`), merged into `main` in order after each gate passes.
+Branches, Phases 1–5 (ADR 013, history): one per phase, **stacked** (`main` → `phase-1` → … → `phase-5`), each merged into `main` in order after its gate passed. All are merged; the branches stay on `origin` as history.
 - `phase-1`, `phase-2`, `phase-3`: **gates passed**, merged into `main` (`a2976bf`, `5f64d0a`, `13d57c5`). evidence/2-explorer.png is the user's browser screenshot and stays open.
 - `phase-4` (on top of `phase-3`): **gate passed** (evidence/4-e2e.txt, evidence/4-rejections.txt), merged into `main`.
 - `phase-5` (on top of `phase-4`): **gate passed** (evidence/5-fresh-clone-timing.txt), merged into `main` (`ad78198`).

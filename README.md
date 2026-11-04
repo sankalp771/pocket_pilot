@@ -82,6 +82,7 @@ Daily INR cap (default ₹50), per-purchase max (₹50), purchases/day max (3), 
 
 - [docs/PLAN.md](docs/PLAN.md) — build plan / PRD, verified facts, phases, rubric map
 - [docs/EVIDENCE.md](docs/EVIDENCE.md) — evidence ledger
+- [docs/BITREFILL_CREDITS.md](docs/BITREFILL_CREDITS.md) — which phases spend Bitrefill balance, and the exact funded steps
 - [docs/HACKATHON_INFO.md](docs/HACKATHON_INFO.md) — rules, rubrics, Stadium mechanics
 - [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) — flow, memo protocol, failure modes
 - [docs/TECH_STACK.md](docs/TECH_STACK.md)

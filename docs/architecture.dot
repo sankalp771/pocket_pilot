@@ -10,8 +10,8 @@ digraph PocketPilotArchitecture {
         bgcolor = "#f0f4f8";
 
         User [label="User / Principal\n(Holds Spending Key)", shape=ellipse, fillcolor="#dae8fc", color="#6c8ebf"];
-        UserWallet [label="Zcash Client / Wallet\n(Sends to utest1...)", fillcolor="#e1d5e7", color="#9673a6"];
-    end
+        UserWallet [label="Sender wallet (sends to the agent's utest1...)\n• zcash-devtool: npm run send-intent\n• or Noir Wallet: composer in web/ (npm run web)", fillcolor="#e1d5e7", color="#9673a6"];
+    }
 
     subgraph cluster_zcash_network {
         label = "Public Zcash Network (NU7 Testnet)";
@@ -20,7 +20,7 @@ digraph PocketPilotArchitecture {
         color = "#9673a6";
 
         NU7Testnet [label="Public NU7 Testnet\n• Block height > 4,465,026\n• Ironwood Shielded Pool\n• testnet.zec.rocks:443", shape=cylinder, fillcolor="#e1d5e7", color="#9673a6"];
-    end
+    }
 
     subgraph cluster_pocketpilot_server {
         label = "PocketPilot Agent Infrastructure (Local/Private Server)";
@@ -28,14 +28,14 @@ digraph PocketPilotArchitecture {
         color = "#82b366";
         bgcolor = "#f5faf5";
 
-        MemoWatcher [label="Zcash Intent Watcher\n• Viewing key detection\n• Decrypts encrypted memo\n• Extracts structured JSON", fillcolor="#e1d5e7", color="#9673a6"];
+        MemoWatcher [label="Zcash Intent Watcher (src/agent/watcher.js)\n• zcash-devtool sync -> enhance -> list-tx\n• Agent wallet decrypts the memo\n• Mined txs at or above watchFromHeight, each once", fillcolor="#e1d5e7", color="#9673a6"];
         
         LocalDB [label="Local Ledger (state/ledger.json)\n• Processed TxIDs & authenticated nonces\n• Purchases: alias, INR price, status\n• TxID <-> Invoice Mapping\n(alias -> phone lives in .env, never here)", shape=cylinder, fillcolor="#fff2cc", color="#d6b656"];
 
         PolicyEngine [label="Deterministic Policy Engine (src/policy/guardrails.js)\n• HMAC auth tag, alias, product/package allow-list\n• txid + nonce replay\n• Cooldown 30 s\n• ₹50/purchase, 3/day, ₹50/day (IST)", fillcolor="#d5e8d4", color="#82b366"];
 
         AgentCore [label="PocketPilot Agent Core\n(Node.js ESM Orchestrator)", fillcolor="#d5e8d4", color="#82b366"];
-    end
+    }
 
     subgraph cluster_bitrefill_mcp {
         label = "Official Bitrefill Infrastructure";
@@ -43,11 +43,13 @@ digraph PocketPilotArchitecture {
         fillcolor = "#fffbf0";
         color = "#d79b00";
 
-        HostedMCP [label="Official Hosted MCP\n(https://api.bitrefill.com/mcp)\n• search-products\n• get-product-details\n• buy-products\n• get-invoice-by-id", shape=cylinder, fillcolor="#ffe6cc", color="#d79b00"];
+        HostedMCP [label="Official Hosted MCP\n(https://api.bitrefill.com/mcp, Bearer key)\n• search-products\n• get-product-details\n• buy-products\n• get-invoice-by-id", shape=cylinder, fillcolor="#ffe6cc", color="#d79b00"];
 
-        BitrefillBackend [label="Bitrefill Settlement & Fulfillment\n(Settled via Balance / Event Credits)", fillcolor="#ffe6cc", color="#d79b00"];
+        RestV2 [label="REST v2 (read-only fallback)\n(https://api.bitrefill.com/v2, same key)\n• ping, balance, invoice read-back\n• never buys (ADR 020)", shape=cylinder, fillcolor="#fff2cc", color="#d79b00"];
+
+        BitrefillBackend [label="Bitrefill Fulfillment\n(paid from the pre-funded USD balance)", fillcolor="#ffe6cc", color="#d79b00"];
         Carrier [label="Indian Mobile Carrier\n(Airtel Talktime)", shape=ellipse, fillcolor="#ffe6cc", color="#d79b00"];
-    end
+    }
 
     // Sequence Connections
     User -> UserWallet [label="1. Issue Intent Command"];
@@ -68,7 +70,8 @@ digraph PocketPilotArchitecture {
     BitrefillBackend -> Carrier [label="Apply talktime"];
     BitrefillBackend -> HostedMCP [label="Invoice: complete"];
 
-    HostedMCP -> AgentCore [label="9. Invoice complete (no code for top-ups)"];
+    HostedMCP -> AgentCore [label="9. invoice_status: complete (no code for top-ups)"];
+    User -> RestV2 [label="manual, if MCP is down: read an unfinished invoice back\n(npm run bitrefill:rest-check)", style=dashed];
     AgentCore -> LocalDB [label="10. Store TxID <-> Invoice link"];
     AgentCore -> User [label="11. Private execution receipt"];
 }

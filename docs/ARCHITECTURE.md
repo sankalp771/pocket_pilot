@@ -1,12 +1,13 @@
 # Architecture
 
-Status: [VERIFIED] end to end (`docs/EVIDENCE.md` is the source of truth). Bitrefill fulfilment with a real delivered top-up (§5, Phase 1); PP1 memo round-trip on testnet (§3, Phase 2); guardrails + ledger offline (§4, Phase 3); the whole loop §2 on real rails: memo txid `699da94e…8d8f` → agent → invoice `ccdd51a2…38f0` `complete`, receipt in `evidence/receipts/` (§6), three rejections refused on-chain and a replay-safe restart (§7) (Phase 4, `evidence/4-e2e.txt`, `evidence/4-rejections.txt`). The same loop from a fresh clone with new wallets in `DRY_RUN=1` mode, detected 71 s after the send (Phase 5, `evidence/5-fresh-clone-timing.txt`).
+Status: [VERIFIED] end to end (`docs/EVIDENCE.md` is the source of truth). Bitrefill fulfilment with a real delivered top-up (§5, Phase 1); PP1 memo round-trip on testnet (§3, Phase 2); guardrails + ledger offline (§4, Phase 3); the whole loop §2 on real rails: memo txid `699da94e…8d8f` → agent → invoice `ccdd51a2…38f0` `complete`, receipt in `evidence/receipts/` (§6), three rejections refused on-chain and a replay-safe restart (§7) (Phase 4, `evidence/4-e2e.txt`, `evidence/4-rejections.txt`). The same loop from a fresh clone with new wallets in `DRY_RUN=1` mode, detected 71 s after the send (Phase 5, `evidence/5-fresh-clone-timing.txt`). Phase 6: invoice read-back over the REST v2 fallback agrees with MCP (§5, `evidence/6-rest-fallback.txt`); the Noir composer (§1) is [BUILT] and unit-tested but has not sent a real transaction yet.
 
 ## 1. Roles
 
+- **Sender** — builds and signs the PP1 memo and sends it with 0.0001 TAZ: `npm run send-intent` (zcash-devtool user wallet, [VERIFIED]) or the Noir Wallet composer in `web/` (`npm run web`, [BUILT]; tag computed in the browser with WebCrypto, same rules from `src/intent/pp1.js`).
 - **Zcash NU7 testnet (Ironwood pool)** — private, pre-authorised command rail. The user's shielded transaction to the agent's unified address carries the encrypted intent memo.
 - **PocketPilot agent (user's own machine)** — watches the agent wallet, validates the intent with deterministic code, resolves aliases locally, fulfils via Bitrefill.
-- **Bitrefill hosted MCP** — fulfilment rail, paid from a pre-funded Bitrefill balance.
+- **Bitrefill hosted MCP** — fulfilment rail, paid from a pre-funded Bitrefill balance. REST v2 with the same key is a read-only fallback for checking invoices; it cannot buy (ADR 020).
 
 We never claim Zcash pays Bitrefill.
 
@@ -68,6 +69,8 @@ Ledger (`state/ledger.json`, gitignored): `{ version, decisions[{txid, code, atM
 3. `buy-products { cart_items:[{ product_id, package_value: pv, refill_input: phone }], payment_method:"balance" }` → invoice id (balance payments confirm automatically).
 4. `get-invoice-by-id { invoice_id }` every 3 s, up to 60 s, until `invoice_status === "complete"` (the live field name; `status` in older docs). Top-up orders report `status: delivered` and carry no code.
 
+If the MCP is unreachable after `buy-products` may have gone through, nothing is retried (ADR 014): read the invoice back with `npm run bitrefill:rest-check -- --invoice <id>` (REST v2, read-only; it reports payment as `payment.status` and delivery as `status: all_delivered`, ADR 020).
+
 Every error after step 1 carries the quoted price, so the ledger counts an attempt at its real cost. Settlement (`src/agent/handleIntent.js`) follows ADR 016 and ADR 017: no `buy-products` sent → `not_bought` (cap released); `buy-products` sent and the invoice ended `blocked` / `denied` / `payment_error` → `failed`; `buy-products` sent but no complete invoice → `incomplete`; `complete` → `complete`. A dry run settles `not_bought` (outcome `dry_run`): the cap is released, but the txid stays in the ledger, so it never buys later.
 
 ## 6. Receipt
@@ -88,6 +91,9 @@ Every error after step 1 carries the quoted price, so the ledger counts an attem
 | Process crash mid-purchase | ledger written before `buy-products` (purchase `pending`); restart skips the txid and still counts the spend (tested offline, Phase 3) |
 | Corrupt ledger file | load throws; the agent refuses to start with an empty ledger |
 | Accidental spend on a first run or rehearsal | `.env.example` ships `DRY_RUN=1`: the agent stops before `buy-products`; switching to live is an explicit `DRY_RUN=0` (ADR 018) |
+| Hosted MCP down mid-purchase | no retry of `buy-products`; read-only REST v2 read-back of the invoice with the same key (ADR 020) |
+| Coding agent in this repo calls `buy-products` | `.claude/settings.json` denies it (and `submit-prepayment-step`, `update-order`); purchases only go through the guarded agent |
+| Noir composer used with a mainnet wallet or agent address | refused before `sendTransaction` (`web/composer.js`); the secret is cleared from the page after composing and never stored or sent |
 | Hard-coded or fabricated ids in code | `scripts/lint-no-fake.mjs` fails `npm test` on txid / UUID / `inv_` / unified-address / phone literals in `src/` |
 
 ## 8. What is revealed to whom

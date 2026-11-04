@@ -25,11 +25,11 @@ digraph FreeSocietyHackContext {
 
         PublicTestnet [label="Public NU7 Testnet (REQUIRED FOR SUBMISSION):\n• Active height > 4,465,026\n• Ironwood shielded pool (NU6.3+)\n• Addresses: utest1...\n• Server: testnet.zec.rocks:443\n• Faucets: Valar, Jino, npx zcash-faucet, Mentors\n• Stadium checks txid via lightwalletd GetTransaction", fillcolor="#e1d5e7", color="#9673a6"];
 
-        LocalRegtest [label="Optional Local Regtest:\nThus Spoke Zakura (ths)\n• Instant blocks • Disposable dev keys\n• NOTE: ths TxID is for local dev, NOT public evidence!", fillcolor="#fff2cc", color="#d6b656"];
+        LocalRegtest [label="Optional Local Regtest:\nThus Spoke Zakura (ths)\n• Instant blocks • Disposable dev keys\n• NOTE: ths TxID is for local dev, NOT public evidence!\n• PocketPilot did not use it: all runs are on public testnet", fillcolor="#fff2cc", color="#d6b656"];
 
         Zcash_Requirements [label="Submission Requirements:\n1. One-line pitch\n2. Real Public Shielded TxID (Stadium verified!)\n3. 4-Question Privacy & Trust Note\n4. 30-day next step (Ecosystem)", fillcolor="#e1d5e7", color="#9673a6"];
 
-        BonusPartners [label="Bonus Point Integrations (+1):\n• Noir Wallet (Web/Extension dApp)\n• Nym SDK (Network/IP mixnet privacy)", fillcolor="#fff2cc", color="#d6b656"];
+        BonusPartners [label="Bonus Point Integrations (+1):\n• Noir Wallet: intent composer in web/ (built; claimed only with a real txid)\n• Nym SDK (Network/IP mixnet privacy): roadmap only", fillcolor="#fff2cc", color="#d6b656"];
     }
 
     subgraph cluster_bitrefill_track {
@@ -38,11 +38,11 @@ digraph FreeSocietyHackContext {
         fillcolor = "#fffbf0";
         color = "#d79b00";
 
-        Bitrefill_Surfaces [label="Official Hosted MCP Surface:\n• https://api.bitrefill.com/mcp + Bearer key\n• search-products (intent)\n• get-product-details\n• buy-products (cart_items, refill_input, balance)\n• get-invoice-by-id (poll to 'complete')\n• Also: CLI, Agent Skill, REST v2 fallback", fillcolor="#ffe6cc", color="#d79b00"];
+        Bitrefill_Surfaces [label="Official Hosted MCP Surface:\n• https://api.bitrefill.com/mcp + Bearer key\n• search-products (intent)\n• get-product-details\n• buy-products (cart_items, refill_input, balance)\n• get-invoice-by-id (poll invoice_status to 'complete')\n• Also: Agent Skill (installed in repo), REST v2 (read-only fallback), CLI (e-mail login)", fillcolor="#ffe6cc", color="#d79b00"];
         
         IndiaCatalog [label="India Catalog (Best Demos):\n• Airtel Talktime from ₹10 (Cheapest!)\n• Jio Bundles (from ₹12 data)\n• 190 Gift Cards (Swiggy, Flipkart ₹50)\n• Bitrefill Travel eSIM India ($3.88)", fillcolor="#ffe6cc", color="#d79b00"];
         
-        Bitrefill_Gotchas [label="⚠️ Gotchas to Avoid:\n• package_value = exact string ('10'); package_id deprecated\n• search needs intent!\n• 5 phone top-ups/day limit\n• Only status 'complete' = delivered\n• Codes are cash: never log", fillcolor="#f8cecc", color="#b85450"];
+        Bitrefill_Gotchas [label="⚠️ Gotchas to Avoid:\n• package_value = exact string ('10'); package_id deprecated\n• search needs intent!\n• 5 phone top-ups/day limit\n• Only invoice_status 'complete' = delivered\n• Codes are cash: never log", fillcolor="#f8cecc", color="#b85450"];
         
         Bitrefill_Requirements [label="Submission Requirements:\n1. Public Repo & README (<15 min run)\n2. 2-3 min video showing real loop\n3. Real Bitrefill Invoice ID (status: complete)\n4. Guardrails definition (Lane 1)\n5. FEEDBACK.md ($100 Prize!)", fillcolor="#ffe6cc", color="#d79b00"];
     }
@@ -53,11 +53,11 @@ digraph FreeSocietyHackContext {
         fillcolor = "#f0faf0";
         color = "#82b366";
 
-        IntentWatcher [label="Zcash Intent Watcher\n(zcash-devtool sync + list-tx; decodes PP1 memo:\n{ v, p, pv, to, n, a })", fillcolor="#d5e8d4", color="#82b366"];
+        IntentWatcher [label="Zcash Intent Watcher\n(zcash-devtool sync + enhance + list-tx; decodes PP1 memo:\n{ v, p, pv, to, n, a })", fillcolor="#d5e8d4", color="#82b366"];
         
         Guardrail_Engine [label="Guardrail & Alias Engine (Lane 1):\n• Daily Cap: ₹50 max\n• Anti-replay nonces\n• Alias resolution: 'family_1' -> phone\n• Zero phone numbers on chain or LLM", fillcolor="#d5e8d4", color="#82b366"];
         
-        Fulfillment_Loop [label="Official Hosted MCP Fulfillment:\n• Search & inspect exact denomination\n• buy-products with event balance\n• Poll until status == complete\n• Map TxID <-> Invoice ID privately", fillcolor="#d5e8d4", color="#82b366"];
+        Fulfillment_Loop [label="Official Hosted MCP Fulfillment:\n• Search & inspect exact denomination\n• buy-products from the pre-funded balance\n• Poll until invoice_status == complete\n• Map TxID <-> Invoice ID privately", fillcolor="#d5e8d4", color="#82b366"];
     }
 
     // Connections
@@ -66,7 +66,7 @@ digraph FreeSocietyHackContext {
     FinalDeadline -> Prizes;
 
     PublicTestnet -> IntentWatcher [label="Shielded Intent Memo"];
-    LocalRegtest -> IntentWatcher [label="Used for fast local iterations"];
+    LocalRegtest -> IntentWatcher [label="not used", style=dashed];
 
     IntentWatcher -> Guardrail_Engine [label="Parsed Intent"];
     Guardrail_Engine -> Fulfillment_Loop [label="Approved (Under ₹50 cap)"];
@@ -77,5 +77,5 @@ digraph FreeSocietyHackContext {
     Zcash_Requirements -> IntentWatcher [label="Satisfies Privacy Track"];
     Bitrefill_Requirements -> Fulfillment_Loop [label="Satisfies Commerce Track"];
 
-    BonusPartners -> Guardrail_Engine [label="Roadmap for 30-day milestone"];
+    BonusPartners -> PublicTestnet [label="Noir composer sends the same PP1 memo"];
 }

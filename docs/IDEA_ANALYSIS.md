@@ -46,7 +46,7 @@
   - `get-invoice-by-id` (polled until `invoice_status: complete`)
 - **Real Indian Products**: Airtel talktime from ₹10 (the cheapest real demo purchase in the catalog).
 - **Codes are Cash**: top-ups carry no code; nothing from `redemption_info` is ever logged.
-- **Breadth**: official Agent Skill installed in the repo; CLI used to independently verify invoices; REST v2 documented as fallback.
+- **Breadth**: official Agent Skill installed in the repo (`evidence/6-skill-install.txt`); REST v2 used as a read-only fallback that reads invoices back with the same key (`evidence/6-rest-fallback.txt`). The CLI logs in by e-mail code, so CLI verification of an invoice is still open (`evidence/1-cli-verify.txt`).
 
 ### Pillar 3: Deterministic Guardrails (Lane 1)
 - **Hard caps in code**: ₹50/day, per-purchase max, purchases/day max — pure functions, no LLM in the decision path.
