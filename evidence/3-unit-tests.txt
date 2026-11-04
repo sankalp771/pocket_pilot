@@ -1,456 +1,484 @@
-Phase 3 unit tests (offline). Captured: 2026-11-04
-$ npm test
 TAP version 13
 # Subtest: policyConfig drops products fulfil.js cannot buy (jio) and reads caps from env
 ok 1 - policyConfig drops products fulfil.js cannot buy (jio) and reads caps from env
   ---
-  duration_ms: 9.4807
+  duration_ms: 8.9361
   type: 'test'
   ...
 # Subtest: policyConfig: no demo phone means no alias; no secret is a hard error
 ok 2 - policyConfig: no demo phone means no alias; no secret is a hard error
   ---
-  duration_ms: 4.2178
+  duration_ms: 3.5571
   type: 'test'
   ...
 # Subtest: stripAnsi removes colour codes and CRLF from tty output
 ok 3 - stripAnsi removes colour codes and CRLF from tty output
   ---
-  duration_ms: 3.9281
+  duration_ms: 3.8639
   type: 'test'
   ...
 # Subtest: dockerArgs always allocates a tty and keeps the memo as one argv element
 ok 4 - dockerArgs always allocates a tty and keeps the memo as one argv element
   ---
-  duration_ms: 2.8212
+  duration_ms: 7.5637
   type: 'test'
   ...
 # Subtest: parseSendTxid takes the last 64-hex token
 ok 5 - parseSendTxid takes the last 64-hex token
   ---
-  duration_ms: 1.0751
+  duration_ms: 1.8439
   type: 'test'
   ...
 # Subtest: explorerUrl points at the public testnet explorer
 ok 6 - explorerUrl points at the public testnet explorer
   ---
-  duration_ms: 0.5574
+  duration_ms: 0.8477
   type: 'test'
   ...
 # Subtest: toRefillInput strips + and separators, rejects junk
 ok 7 - toRefillInput strips + and separators, rejects junk
   ---
-  duration_ms: 7.0082
+  duration_ms: 7.5883
   type: 'test'
   ...
 # Subtest: maskPhone keeps only the last 2 digits
 ok 8 - maskPhone keeps only the last 2 digits
   ---
-  duration_ms: 0.8193
+  duration_ms: 0.8348
   type: 'test'
   ...
 # Subtest: redact drops redemption data and tokens, masks the phone everywhere
 ok 9 - redact drops redemption data and tokens, masks the phone everywhere
   ---
-  duration_ms: 3.901
+  duration_ms: 6.0967
   type: 'test'
   ...
 # Subtest: findProduct finds airtel-india in the real search response
 ok 10 - findProduct finds airtel-india in the real search response
   ---
-  duration_ms: 0.7383
+  duration_ms: 0.7336
   type: 'test'
   ...
 # Subtest: pickPackage matches package_value exactly and reads the INR price
 ok 11 - pickPackage matches package_value exactly and reads the INR price
   ---
-  duration_ms: 1.4183
+  duration_ms: 1.4771
   type: 'test'
   ...
 # Subtest: pickBalance refuses a zero balance and picks a covering sub-account
 ok 12 - pickBalance refuses a zero balance and picks a covering sub-account
   ---
-  duration_ms: 2.4562
+  duration_ms: 3.5041
   type: 'test'
   ...
 # Subtest: unfunded account: stops before buy-products
 ok 13 - unfunded account: stops before buy-products
   ---
-  duration_ms: 3.1866
+  duration_ms: 2.8668
   type: 'test'
   ...
 # Subtest: price over the per-purchase max: stops before buy-products
 ok 14 - price over the per-purchase max: stops before buy-products
   ---
-  duration_ms: 1.6649
+  duration_ms: 3.9508
   type: 'test'
   ...
 # Subtest: dry run validates everything but never calls buy-products
 ok 15 - dry run validates everything but never calls buy-products
   ---
-  duration_ms: 5.1866
+  duration_ms: 6.2837
   type: 'test'
   ...
 # Subtest: happy path: exact buy-products args, polls to complete, strips codes
 ok 16 - happy path: exact buy-products args, polls to complete, strips codes
   ---
-  duration_ms: 4.1827
+  duration_ms: 4.5712
   type: 'test'
   ...
 # Subtest: failed invoice status surfaces as INVOICE_FAILED
 ok 17 - failed invoice status surfaces as INVOICE_FAILED
   ---
-  duration_ms: 2.3979
+  duration_ms: 1.9162
   type: 'test'
   ...
 # Subtest: poll timeout after 60s reports the invoice id and never buys twice
 ok 18 - poll timeout after 60s reports the invoice id and never buys twice
   ---
-  duration_ms: 3.434
+  duration_ms: 3.1759
   type: 'test'
   ...
 # Subtest: missing invoice_id in buy-products response is an error
 ok 19 - missing invoice_id in buy-products response is an error
   ---
-  duration_ms: 2.075
+  duration_ms: 1.6805
   type: 'test'
   ...
 # Subtest: unknown product is refused before any call
 ok 20 - unknown product is refused before any call
   ---
-  duration_ms: 0.6399
+  duration_ms: 0.6318
   type: 'test'
   ...
-# Subtest: a valid intent on an empty ledger is ALLOWED with a price ceiling
-ok 21 - a valid intent on an empty ledger is ALLOWED with a price ceiling
+# Subtest: live buy-products shape: invoice id is inside `response`
+ok 21 - live buy-products shape: invoice id is inside `response`
   ---
-  duration_ms: 9.1467
+  duration_ms: 9.1119
   type: 'test'
   ...
-# Subtest: decode failures keep the schema code (BAD_MEMO / BAD_VERSION / BAD_FORMAT)
-ok 22 - decode failures keep the schema code (BAD_MEMO / BAD_VERSION / BAD_FORMAT)
+# Subtest: live get-invoice-by-id shape: status is `invoice_status`, orders carry `status`
+ok 22 - live get-invoice-by-id shape: status is `invoice_status`, orders carry `status`
+  ---
+  duration_ms: 0.6061
+  type: 'test'
+  ...
+# Subtest: fulfil completes end-to-end with the real shapes: one buy, polled to complete, ids read back
+ok 23 - fulfil completes end-to-end with the real shapes: one buy, polled to complete, ids read back
+  ---
+  duration_ms: 7.5319
+  type: 'test'
+  ...
+# Subtest: fulfil polls while the live invoice is pending and stops at complete
+ok 24 - fulfil polls while the live invoice is pending and stops at complete
   ---
   duration_ms: 3.5124
   type: 'test'
   ...
-# Subtest: BAD_AUTH: tampered field, wrong secret, or no secret configured
-ok 23 - BAD_AUTH: tampered field, wrong secret, or no secret configured
+# Subtest: redact drops payment_link, checkout_url and access_link (they carry access fragments)
+ok 25 - redact drops payment_link, checkout_url and access_link (they carry access fragments)
   ---
-  duration_ms: 1.9151
+  duration_ms: 1.5466
+  type: 'test'
+  ...
+# Subtest: a valid intent on an empty ledger is ALLOWED with a price ceiling
+ok 26 - a valid intent on an empty ledger is ALLOWED with a price ceiling
+  ---
+  duration_ms: 10.8906
+  type: 'test'
+  ...
+# Subtest: decode failures keep the schema code (BAD_MEMO / BAD_VERSION / BAD_FORMAT)
+ok 27 - decode failures keep the schema code (BAD_MEMO / BAD_VERSION / BAD_FORMAT)
+  ---
+  duration_ms: 3.6429
+  type: 'test'
+  ...
+# Subtest: BAD_AUTH: tampered field, wrong secret, or no secret configured
+ok 28 - BAD_AUTH: tampered field, wrong secret, or no secret configured
+  ---
+  duration_ms: 4.7211
   type: 'test'
   ...
 # Subtest: UNKNOWN_ALIAS: alias not in the local registry
-ok 24 - UNKNOWN_ALIAS: alias not in the local registry
+ok 29 - UNKNOWN_ALIAS: alias not in the local registry
   ---
-  duration_ms: 4.3068
+  duration_ms: 2.4996
   type: 'test'
   ...
 # Subtest: PRODUCT_NOT_ALLOWED: product or package outside the allow-list
-ok 25 - PRODUCT_NOT_ALLOWED: product or package outside the allow-list
+ok 30 - PRODUCT_NOT_ALLOWED: product or package outside the allow-list
   ---
-  duration_ms: 1.5609
+  duration_ms: 1.0824
   type: 'test'
   ...
 # Subtest: REPLAY_TXID: the same txid is never handled twice
-ok 26 - REPLAY_TXID: the same txid is never handled twice
+ok 31 - REPLAY_TXID: the same txid is never handled twice
   ---
-  duration_ms: 2.1778
+  duration_ms: 1.8394
   type: 'test'
   ...
 # Subtest: REPLAY_NONCE: the same signed memo in a new tx is rejected
-ok 27 - REPLAY_NONCE: the same signed memo in a new tx is rejected
+ok 32 - REPLAY_NONCE: the same signed memo in a new tx is rejected
   ---
-  duration_ms: 1.354
+  duration_ms: 1.2948
   type: 'test'
   ...
 # Subtest: a rejected authenticated intent still burns its nonce; a BAD_AUTH one does not
-ok 28 - a rejected authenticated intent still burns its nonce; a BAD_AUTH one does not
+ok 33 - a rejected authenticated intent still burns its nonce; a BAD_AUTH one does not
   ---
-  duration_ms: 1.4005
+  duration_ms: 1.3992
   type: 'test'
   ...
 # Subtest: COOLDOWN: a second purchase inside the cooldown waits, after it passes
-ok 29 - COOLDOWN: a second purchase inside the cooldown waits, after it passes
+ok 34 - COOLDOWN: a second purchase inside the cooldown waits, after it passes
   ---
-  duration_ms: 3.4635
+  duration_ms: 5.8442
   type: 'test'
   ...
 # Subtest: OVER_PER_PURCHASE: ₹500 package against a ₹50 max (Phase 4 over-cap memo)
-ok 30 - OVER_PER_PURCHASE: ₹500 package against a ₹50 max (Phase 4 over-cap memo)
+ok 35 - OVER_PER_PURCHASE: ₹500 package against a ₹50 max (Phase 4 over-cap memo)
   ---
-  duration_ms: 1.8228
+  duration_ms: 2.9085
   type: 'test'
   ...
 # Subtest: OVER_PURCHASES_PER_DAY: the 4th purchase of the day with the default 3/day
-ok 31 - OVER_PURCHASES_PER_DAY: the 4th purchase of the day with the default 3/day
+ok 36 - OVER_PURCHASES_PER_DAY: the 4th purchase of the day with the default 3/day
   ---
-  duration_ms: 1.8731
+  duration_ms: 1.7796
   type: 'test'
   ...
 # Subtest: OVER_DAILY_CAP: counts real settled prices, not face values
-ok 32 - OVER_DAILY_CAP: counts real settled prices, not face values
+ok 37 - OVER_DAILY_CAP: counts real settled prices, not face values
   ---
-  duration_ms: 2.6633
+  duration_ms: 2.7068
   type: 'test'
   ...
 # Subtest: maxInr bounds the real price by what is left of the daily cap
-ok 33 - maxInr bounds the real price by what is left of the daily cap
+ok 38 - maxInr bounds the real price by what is left of the daily cap
   ---
-  duration_ms: 0.9621
+  duration_ms: 0.8905
   type: 'test'
   ...
 # Subtest: pending, incomplete and failed purchases count; not_bought releases the reservation
-ok 34 - pending, incomplete and failed purchases count; not_bought releases the reservation
+ok 39 - pending, incomplete and failed purchases count; not_bought releases the reservation
   ---
-  duration_ms: 1.9766
+  duration_ms: 4.6657
   type: 'test'
   ...
 # Subtest: daily limits reset at IST midnight, not UTC midnight
-ok 35 - daily limits reset at IST midnight, not UTC midnight
+ok 40 - daily limits reset at IST midnight, not UTC midnight
   ---
-  duration_ms: 1.0587
+  duration_ms: 1.5149
   type: 'test'
   ...
 # Subtest: order: first failure wins
-ok 36 - order: first failure wins
+ok 41 - order: first failure wins
   ---
-  duration_ms: 2.1639
+  duration_ms: 2.5809
   type: 'test'
   ...
 # Subtest: evaluate is pure: it does not mutate the ledger
-ok 37 - evaluate is pure: it does not mutate the ledger
+ok 42 - evaluate is pure: it does not mutate the ledger
   ---
-  duration_ms: 0.912
+  duration_ms: 1.3921
   type: 'test'
   ...
 # Subtest: caller bugs throw instead of becoming a decision
-ok 38 - caller bugs throw instead of becoming a decision
+ok 43 - caller bugs throw instead of becoming a decision
   ---
-  duration_ms: 2.2123
+  duration_ms: 2.8033
   type: 'test'
   ...
 # Subtest: auth tag is the first 16 hex of HMAC-SHA256 over PP1|p|pv|to|n
-ok 39 - auth tag is the first 16 hex of HMAC-SHA256 over PP1|p|pv|to|n
+ok 44 - auth tag is the first 16 hex of HMAC-SHA256 over PP1|p|pv|to|n
   ---
-  duration_ms: 6.7953
+  duration_ms: 6.785
   type: 'test'
   ...
 # Subtest: encode → decode round-trips and verifies
-ok 40 - encode → decode round-trips and verifies
+ok 45 - encode → decode round-trips and verifies
   ---
-  duration_ms: 5.641
+  duration_ms: 4.695
   type: 'test'
   ...
 # Subtest: tampered field or wrong secret fails auth but still decodes
-ok 41 - tampered field or wrong secret fails auth but still decodes
+ok 46 - tampered field or wrong secret fails auth but still decodes
   ---
-  duration_ms: 2.0121
+  duration_ms: 2.4725
   type: 'test'
   ...
 # Subtest: encode refuses an empty secret
-ok 42 - encode refuses an empty secret
+ok 47 - encode refuses an empty secret
   ---
-  duration_ms: 2.0663
+  duration_ms: 1.9512
   type: 'test'
   ...
 # Subtest: decode rejects empty with BAD_MEMO
-ok 43 - decode rejects empty with BAD_MEMO
+ok 48 - decode rejects empty with BAD_MEMO
   ---
-  duration_ms: 0.7371
+  duration_ms: 2.0375
   type: 'test'
   ...
 # Subtest: decode rejects oversize with BAD_MEMO
-ok 44 - decode rejects oversize with BAD_MEMO
+ok 49 - decode rejects oversize with BAD_MEMO
   ---
-  duration_ms: 0.3844
+  duration_ms: 0.7317
   type: 'test'
   ...
 # Subtest: decode rejects non-ascii with BAD_MEMO
-ok 45 - decode rejects non-ascii with BAD_MEMO
+ok 50 - decode rejects non-ascii with BAD_MEMO
   ---
-  duration_ms: 0.5813
+  duration_ms: 0.8007
   type: 'test'
   ...
 # Subtest: decode rejects not json with BAD_MEMO
-ok 46 - decode rejects not json with BAD_MEMO
+ok 51 - decode rejects not json with BAD_MEMO
   ---
-  duration_ms: 0.4624
+  duration_ms: 1.4805
   type: 'test'
   ...
 # Subtest: decode rejects json array with BAD_MEMO
-ok 47 - decode rejects json array with BAD_MEMO
+ok 52 - decode rejects json array with BAD_MEMO
   ---
-  duration_ms: 1.0867
+  duration_ms: 1.2959
   type: 'test'
   ...
 # Subtest: decode rejects wrong version with BAD_VERSION
-ok 48 - decode rejects wrong version with BAD_VERSION
+ok 53 - decode rejects wrong version with BAD_VERSION
   ---
-  duration_ms: 1.3962
+  duration_ms: 1.7158
   type: 'test'
   ...
 # Subtest: decode rejects missing field with BAD_FORMAT
-ok 49 - decode rejects missing field with BAD_FORMAT
+ok 54 - decode rejects missing field with BAD_FORMAT
   ---
-  duration_ms: 0.7408
+  duration_ms: 1.2166
   type: 'test'
   ...
 # Subtest: decode rejects extra field with BAD_FORMAT
-ok 50 - decode rejects extra field with BAD_FORMAT
+ok 55 - decode rejects extra field with BAD_FORMAT
   ---
-  duration_ms: 0.354
+  duration_ms: 0.4164
   type: 'test'
   ...
 # Subtest: decode rejects numeric pv with BAD_FORMAT
-ok 51 - decode rejects numeric pv with BAD_FORMAT
+ok 56 - decode rejects numeric pv with BAD_FORMAT
   ---
-  duration_ms: 0.2638
+  duration_ms: 0.353
   type: 'test'
   ...
 # Subtest: decode rejects string nonce with BAD_FORMAT
-ok 52 - decode rejects string nonce with BAD_FORMAT
+ok 57 - decode rejects string nonce with BAD_FORMAT
   ---
-  duration_ms: 0.2566
+  duration_ms: 0.5863
   type: 'test'
   ...
 # Subtest: decode rejects short tag with BAD_FORMAT
-ok 53 - decode rejects short tag with BAD_FORMAT
+ok 58 - decode rejects short tag with BAD_FORMAT
   ---
-  duration_ms: 0.2307
+  duration_ms: 0.6303
   type: 'test'
   ...
 # Subtest: decode rejects injection in alias with BAD_FORMAT
-ok 54 - decode rejects injection in alias with BAD_FORMAT
+ok 59 - decode rejects injection in alias with BAD_FORMAT
   ---
-  duration_ms: 0.2108
+  duration_ms: 0.5383
   type: 'test'
   ...
 # Subtest: a missing file is an empty ledger; the state directory is created on save
-ok 55 - a missing file is an empty ledger; the state directory is created on save
+ok 60 - a missing file is an empty ledger; the state directory is created on save
   ---
-  duration_ms: 26.6018
+  duration_ms: 42.5138
   type: 'test'
   ...
 # Subtest: persistence across restart: a reopened ledger still rejects the replayed txid and nonce
-ok 56 - persistence across restart: a reopened ledger still rejects the replayed txid and nonce
+ok 61 - persistence across restart: a reopened ledger still rejects the replayed txid and nonce
   ---
-  duration_ms: 33.6998
+  duration_ms: 35.1548
   type: 'test'
   ...
 # Subtest: crash after the pending write: restart sees the txid and counts the spend
-ok 57 - crash after the pending write: restart sees the txid and counts the spend
+ok 62 - crash after the pending write: restart sees the txid and counts the spend
   ---
-  duration_ms: 17.9651
+  duration_ms: 22.3744
   type: 'test'
   ...
 # Subtest: rejections are recorded too, so a restart skips them
-ok 58 - rejections are recorded too, so a restart skips them
+ok 63 - rejections are recorded too, so a restart skips them
   ---
-  duration_ms: 17.0681
+  duration_ms: 12.9104
   type: 'test'
   ...
 # Subtest: writes are atomic: no temp file is left behind and a stray one is ignored
-ok 59 - writes are atomic: no temp file is left behind and a stray one is ignored
+ok 64 - writes are atomic: no temp file is left behind and a stray one is ignored
   ---
-  duration_ms: 21.6761
+  duration_ms: 17.4713
   type: 'test'
   ...
 # Subtest: a corrupt or foreign ledger throws instead of silently starting empty
-ok 60 - a corrupt or foreign ledger throws instead of silently starting empty
+ok 65 - a corrupt or foreign ledger throws instead of silently starting empty
   ---
-  duration_ms: 14.6057
+  duration_ms: 18.3718
   type: 'test'
   ...
 # Subtest: a failed save leaves the in-memory ledger unchanged
-ok 61 - a failed save leaves the in-memory ledger unchanged
+ok 66 - a failed save leaves the in-memory ledger unchanged
   ---
-  duration_ms: 20.2391
+  duration_ms: 20.8212
   type: 'test'
   ...
 # Subtest: recordDecision refuses a duplicate txid; settlePurchase validates its input
-ok 62 - recordDecision refuses a duplicate txid; settlePurchase validates its input
+ok 67 - recordDecision refuses a duplicate txid; settlePurchase validates its input
   ---
-  duration_ms: 2.1479
+  duration_ms: 2.2144
   type: 'test'
   ...
 # Subtest: decodeToolText handles JSON, TOON and plain text
-ok 63 - decodeToolText handles JSON, TOON and plain text
+ok 68 - decodeToolText handles JSON, TOON and plain text
   ---
-  duration_ms: 10.6245
+  duration_ms: 8.6686
   type: 'test'
   ...
 # Subtest: isRetryable: 429/5xx/timeouts/network yes; 4xx and tool errors no
-ok 64 - isRetryable: 429/5xx/timeouts/network yes; 4xx and tool errors no
+ok 69 - isRetryable: 429/5xx/timeouts/network yes; 4xx and tool errors no
   ---
-  duration_ms: 0.5268
+  duration_ms: 0.478
   type: 'test'
   ...
 # Subtest: read-only tool retries on 503 then succeeds; passes the 15s timeout
-ok 65 - read-only tool retries on 503 then succeeds; passes the 15s timeout
+ok 70 - read-only tool retries on 503 then succeeds; passes the 15s timeout
   ---
-  duration_ms: 0.9496
+  duration_ms: 0.8221
   type: 'test'
   ...
 # Subtest: read-only tool gives up after the retry budget
-ok 66 - read-only tool gives up after the retry budget
+ok 71 - read-only tool gives up after the retry budget
   ---
-  duration_ms: 1.2448
+  duration_ms: 0.9755
   type: 'test'
   ...
 # Subtest: buy-products is never retried, even on a retryable error
-ok 67 - buy-products is never retried, even on a retryable error
+ok 72 - buy-products is never retried, even on a retryable error
   ---
-  duration_ms: 0.5685
+  duration_ms: 0.4959
   type: 'test'
   ...
 # Subtest: isError results become McpToolError and are not retried
-ok 68 - isError results become McpToolError and are not retried
+ok 73 - isError results become McpToolError and are not retried
   ---
-  duration_ms: 0.485
+  duration_ms: 0.4388
   type: 'test'
   ...
 # Subtest: the API key is scrubbed from error messages
-ok 69 - the API key is scrubbed from error messages
+ok 74 - the API key is scrubbed from error messages
   ---
-  duration_ms: 1.1166
+  duration_ms: 0.444
   type: 'test'
   ...
 # Subtest: agent wallet after enhance: one incoming PP1 memo
-ok 70 - agent wallet after enhance: one incoming PP1 memo
+ok 75 - agent wallet after enhance: one incoming PP1 memo
   ---
-  duration_ms: 11.5717
+  duration_ms: 13.0121
   type: 'test'
   ...
 # Subtest: agent wallet before enhance: note is seen but memo is not available
-ok 71 - agent wallet before enhance: note is seen but memo is not available
+ok 76 - agent wallet before enhance: note is seen but memo is not available
   ---
-  duration_ms: 7.7491
+  duration_ms: 6.4541
   type: 'test'
   ...
 # Subtest: sender wallet: change, sent outputs, unmined and Memo::Empty are not incoming memos
-ok 72 - sender wallet: change, sent outputs, unmined and Memo::Empty are not incoming memos
+ok 77 - sender wallet: change, sent outputs, unmined and Memo::Empty are not incoming memos
   ---
-  duration_ms: 7.7305
+  duration_ms: 6.8766
   type: 'test'
   ...
 # Subtest: multi-line text memo is read up to the closing quote-paren
-ok 73 - multi-line text memo is read up to the closing quote-paren
+ok 78 - multi-line text memo is read up to the closing quote-paren
   ---
-  duration_ms: 1.0609
+  duration_ms: 2.1073
   type: 'test'
   ...
 # Subtest: tazToZats avoids float rounding
-ok 74 - tazToZats avoids float rounding
+ok 79 - tazToZats avoids float rounding
   ---
-  duration_ms: 0.8069
+  duration_ms: 0.7174
   type: 'test'
   ...
-1..74
-# tests 74
+1..79
+# tests 79
 # suites 0
-# pass 74
+# pass 79
 # fail 0
 # cancelled 0
 # skipped 0
 # todo 0
-# duration_ms 1695.2726
+# duration_ms 1536.9729

@@ -2,7 +2,7 @@
 
 > Free Society Hackathon (Zcash + Bitrefill), Mumbai. Tracks: Privacy (Zcash) + Agentic Commerce (Bitrefill).
 
-**Status:** Phase 0 is [VERIFIED]. Phase 1 (Bitrefill rail) is [BUILT] on `phase-1`, but its live purchase hasn't run because the Bitrefill account is unfunded. Phase 2 (Zcash rail) is [VERIFIED] on `phase-2`, which is built on top of `phase-1`. Phase 3 (offline policy engine: guardrails + ledger) is [VERIFIED] on `phase-3`, built on `phase-2`. Phases 4–8 are [PLANNED]. A signed PP1 memo has round-tripped on the public testnet (`npm run send-intent`, `LIVE=1 npm run test:live:memo`). No Bitrefill invoice id exists yet, and the agent loop that links the two is not built. See [docs/PLAN.md](docs/PLAN.md) for the build plan and [docs/EVIDENCE.md](docs/EVIDENCE.md) for what has actually been verified.
+**Status:** Phase 0 is [VERIFIED]. Phase 1 (Bitrefill rail) is [VERIFIED] and merged: one real ₹10 Airtel top-up was bought through the hosted MCP from the account balance and delivered (invoice `c9e16be2-a031-46d6-80da-016427581a28`, [evidence/1-invoice.txt](evidence/1-invoice.txt)). Phase 2 (Zcash rail) is [VERIFIED] and merged: a signed PP1 memo has round-tripped on the public testnet (`npm run send-intent`, `LIVE=1 npm run test:live:memo`). Phase 3 (offline policy engine: guardrails + ledger) is [VERIFIED] on `phase-3`, built on `phase-2`. Phases 4–8 are [PLANNED] on this branch; the agent loop that links the two rails is not built here. See [docs/PLAN.md](docs/PLAN.md) for the build plan and [docs/EVIDENCE.md](docs/EVIDENCE.md) for what has actually been verified.
 
 ## What it does
 
@@ -18,9 +18,9 @@ Zcash is the private, pre-authorised **command rail**. Bitrefill is the **fulfil
 
 | Item | Value |
 |---|---|
-| Public testnet txid (Ironwood) | `ed33c8ad78d597432f68e7d05d0b2e5ebebb505d2c12842f07a5fd2368fe17bb`: PP1 memo round-trip only, no purchase yet ([evidence/2-txid.txt](evidence/2-txid.txt)) |
+| Public testnet txid (Ironwood) | `ed33c8ad78d597432f68e7d05d0b2e5ebebb505d2c12842f07a5fd2368fe17bb`: PP1 memo round-trip only, not linked to a purchase ([evidence/2-txid.txt](evidence/2-txid.txt)) |
 | Explorer link | https://testnet.zcashexplorer.app/transactions/ed33c8ad78d597432f68e7d05d0b2e5ebebb505d2c12842f07a5fd2368fe17bb |
-| Bitrefill invoice id (`complete`) | _not yet_ |
+| Bitrefill invoice id (`complete`) | `c9e16be2-a031-46d6-80da-016427581a28`: Airtel India ₹10, paid from balance, order `delivered`; Phase 1 direct purchase, not triggered by a memo ([evidence/1-invoice.txt](evidence/1-invoice.txt)) |
 | Demo video | _not yet_ |
 
 ## Quickstart [PLANNED]
@@ -43,7 +43,8 @@ Offline exploration requires `MOCK=1` and is clearly labelled `[MOCK — NOT EVI
 ```bash
 npm test                        # [BUILT] offline unit tests (lint-no-fake [PLANNED])
 npm run bitrefill:dry-run       # [BUILT] live search + details + balance check; buys nothing
-LIVE=1 npm run test:live:bitrefill   # [BUILT] real ₹10 purchase via hosted MCP (consumes 1 of 5 daily top-ups)
+LIVE=1 npm run test:live:bitrefill   # [VERIFIED] real ₹10 purchase via hosted MCP (consumes 1 of 5 daily top-ups; refuses to re-run once evidence/1-invoice.txt exists)
+node tests/live/test1_bitrefill.mjs --verify-invoice <id>   # [BUILT] read-only read-back of an existing invoice
 LIVE=1 npm run test:live:memo   # [VERIFIED] real testnet send + detect (no purchase)
 LIVE=1 npm run test:e2e         # [PLANNED] real memo → real purchase + 3 on-chain rejections + replay-safe restart
 ```
