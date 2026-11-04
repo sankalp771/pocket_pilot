@@ -37,3 +37,10 @@ Accepted. Bitrefill allows 5 phone top-ups per account per day. Allocation: Phas
 
 ## ADR 012 — Noir Wallet as bonus, Nym as roadmap
 Accepted. Noir Wallet has a testnet extension build and an SDK `sendTransaction` with memo, so a composer page is feasible and claimed only with a real txid. Nym has no usable SDK for this; it stays in the 30-day roadmap.
+
+## ADR 013 — One branch per phase, merged only after its gate
+Accepted. Each phase in `docs/PLAN.md` §6 is built on its own branch (`phase-1`, `phase-2`, …) cut from `main`. A branch merges into `main` only after its gate passes with evidence. Phases 1–3 touch separate files (`src/bitrefill/`, `src/zcash/` + `src/intent/`, `src/policy/`), so they can be built in parallel and merged in any order; Phase 4 needs 1–3 merged. Reason: Phase 1's gate waits on Bitrefill funding, and this lets later phases proceed without merging unverified work. Pushing is done by the user (via Codex), not by the agent.
+
+## ADR 014 — No `buy-products` retries; Node's built-in .env loader
+Accepted. `src/bitrefill/mcpClient.js` retries read-only tools on 429/5xx/timeouts but never `buy-products`, `update-order` or `submit-prepayment-step`: a timeout after the request left may still have created an invoice. `src/config.js` uses `process.loadEnvFile` (Node ≥ 21.7) instead of the `dotenv` dependency listed in §5.
+
