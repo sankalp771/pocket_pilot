@@ -1,6 +1,6 @@
 # Tech Stack
 
-Status: rows are [PLANNED] until their code exists and is verified. Verified so far (see `docs/EVIDENCE.md`): hosted MCP client + fulfil (Phase 1, real delivered top-up), zcash-devtool wrapper + PP1 memo + HMAC tag (Phase 2, testnet round-trip), guardrails + JSON ledger (Phase 3, offline), connected agent + receipt (Phase 4: real memo → real purchase → receipt, three rejections on-chain, replay-safe restart). Not built yet: `setup`, `doctor`, `demo`, `lint-no-fake` (Phase 5), REST fallback and Noir composer (Phase 6).
+Status: rows are [PLANNED] until their code exists and is verified. Verified so far (see `docs/EVIDENCE.md`): hosted MCP client + fulfil (Phase 1, real delivered top-up), zcash-devtool wrapper + PP1 memo + HMAC tag (Phase 2, testnet round-trip), guardrails + JSON ledger (Phase 3, offline), connected agent + receipt (Phase 4: real memo → real purchase → receipt, three rejections on-chain, replay-safe restart), `setup` / `faucet` / `doctor` / `demo`, `DRY_RUN` and `lint-no-fake` (Phase 5: fresh clone → first detected memo in 10 min 9 s). Not built yet: REST fallback and Noir composer (Phase 6).
 
 ## Runtime
 
@@ -12,7 +12,8 @@ Status: rows are [PLANNED] until their code exists and is verified. Verified so 
 | Bitrefill verification | `@bitrefill/cli` (`bitrefill --json get-invoice-by-id --invoice_id <id>`) | Independent second surface to verify invoices. |
 | Bitrefill Agent Skill | `npx skills add bitrefill/agents` (adds `.mcp.json`, `references/safeguards.md`) | Shows skill usage; we cite the safeguards we follow. |
 | Bitrefill REST v2 | `POST /invoices` with `products[]`, `payment_method:"balance"`, `auto_pay:true` | Documented fallback only. |
-| Zcash wallet | `zcash-devtool` built in Docker (`docker/zcash-devtool.Dockerfile`), network `test`, server `zecrocks` (`testnet.zec.rocks:443`) | Only verified CLI that both sends a memo and prints received memos. |
+| Zcash wallet | `zcash-devtool` in Docker (`docker/zcash-devtool.Dockerfile`), network `test`, server `zecrocks` (`testnet.zec.rocks:443`). Prebuilt image `docker.io/sankalp771/pocketpilot-zcash-devtool:1` (linux/amd64), pulled by `npm run setup` (ADR 018) | Only verified CLI that both sends a memo and prints received memos. The source build takes ~28 min, so a fresh clone pulls the image instead. |
+| Testnet funds | `zcash-faucet@1.2.1` in a `node:24-slim` container (`npm run faucet`) | Its proof-of-work needs Node ≥ 24.7; the dev box has 22. 0.1 TAZ per drip. |
 | State | `state/ledger.json` (`src/policy/ledger.js`), temp file + fsync + rename | No SQLite / native modules on Windows. |
 | Policy | `src/policy/guardrails.js`, pure `evaluate()` | Deterministic, unit-tested; no network, no LLM (ADR 003, 016). |
 | Auth tag | `node:crypto` HMAC-SHA256, 16 hex chars | Stops strangers triggering the agent with dust. |
@@ -26,8 +27,8 @@ Removed from earlier drafts: TypeScript build, SQLite, Next.js dashboard, Python
 | Tool | Arguments we send | Purpose |
 |---|---|---|
 | `search-products` | `query:"Airtel"`, `country:"IN"`, `intent:"<why>"` | Find the Airtel India prepaid product id |
-| `get-product-details` | `product_id` | Confirm exact `package_value` (`"10"`), `recipient_type`, price |
-| `get-balances` | none | Pre-flight: confirm the balance covers the purchase (`doctor.mjs`) |
+| `get-product-details` | `product_id`, `currency:"INR"` | Confirm exact `package_value` (`"10"`), `recipient_type`, INR price, and (from `account_balances`) which balance covers it. Also the read-only balance check in `npm run doctor` |
+| `get-balances` | none | Manual read-only balance snapshot (`node scripts/mcp-call.mjs get-balances`); `doctor` only checks that the tool exists |
 | `buy-products` | `cart_items:[{ product_id:"airtel-india", package_value:"10", refill_input:"91…" }]`, `payment_method:"balance"` | Create and auto-confirm the invoice from balance |
 | `get-invoice-by-id` | `invoice_id` | Poll until `status:"complete"` |
 
@@ -38,10 +39,11 @@ Exact schemas are dumped at hack start to `docs/mcp-tools-schema.json`; code fol
 ## zcash-devtool commands used
 
 ```
-wallet -w <dir> init --name <n> -i <dir>/key.txt -n test -s zecrocks --birthday <height>
+wallet -w <dir> init --name <n> -i <dir>/key.txt -n test -s zecrocks   # stdin: empty line = new mnemonic; birthday defaults to the tip
 wallet -w <dir> sync -s zecrocks
 wallet -w <dir> list-addresses
-wallet -w <dir> balance
+wallet -w <dir> balance          # debug dump, then summary lines "Balance:" / "<pool> Spendable:"
+wallet -w <dir> get-info         # one JSON line with chain_tip_height
 wallet -w <dir> send -i <dir>/key.txt -s zecrocks --address <utest1…> --value <zatoshis> --memo "<text>"
 wallet -w <dir> enhance -s zecrocks   # fetch full txs; without it the recipient's list-tx shows no memo (ADR 015)
 wallet -w <dir> list-tx          # text mode prints "Memo: …" per output; --json omits memos
@@ -50,13 +52,16 @@ wallet -w <dir> list-tx          # text mode prints "Memo: …" per output; --js
 ## Scripts
 
 ```
-npm test                            # [BUILT] offline unit tests (lint-no-fake [PLANNED])
+npm run setup                       # [VERIFIED] Phase 5 fresh-clone setup: deps, .env, image, wallets, AGENT_UA
+npm run faucet                      # [VERIFIED] Phase 5 testnet TAZ for the user wallet
+npm run doctor                      # [VERIFIED] Phase 5 read-only PASS/WARN/FAIL table
+npm run demo                        # [VERIFIED] Phase 5 narrated agent; DRY_RUN=1 stops before buy-products
+npm test                            # [VERIFIED] lint-no-fake + offline unit tests (110)
 npm run send-intent -- --alias family_1 --pv 10   # [BUILT] user-side sender
 npm run bitrefill:dry-run           # [BUILT] live search + details + balance check; buys nothing
 LIVE=1 npm run test:live:memo       # [VERIFIED] testnet memo round-trip, no purchase
 LIVE=1 npm run test:live:bitrefill  # [VERIFIED] real ₹10 purchase; refuses to re-run while evidence/1-invoice.txt exists
 node tests/live/test1_bitrefill.mjs --verify-invoice <id>   # [BUILT] read-only read-back of an invoice
-npm run setup | doctor | demo       # [PLANNED] Phase 5
 npm start                           # [VERIFIED] Phase 4 connected agent (--once for one pass)
 LIVE=1 npm run test:e2e:rejections  # [VERIFIED] Phase 4 on-chain rejections + restart, testnet only
 LIVE=1 npm run test:e2e:paired      # [VERIFIED] Phase 4 real memo → real purchase → receipt; refuses to re-run while evidence/4-e2e.txt exists

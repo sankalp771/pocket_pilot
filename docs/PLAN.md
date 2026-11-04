@@ -86,6 +86,7 @@ docker/zcash-devtool.Dockerfile
 scripts/zdt.ps1, zdt.sh      docker run wrapper for zcash-devtool
 scripts/setup.mjs            npm i → docker build → init wallets → print UA + faucet links
 scripts/doctor.mjs           PASS/FAIL table: key, MCP reachable, tools present, balance, image, wallets synced, TAZ balance
+scripts/faucet.mjs           zcash-faucet in node:24-slim for the user wallet (Phase 5)
 scripts/mcp-dump-tools.mjs   writes docs/mcp-tools-schema.json
 scripts/lint-no-fake.mjs
 src/config.js                env load + fail-fast validation
@@ -102,7 +103,8 @@ src/agent/watcher.js         sync → enhance → list-tx; mined text memos, eac
 src/agent/handleIntent.js    evaluate → record → fulfil (maxInr) → settle (ADR 017)
 src/agent/receipt.js         evidence/receipts/<txid>.json for complete purchases
 src/agent/runtime.js         createAgent: wiring + watchFromHeight baseline on first run
-src/cli/agent.js             npm start (loop) / --once; npm run demo is Phase 5
+src/agent/narrate.js         plain-language lines for npm run demo (Phase 5)
+src/cli/agent.js             npm start (loop) / --once / --demo (npm run demo)
 src/cli/send-intent.js
 tests/unit/*.test.js         node:test, offline
 tests/fixtures/list-tx.txt   real captured output
