@@ -1,0 +1,11 @@
+{
+  "mcpServers": {
+    "bitrefill": {
+      "type": "http",
+      "url": "https://api.bitrefill.com/mcp",
+      "headers": {
+        "Authorization": "Bearer ${BITREFILL_API_KEY}"
+      }
+    }
+  }
+}

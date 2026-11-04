@@ -1,0 +1,85 @@
+# Phase 6: official Bitrefill Agent Skill installed in-repo (ANSI escapes and spinner frames stripped)
+$ npx -y skills@1.7.6 add bitrefill/agents -a claude-code -s bitrefill --copy -y
+
+│
+●   claude-code_2-1-309_agent  Agent detected — installing non-interactively
+│
+◇  Source: https://github.com/bitrefill/agents.git
+│
+◇  Repository cloned
+│
+◇  Found 1 skill
+│
+●  Selected 1 skill: bitrefill
+
+│
+◇  Installation Summary ───────╮
+│                              │
+│  .\.agents\skills\bitrefill  │
+│    copy → Claude Code        │
+│                              │
+├──────────────────────────────╯
+│
+◇  Security Risk Assessments ───────────────────────────────╮
+│                                                           │
+│             Gen               Socket            Snyk      │
+│  bitrefill  Safe              4 alerts          Med Risk  │
+│                                                           │
+│  Details: https://skills.sh/bitrefill/agents              │
+│                                                           │
+├───────────────────────────────────────────────────────────╯
+│
+◇  Installation complete
+
+│
+◇  Installed 1 skill ──────────────╮
+│                                  │
+│  ✓ bitrefill (copied)            │
+│    → .\.claude\skills\bitrefill  │
+│                                  │
+├──────────────────────────────────╯
+
+│
+└  Done!  Review skills before use; they run with full agent permissions.
+
+exit=0
+
+# Files installed (find .claude/skills -type f | sort):
+.claude/skills/bitrefill/SKILL.md
+.claude/skills/bitrefill/references/harnesses/capability-matrix.md
+.claude/skills/bitrefill/references/harnesses/claude-chat.md
+.claude/skills/bitrefill/references/harnesses/decision-engine.md
+.claude/skills/bitrefill/references/harnesses/grok-bot.md
+.claude/skills/bitrefill/references/harnesses/openclaw.md
+.claude/skills/bitrefill/references/safeguards.md
+.claude/skills/bitrefill/references/touchpoints/api.md
+.claude/skills/bitrefill/references/touchpoints/browse.md
+.claude/skills/bitrefill/references/touchpoints/cli-headless-auth.md
+.claude/skills/bitrefill/references/touchpoints/cli.md
+.claude/skills/bitrefill/references/touchpoints/mcp.md
+.claude/skills/bitrefill/references/touchpoints/x402.md
+.claude/skills/bitrefill/references/troubleshooting.md
+.claude/skills/bitrefill/references/wallets/agentcash.md
+.claude/skills/bitrefill/references/wallets/base-mcp.md
+.claude/skills/bitrefill/references/wallets/cdp-awal.md
+.claude/skills/bitrefill/references/wallets/matrix.md
+.claude/skills/bitrefill/references/wallets/metamask.md
+.claude/skills/bitrefill/references/wallets/payment.md
+.claude/skills/bitrefill/references/wallets/phantom.md
+.claude/skills/bitrefill/references/wallets/siwx.md
+.claude/skills/bitrefill/scripts/siwx_build_message.js
+.claude/skills/bitrefill/scripts/siwx_send.js
+
+# skills-lock.json:
+{
+  "version": 1,
+  "skills": {
+    "bitrefill": {
+      "source": "bitrefill/agents",
+      "sourceType": "github",
+      "skillPath": "skills/bitrefill/SKILL.md",
+      "computedHash": "722b749058e4197cc4a4436cdcb306ca39cfddad36a2bfb14939bc299c74af3f",
+      "installMode": "copy"
+    }
+  }
+}

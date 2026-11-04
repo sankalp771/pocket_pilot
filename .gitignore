@@ -1,8 +1,9 @@
 node_modules/
 .env
-wallets/
+/wallets/
 state/
 web/bundle.js
+.claude/settings.local.json
 *.log
 .DS_Store
 Thumbs.db

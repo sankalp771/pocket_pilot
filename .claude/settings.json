@@ -1,0 +1,9 @@
+{
+  "permissions": {
+    "deny": [
+      "mcp__bitrefill__buy-products",
+      "mcp__bitrefill__submit-prepayment-step",
+      "mcp__bitrefill__update-order"
+    ]
+  }
+}

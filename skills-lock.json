@@ -1,0 +1,12 @@
+{
+  "version": 1,
+  "skills": {
+    "bitrefill": {
+      "source": "bitrefill/agents",
+      "sourceType": "github",
+      "skillPath": "skills/bitrefill/SKILL.md",
+      "computedHash": "722b749058e4197cc4a4436cdcb306ca39cfddad36a2bfb14939bc299c74af3f",
+      "installMode": "copy"
+    }
+  }
+}
