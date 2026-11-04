@@ -16,22 +16,13 @@ Rules: no schedule, no estimates, no "in progress". A line is added only when th
 ## Not done (everything else)
 See docs/PLAN.md §6 for the phase list. Items move up only with evidence.
 
-Branches (ADR 013): one per phase, merged into `main` only after its gate passes. User pushes via Codex.
-- `phase-1`: built, **gate not passed**. Gate steps once funded: `npm run bitrefill:dry-run` → `LIVE=1 npm run test:live:bitrefill` (writes evidence/1-invoice.txt, uses 1 of 5 purchases) → run the CLI cross-verify it prints → evidence/1-cli-verify.txt → merge `phase-1` into `main`.
+Branches (ADR 013): one per phase, merged into `main` only after its gate passes.
+- `phase-1`: built, **gate not passed** (Bitrefill balance 0). Gate steps: LOGS/HANDOFF.md "Next actions".
 
 Phase 0 leftovers (Phase 0 gate otherwise met):
 - [ ] Bitrefill balance > 0 (or event credits). Blocks the Phase 1 gate. Check: `node scripts/mcp-call.mjs get-balances --out evidence/0-bitrefill-balance.txt`
 - [ ] Confirm the number in `DEMO_PHONE_E164` (set; ends in 77) is an Airtel prepaid line. No MCP tool checks the operator.
 - [ ] Phase 0.6 Noir Wallet testnet extension (optional bonus prep, browser, done by the user).
-- [ ] Phase 0.7 `git init` + first commit, only after hacking starts.
+- [x] Phase 0.7 repo exists and commits are being made after hack start (first: `8362122`, 2026-11-04 11:28 IST). `9f621ac` predates the start: open user decision, see LOGS/HANDOFF.md.
 
-## Handoff notes for the next session
-- Next phase to build is Phase 2 (Zcash rail, no Bitrefill needed) on a new `phase-2` branch cut from `main`. Phase 1's gate runs separately once Bitrefill is funded.
-- Phase 1 code: `src/config.js`, `src/bitrefill/mcpClient.js`, `src/bitrefill/fulfil.js`, `tests/live/test1_bitrefill.mjs`; `package.json` is now `"type":"module"`, so the old CommonJS scaffold in `src/` no longer runs (reference only, see src/STATUS.md).
-- Jio has only bundle packages (`reliance-jio-india-bundles`); only Airtel is wired up. `.env` `ALLOWED_PRODUCTS=airtel,jio` needs revisiting in Phase 3.
-- Bitrefill MCP: `https://api.bitrefill.com/mcp` + `Authorization: Bearer <key>`; `cart_items[].package_value` (not `package_id`). Live schemas: docs/mcp-tools-schema.json.
-- `scripts/mcp-call.mjs <tool> '<json>'` calls read-only tools only; it refuses buy-products/update-order/submit-prepayment-step.
-- zcash-devtool: always `docker run -t` (use `scripts/zdt.sh` / `scripts/zdt.ps1`), strip ANSI from output; `init` needs a newline piped in. Details: docs/PLAN.md §2, LOGS/DECISIONS.md ADR 005/007.
-- Wallets live in `wallets/` (gitignored): user UA in evidence/0-wallets.txt, agent UA in `.env` `AGENT_UA`. User wallet holds 0.1 TAZ spendable (Ironwood).
-- Faucet CLI needs Node ≥ 24.7: `docker run --rm node:24-slim npx -y zcash-faucet@1.2.1 <utest1…>` (0.1 TAZ per 24h).
-- Old scaffold in `src/` is still unverified and slated for replacement (src/STATUS.md).
+Handoff for a new session: **LOGS/HANDOFF.md**.

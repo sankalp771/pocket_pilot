@@ -4,12 +4,15 @@ Rule: a row may only be added when the artifact file exists in `evidence/` and w
 
 | Phase | Claim | Command run | Artifact | Public link | Status |
 |---|---|---|---|---|---|
-| 0 | Hosted MCP tools listed | `node scripts/mcp-dump-tools.mjs` | `evidence/0-mcp-tools.txt` | — | [PLANNED] |
-| 0 | Airtel ₹10 package + recipient_type confirmed | `get-product-details` | `evidence/0-airtel-details.txt` | — | [PLANNED] |
-| 0 | zcash-devtool image built | `docker build …` | `evidence/0-docker-build.txt` | — | [PLANNED] |
-| 0 | Wallets initialised; agent UA | `zdt wallet … init / list-addresses` | `evidence/0-wallets.txt` | — | [PLANNED] |
-| 0 | User wallet funded | `zdt wallet … balance` | `evidence/0-funding.txt` | — | [PLANNED] |
-| 1 | Real invoice `complete` via hosted MCP | `LIVE=1 npm run test:bitrefill` | `evidence/1-invoice.txt` | — | [PLANNED] |
+| 0 | Hosted MCP tools listed (12) | `node scripts/mcp-dump-tools.mjs` | `evidence/0-mcp-tools.txt`, `docs/mcp-tools-schema.json` | — | [VERIFIED] |
+| 0 | Bitrefill balance checked (0 in BTC/EUR/USD) | `node scripts/mcp-call.mjs get-balances` | `evidence/0-bitrefill-balance.txt` | — | [VERIFIED] |
+| 0 | Airtel ₹10 package + recipient_type confirmed | `node scripts/mcp-call.mjs search-products / get-product-details` | `evidence/0-airtel-search.txt`, `evidence/0-airtel-details.txt` | — | [VERIFIED] |
+| 0 | zcash-devtool image built | `docker build -f docker/zcash-devtool.Dockerfile …` | `evidence/0-docker-build.txt` | — | [VERIFIED] |
+| 0 | Wallets initialised; agent UA | `zdt wallet … init / list-addresses / sync / balance` | `evidence/0-wallets.txt` | — | [VERIFIED] |
+| 0 | User wallet funded (0.1 TAZ, faucet) | `npx zcash-faucet@1.2.1 …`, `zdt wallet … balance` | `evidence/0-funding.txt` | [faucet tx](https://testnet.zcashexplorer.app/transactions/4178b404d07143af1126745c9e0d4f072e338231351df1a2c70763df36ff9b7c) | [VERIFIED] |
+| 1 | Bitrefill client + fulfil unit tests green (21) | `npm test` | `evidence/1-unit-tests.txt` | — | [VERIFIED] (branch `phase-1`) |
+| 1 | Live dry run reaches balance check, nothing bought | `npm run bitrefill:dry-run` | `evidence/1-dry-run.txt` | — | [VERIFIED] (branch `phase-1`) |
+| 1 | Real invoice `complete` via hosted MCP | `LIVE=1 npm run test:live:bitrefill` | `evidence/1-invoice.txt` | — | [PLANNED] (blocked: unfunded) |
 | 1 | Same invoice verified via CLI | `npx -y @bitrefill/cli --json get-invoice-by-id …` | `evidence/1-cli-verify.txt` | — | [PLANNED] |
 | 2 | Memo round-trip on public testnet | `LIVE=1 npm run test:memo` | `evidence/2-txid.txt`, `evidence/2-explorer.png` | explorer URL | [PLANNED] |
 | 3 | Guardrail unit tests green | `npm test` | `evidence/3-unit-tests.txt` | — | [PLANNED] |

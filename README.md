@@ -2,7 +2,7 @@
 
 > Free Society Hackathon (Zcash + Bitrefill), Mumbai. Tracks: Privacy (Zcash) + Agentic Commerce (Bitrefill).
 
-**Status: [PLANNED].** Planning and doc corrections are complete. Implementation has not started. No real txid or invoice id exists yet. See [docs/PLAN.md](docs/PLAN.md) for the build plan and [docs/EVIDENCE.md](docs/EVIDENCE.md) for what has actually been verified.
+**Status:** Phase 0 (external dependencies) is [VERIFIED]. Phase 1 (Bitrefill rail) is [BUILT] on branch `phase-1`, but its live purchase has not run yet because the Bitrefill account is unfunded. Phases 2–8 are [PLANNED]. No real intent txid or invoice id exists yet. See [docs/PLAN.md](docs/PLAN.md) for the build plan and [docs/EVIDENCE.md](docs/EVIDENCE.md) for what has actually been verified.
 
 ## What it does
 
@@ -38,13 +38,14 @@ npm run send-intent -- --alias family_1 --pv 10   # terminal 2: user sends the s
 
 Offline exploration requires `MOCK=1` and is clearly labelled `[MOCK — NOT EVIDENCE]`.
 
-## Tests [PLANNED]
+## Tests
 
 ```bash
-npm test                        # unit tests + lint-no-fake (offline)
-LIVE=1 npm run test:memo        # real testnet send + detect (no purchase)
-LIVE=1 npm run test:bitrefill   # real ₹10 purchase via hosted MCP (consumes 1 of 5 daily top-ups)
-LIVE=1 npm run test:e2e         # real memo → real purchase + 3 on-chain rejections + replay-safe restart
+npm test                        # [BUILT] offline unit tests (lint-no-fake [PLANNED])
+npm run bitrefill:dry-run       # [BUILT] live search + details + balance check; buys nothing
+LIVE=1 npm run test:live:bitrefill   # [BUILT] real ₹10 purchase via hosted MCP (consumes 1 of 5 daily top-ups)
+LIVE=1 npm run test:memo        # [PLANNED] real testnet send + detect (no purchase)
+LIVE=1 npm run test:e2e         # [PLANNED] real memo → real purchase + 3 on-chain rejections + replay-safe restart
 ```
 
 ## Guardrails (code, not prompts)
