@@ -1,0 +1,45 @@
+# Phase 6 bonus: Noir Wallet send attempt, blocked upstream (2026-11-04, IST afternoon)
+# Result: no Noir transaction reached the chain. Bonus NOT claimed. Nothing bought (agent ran with DRY_RUN=1).
+
+## Setup
+- Noir Wallet testnet extension, installed by the user from
+  noir-wallet-v1.0.40-beta.local.20261024101618.bf99d98-testnet.zip (NoirWallet/noir-wallet-sdk releases),
+  loaded unpacked in Chrome. Version taken from the file we pointed to; not read back from the extension.
+- Noir wallet address (testnet UA): utest1l74ydk4m…5rv6x3v
+  `zcash-devtool inspect` receivers: Orchard + Sapling.
+- Agent UA receivers (same tool): Orchard + Sapling + transparent P2PKH.
+- Composer: `npm run web` → http://localhost:5173. Connected to Noir, agent UA filled from .env,
+  composed a PP1 memo (airtel, pv "10", to family_1, 88 bytes) and handed it to Noir's sendTransaction.
+- Agent: `DRY_RUN=1 npm run demo` (startup line: "Mode: DRY RUN (DRY_RUN=1) ... nothing is bought.").
+
+## Funding sent to the Noir wallet from wallets/user (zcash-devtool, testnet TAZ)
+1. f1d09796c69cc16d02cfa110379a38a0b0f11c5ba5745d91cc9e6939f9366307
+   200,000 zats to the UA, paid from Ironwood funds; mined 4581869; ~34 confirmations at the first failure.
+   The Valar faucet had refused this address: "Not paid: the wallet cannot pay this address."
+2. bdd6864008a0459690184650482e63ada77e6eeaaca489f2045860a4f6019f10
+   200,000 zats to the wallet's Sapling receiver (ztestsapling16s0te9…q0ag2gp); fee 20,000;
+   mined 4581906; ~26 confirmations when the second failure was reported.
+
+## What Noir showed
+- After funding 1: balance "0.0018 ZEC", marked "0.0018 ZEC unspendable" (user screenshot). Sending failed:
+    Transaction Failed
+    Failed to propose transfer. Possibly insufficient permitted funds:
+    InsufficientFunds { available: Zatoshis(0), required: Zatoshis(20000) }
+- After funding 2: the send failed again. The user described it as a possible network error;
+  the exact text was not captured.
+- PocketPilot agent, last pass before it was stopped: "pass done: 6 memo(s) seen, 0 new". No Noir memo
+  was mined, so the composer → Noir → chain path produced no txid.
+
+## Cause (upstream, open)
+https://github.com/NoirWallet/noir-wallet-sdk/issues/23 (open, opened 2026-10-12):
+"NU7 not supported — all Zcash sends fail on Testnet since the Oct 4 activation (invalid consensus branch id)".
+Noir's Rust→WASM wallet has no Nu7 network upgrade, so after testnet height 4,465,026 it can't build a
+valid transaction. Reproduced by another user on v1.0.39 (2026-10-22). Our v1.0.40 attempt failed the same
+way: receiving and balance display work, sending doesn't. The first error (funds visible but "unspendable")
+fits the same gap. We have not proved that the second failure is the branch-id error, because its text
+was not captured.
+
+## What this does and doesn't show
+- Shows: the composer side works up to the wallet call (memo composed, wallet connected, approval prompt shown).
+- Doesn't show: a real Noir-sent PP1 memo on-chain. The Bonus stays unclaimed until a Noir build with
+  NU7 support exists and a send through the composer produces a txid (evidence/6-noir-txid.txt).

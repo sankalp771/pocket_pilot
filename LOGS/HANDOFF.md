@@ -1,6 +1,6 @@
 # Handoff: start here in a new chat
 
-Read in this order: this file → `CLAUDE.md` (session rules, including the no-refill spend rule) → `docs/BITREFILL_CREDITS.md` (credits per phase) → `LOGS/DEV_LOG.md` (done, with evidence) → `docs/PLAN.md` §2 (verified facts) and §6 (phases and gates) → `LOGS/DECISIONS.md` (ADRs 001–020). Then `git log --oneline -10`.
+Read in this order: this file → `CLAUDE.md` (session rules, including the no-refill spend rule) → `docs/BITREFILL_CREDITS.md` (credits per phase) → `LOGS/DEV_LOG.md` (done, with evidence) → `docs/PLAN.md` §2 (verified facts) and §6 (phases and gates) → `LOGS/DECISIONS.md` (ADRs 001–021). Then `git log --oneline -10`.
 
 **Work on `main`** (ADR 019): commit small, push `main` yourself, never force-push. Phases 1–5 branches are merged and kept on `origin` as history.
 
@@ -9,19 +9,19 @@ Read in this order: this file → `CLAUDE.md` (session rules, including the no-r
 | Phase | Status | Gate / what's open |
 |---|---|---|
 | 0–5 | [VERIFIED] | Passed. Works: memo txid `699da94e…8d8f` → invoice `ccdd51a2…38f0` `complete` (`evidence/4-e2e.txt`). Easy: fresh clone → first memo in 10 min 9 s (`evidence/5-fresh-clone-timing.txt`). User items still open: `evidence/2-explorer.png`, `4-explorer.png`, `4-bitrefill-order.png`, `1-cli-verify.txt` |
-| 6 Bitrefill breadth + Noir | [BUILT] | Skill, REST fallback, composer done. **Open: the real Noir send** (user, browser) → `evidence/6-noir-txid.txt` + `6-noir.png`; bonus not claimed until then |
+| 6 Bitrefill breadth + Noir | [BUILT] | Skill, REST fallback, composer done. **Noir send blocked upstream**: Noir has no NU7 support, so it can't send on testnet (NoirWallet/noir-wallet-sdk#23; our attempt `evidence/6-noir-blocked.txt`, ADR 021). Bonus not claimed |
 | 7 Continuing + Needed | [BUILT] | Published and open: PR https://github.com/zcash/zcash-devtool/pull/271, issue https://github.com/bitrefill/agents/issues/18 (`evidence/7-pr-url.txt`, `7-issue-url.txt`); 30-day milestone `docs/ROADMAP.md`. **Open: validation conversations (user)** |
 | 8 Docs, privacy note, video, submission | [PLANNED] | Video = purchase 3 of 5 |
 | 9 Optional NL memo | [PLANNED] | Only after Phase 8 is submitted |
 
 **Real purchases used: 2 of 5** (Phase 1 `c9e16be2…`, Phase 4 `ccdd51a2…`). Balance ≈ USD 24.78, **not refillable**. Remaining: Phase 8 video (1), reserve (1), stage demo (1).
 
-User wallet: ≈ 0.0986 TAZ after 7 sends (each 10,000 + 10,000 fee zats).
+User wallet: ≈ 0.0943 TAZ after 9 sends (the last two funded the Noir wallet with 0.002 TAZ each).
 
 ## Next actions
 
 1. **Finish Phase 7 (user):** 3+ conversations (Zcash mentor, Bitrefill mentor, an attendee who tops up family phones) → rows in `docs/VALIDATION.md` (questions are there). Only real words. Also watch PR #271 and issue #18 for review comments (`gh pr view 271 --repo zcash/zcash-devtool --comments`); changes go on `sankalp771/zcash-devtool` branch `walkthrough-memos` (`docs/UPSTREAM.md`).
-2. **Phase 6 Noir send** (user, browser, no purchase): steps in `docs/BITREFILL_CREDITS.md` Phase 6. Run the agent with `DRY_RUN=1`.
+2. **Noir bonus: wait for upstream.** Retry only if Noir ships NU7 support (watch NoirWallet/noir-wallet-sdk#23). The user's Noir wallet holds 0.004 TAZ already. A comment confirming v1.0.40 still fails is drafted, not posted: `docs/upstream/noir-issue-23-comment.md` (post only with the user's go-ahead; the second error's exact text was never captured).
 3. **Phase 8**, only when the user asks.
 4. Stadium submission txid: `699da94e77a47b53a2ef29a8f985926778fe64b9fd2568d79c8145da3d358d8f`.
 

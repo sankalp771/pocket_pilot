@@ -24,4 +24,4 @@ Fill every `<…>` only from a file in `evidence/`. Do not submit with placehold
 - **Feedback:** paste `docs/FEEDBACK.md` (real observations only).
 
 ## Bonus
-- Noir Wallet composer txid: `<from evidence/6-noir-txid.txt>` — leave blank if not verified.
+- Noir Wallet composer txid: **leave blank.** The composer is built, but Noir Wallet can't send on the NU7 testnet (open issue NoirWallet/noir-wallet-sdk#23; our attempt: `evidence/6-noir-blocked.txt`). Fill only if Noir ships NU7 support and `evidence/6-noir-txid.txt` exists.

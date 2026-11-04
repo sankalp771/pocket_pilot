@@ -2,7 +2,7 @@
 
 > Free Society Hackathon (Zcash + Bitrefill), Mumbai. Tracks: Privacy (Zcash) + Agentic Commerce (Bitrefill).
 
-**Status:** the full loop works on real rails: a shielded PP1 memo on the public testnet (txid `699da94e…8d8f`) was detected by the agent, passed the guardrails and bought a real ₹10 Airtel top-up (invoice `ccdd51a2…38f0`, `complete`), linked in a [receipt](evidence/receipts/699da94e77a47b53a2ef29a8f985926778fe64b9fd2568d79c8145da3d358d8f.json); three bad memos were refused on-chain ([evidence/4-rejections.txt](evidence/4-rejections.txt)), and a fresh clone reaches its first detected memo in 10 min 9 s ([evidence/5-fresh-clone-timing.txt](evidence/5-fresh-clone-timing.txt)). Phases 0–5 are [VERIFIED]. Phase 6 (Bitrefill Agent Skill, read-only REST fallback, Noir Wallet composer) and Phase 7 ([zcash-devtool docs PR #271](https://github.com/zcash/zcash-devtool/pull/271), [Bitrefill issue #18](https://github.com/bitrefill/agents/issues/18), [30-day milestone](docs/ROADMAP.md)) are [BUILT]: the Noir composer has not sent a real transaction yet, so the bonus is not claimed, and the validation conversations are still to come. [docs/EVIDENCE.md](docs/EVIDENCE.md) is the record of what has actually been verified.
+**Status:** the full loop works on real rails: a shielded PP1 memo on the public testnet (txid `699da94e…8d8f`) was detected by the agent, passed the guardrails and bought a real ₹10 Airtel top-up (invoice `ccdd51a2…38f0`, `complete`), linked in a [receipt](evidence/receipts/699da94e77a47b53a2ef29a8f985926778fe64b9fd2568d79c8145da3d358d8f.json); three bad memos were refused on-chain ([evidence/4-rejections.txt](evidence/4-rejections.txt)), and a fresh clone reaches its first detected memo in 10 min 9 s ([evidence/5-fresh-clone-timing.txt](evidence/5-fresh-clone-timing.txt)). Phases 0–5 are [VERIFIED]. Phase 6 (Bitrefill Agent Skill, read-only REST fallback, Noir Wallet composer) and Phase 7 ([zcash-devtool docs PR #271](https://github.com/zcash/zcash-devtool/pull/271), [Bitrefill issue #18](https://github.com/bitrefill/agents/issues/18), [30-day milestone](docs/ROADMAP.md)) are [BUILT]: the Noir composer can't send yet because Noir Wallet has no NU7 support ([evidence/6-noir-blocked.txt](evidence/6-noir-blocked.txt)), so the bonus is not claimed, and the validation conversations are still to come. [docs/EVIDENCE.md](docs/EVIDENCE.md) is the record of what has actually been verified.
 
 ## What it does
 
@@ -65,9 +65,11 @@ npm run bitrefill:rest-check -- --invoice <id>   # [VERIFIED] read-only REST v2 
 npm run web                     # [BUILT] Noir composer on http://localhost:5173 (see below)
 ```
 
-## Noir Wallet composer (bonus) [BUILT, not yet claimed]
+## Noir Wallet composer (bonus) [BUILT; blocked upstream, not claimed]
 
 A one-page alternative to `npm run send-intent`: it builds the same PP1 memo, computes the auth tag **in the browser** (WebCrypto) from the secret you paste (cleared right after, never stored or sent), and sends it from [Noir Wallet](https://github.com/NoirWallet/noir-wallet-sdk) with `zcash.sendTransaction({ to, amount: "0.0001", memo, fundingSource: "shielded" })`. It refuses mainnet wallets and mainnet agent addresses. The bonus counts only once a real txid sent through it is in `evidence/6-noir-txid.txt`.
+
+**Blocked upstream right now:** Noir Wallet can't send on the Zcash testnet since the NU7 upgrade (open issue [NoirWallet/noir-wallet-sdk#23](https://github.com/NoirWallet/noir-wallet-sdk/issues/23)). Our attempt with v1.0.40 got as far as the wallet's approval and proof-building, then failed; funds sent to it show as "unspendable" ([evidence/6-noir-blocked.txt](evidence/6-noir-blocked.txt)). The steps below work again once Noir ships NU7 support.
 
 1. Install the **testnet** build of Noir Wallet: download `noir-wallet-v1.0.40-…-testnet.zip` from the [releases page](https://github.com/NoirWallet/noir-wallet-sdk/releases), unzip, then in Chrome or Edge open `chrome://extensions` → Developer mode → Load unpacked → the unzipped folder. Create a wallet and fund its shielded address with testnet TAZ (faucet: https://faucet.testnet.valargroup.dev).
 2. `npm run web` and open http://localhost:5173 (it must be `localhost`: WebCrypto and the extension need a secure context).
