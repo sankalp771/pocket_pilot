@@ -1,0 +1,21 @@
+{
+  "response": {
+    "invoice_id": "c9e16be2-a031-46d6-80da-016427581a28",
+    "created_time": "2026-11-04T07:54:21.869Z",
+    "expiration_minutes": 60,
+    "cart_items": [
+      {
+        "id": "airtel-india",
+        "name": "Airtel India 10 INR",
+        "value": "10",
+        "currency": "USD"
+      }
+    ],
+    "payment_info": {
+      "method": "balance",
+      "status": "payment_initiated"
+    },
+    "payment_link": "https://www.bitrefill.com/checkout/c9e16be2-a031-46d6-80da-016427581a28#<redacted>"
+  },
+  "agent_instructions": "Balance payment initiated. Invoice will confirm automatically.\nPoll status: get-invoice-by-id with invoice_id (UUID with dashes)."
+}

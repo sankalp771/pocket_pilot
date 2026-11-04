@@ -1,0 +1,292 @@
+Phase 1 — Bitrefill rail LIVE purchase
+Captured: 2026-11-04T07:54:16.991Z
+Product: airtel / package_value "10" / recipient **********77 / per-purchase max ₹50
+
+Steps:
+  search-products: "Airtel" in IN
+  get-product-details: airtel-india
+  package "10" costs ₹10.65; paying from USD balance
+  buy-products: airtel-india "10" → **********77
+
+Stopped: NO_INVOICE_ID: buy-products returned no invoice_id.
+
+Raw responses (redacted):
+{
+  "search": {
+    "categories": [
+      {
+        "count": 2,
+        "highlighted": "refill",
+        "value": "refill"
+      },
+      {
+        "count": 1,
+        "highlighted": "dth",
+        "value": "dth"
+      },
+      {
+        "count": 1,
+        "highlighted": "bundles",
+        "value": "bundles"
+      }
+    ],
+    "products": [
+      {
+        "_id": "airtel-india",
+        "categories": [
+          "refill"
+        ],
+        "countries": [
+          "IN"
+        ],
+        "currency": "INR",
+        "in_stock": true,
+        "keywords": [],
+        "name": "Airtel India",
+        "slug": "airtel-india",
+        "type": "refills",
+        "product_url": "https://www.bitrefill.com/airtel-india/"
+      },
+      {
+        "_id": "airtel-bundles-india",
+        "categories": [
+          "bundles",
+          "refill"
+        ],
+        "countries": [
+          "IN"
+        ],
+        "currency": "INR",
+        "in_stock": true,
+        "keywords": [],
+        "name": "Airtel Bundles India",
+        "slug": "airtel-bundles-india",
+        "type": "refills",
+        "product_url": "https://www.bitrefill.com/airtel-bundles-india/"
+      },
+      {
+        "_id": "dth-airtel-india",
+        "categories": [
+          "dth"
+        ],
+        "countries": [
+          "IN"
+        ],
+        "currency": "INR",
+        "in_stock": true,
+        "keywords": [],
+        "name": "Airtel DTH India",
+        "slug": "dth-airtel-india",
+        "type": "refills",
+        "product_url": "https://www.bitrefill.com/dth-airtel-india/"
+      }
+    ],
+    "found": 3,
+    "page": 1,
+    "per_page": 25
+  },
+  "details": {
+    "id": "airtel-india",
+    "name": "Airtel India",
+    "country_code": "IN",
+    "currency": "INR",
+    "categories": [
+      "refill"
+    ],
+    "recipient_type": "phone_number",
+    "in_stock": true,
+    "ratings": {
+      "rating_value": 4.8,
+      "rating_count": 53,
+      "review_count": 43,
+      "score_distribution": [
+        2,
+        0,
+        0,
+        3,
+        48
+      ]
+    },
+    "reviews": [
+      {
+        "content": "Es inmediato! Yo quería comprar datos pero es solo para llamadas!",
+        "score": 5,
+        "score_max": 5,
+        "author_name": "ubuctu",
+        "created_time": "2025-08-25T12:01:15.000Z",
+        "date": "2025-08-25"
+      },
+      {
+        "content": "Very fast",
+        "score": 5,
+        "score_max": 5,
+        "author_name": "chethanbm280",
+        "created_time": "2025-11-17T10:59:15.173Z",
+        "date": "2025-11-17"
+      },
+      {
+        "content": "Very good",
+        "score": 5,
+        "score_max": 5,
+        "author_name": "dr.hasnainzia",
+        "created_time": "2025-09-02T05:01:16.286Z",
+        "date": "2025-09-02"
+      }
+    ],
+    "packages": [
+      {
+        "package_value": "120",
+        "package_currency": "INR",
+        "payment_price": "124.59",
+        "payment_currency": "INR"
+      },
+      {
+        "package_value": "10",
+        "package_currency": "INR",
+        "payment_price": "10.65",
+        "payment_currency": "INR"
+      },
+      {
+        "package_value": "500",
+        "package_currency": "INR",
+        "payment_price": "519.66",
+        "payment_currency": "INR"
+      },
+      {
+        "package_value": "1000",
+        "package_currency": "INR",
+        "payment_price": "1040.38",
+        "payment_currency": "INR"
+      },
+      {
+        "package_value": "5000",
+        "package_currency": "INR",
+        "payment_price": "5199.76",
+        "payment_currency": "INR"
+      }
+    ],
+    "url": "https://www.bitrefill.com/airtel-india/",
+    "descriptions": "Airtel India products are top ups for Airtel prepaid plans with a variety of denominations<br>",
+    "instructions": "You will receive an SMS once the phone is reloaded with information on the amount recharged\n<br><br>\nIf you want to check Airtel balance? Enter *123# followed by the send button or\nCall 123 and follow the instructions",
+    "payment_methods": {
+      "address_based": [
+        "ethereum",
+        "eth_base",
+        "usdc_base",
+        "usdt_erc20",
+        "usdt_trc20",
+        "usdc_erc20",
+        "usdc_polygon",
+        "usdt_polygon",
+        "usdc_arbitrum",
+        "usdt_arbitrum",
+        "usdc_solana",
+        "usdt_solana",
+        "solana",
+        "eth_arbitrum",
+        "usdc_bsc",
+        "usdt_bsc",
+        "lightning",
+        "ark",
+        "bitcoin",
+        "dogecoin",
+        "dash",
+        "litecoin",
+        "ton",
+        "usdt_ton"
+      ],
+      "link_only": [
+        "fiat_card",
+        "google_pay",
+        "apple_pay",
+        "ideal",
+        "eps",
+        "p24"
+      ],
+      "balance": [
+        "balance",
+        "cashback"
+      ]
+    },
+    "account_balances": {
+      "product_currency": "INR",
+      "balances": [
+        {
+          "payment_method": "balance",
+          "balance_currency": "BTC",
+          "amount": "0.00000000",
+          "amount_base": 0,
+          "decimals": 8,
+          "equivalent_in_product_currency": {
+            "amount": "0.00",
+            "amount_base": 0,
+            "decimals": 2,
+            "currency": "INR"
+          },
+          "primary": true
+        },
+        {
+          "payment_method": "balance",
+          "balance_currency": "EUR",
+          "amount": "0.00",
+          "amount_base": 0,
+          "decimals": 2,
+          "equivalent_in_product_currency": {
+            "amount": "0.00",
+            "amount_base": 0,
+            "decimals": 2,
+            "currency": "INR"
+          }
+        },
+        {
+          "payment_method": "balance",
+          "balance_currency": "USD",
+          "amount": "25.00",
+          "amount_base": 2500,
+          "decimals": 2,
+          "equivalent_in_product_currency": {
+            "amount": "2369.58",
+            "amount_base": 236958,
+            "decimals": 2,
+            "currency": "INR"
+          }
+        },
+        {
+          "payment_method": "cashback",
+          "balance_currency": "BTC",
+          "amount": "0.00000000",
+          "amount_base": 0,
+          "decimals": 8,
+          "equivalent_in_product_currency": {
+            "amount": "0.00",
+            "amount_base": 0,
+            "decimals": 2,
+            "currency": "INR"
+          }
+        }
+      ],
+      "note": "Each balance entry is a separate sub-account. `amount` is a decimal string in `balance_currency` with `decimals` decimals; `amount_base` is the same value in base units (cents, satoshis). `equivalent_in_product_currency` is the same amount converted to `product_currency` for comparison with package prices. Multi-balance payments (combining sub-accounts) are not supported yet — each purchase debits a single sub-account. When paying with payment_method=\"balance\", pass balance_currency to pick the sub-account."
+    }
+  },
+  "buy": {
+    "response": {
+      "invoice_id": "c9e16be2-a031-46d6-80da-016427581a28",
+      "created_time": "2026-11-04T07:54:21.869Z",
+      "expiration_minutes": 60,
+      "cart_items": [
+        {
+          "id": "airtel-india",
+          "name": "Airtel India 10 INR",
+          "value": "10",
+          "currency": "USD"
+        }
+      ],
+      "payment_info": {
+        "method": "balance",
+        "status": "payment_initiated"
+      },
+      "payment_link": "https://www.bitrefill.com/checkout/c9e16be2-a031-46d6-80da-016427581a28#<redacted>"
+    },
+    "agent_instructions": "Balance payment initiated. Invoice will confirm automatically.\nPoll status: get-invoice-by-id with invoice_id (UUID with dashes)."
+  }
+}

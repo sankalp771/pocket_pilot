@@ -34,7 +34,9 @@ export function maskPhone(phone) {
 }
 
 // Removes anything that is cash-like or grants access: codes, PINs, eSIM links, access tokens.
-const SECRET_KEY = /redemption|esim_install|token|^codes?$|^pins?$/i;
+// payment_link, checkout_url and access_link carry access fragments (#…) in the live responses
+// (Phase 1, evidence/1-invoice.txt): anyone with the link can open the invoice or order page.
+const SECRET_KEY = /redemption|esim_install|token|payment_link|checkout_url|access_link|^codes?$|^pins?$/i;
 
 export function redact(value, phoneDigits) {
   if (Array.isArray(value)) return value.map((v) => redact(v, phoneDigits));
@@ -86,7 +88,13 @@ export function pickBalance(details, priceInr) {
   return covering[0].balance_currency;
 }
 
-const invoiceOf = (res) => res?.invoice ?? res;
+// The live server wraps tool results as { response: {...}, agent_instructions } (seen on buy-products,
+// Phase 1, evidence/1-invoice-error.txt). Older/plain shapes are kept for the fixtures and fallback.
+export const unwrap = (res) => (res && typeof res === "object" && "response" in res ? res.response : res);
+export const invoiceOf = (res) => { const r = unwrap(res); return r?.invoice ?? r; };
+export const invoiceIdOf = (res) => { const r = unwrap(res); return r?.invoice_id ?? r?.id ?? r?.invoice?.id ?? null; };
+// get-invoice-by-id reports `invoice_status` (live, Phase 1); `status` is the older documented name.
+export const statusOf = (invoice) => invoice?.invoice_status ?? invoice?.status ?? null;
 
 export async function fulfil({
   client,
@@ -134,7 +142,7 @@ export async function fulfil({
 
   log(`buy-products: ${found.slug} "${packageValue}" → ${result.phoneMasked}`);
   raw.buy = await client.callTool("buy-products", order);
-  const invoiceId = raw.buy?.invoice_id ?? raw.buy?.id ?? raw.buy?.invoice?.id;
+  const invoiceId = invoiceIdOf(raw.buy);
   if (!invoiceId) {
     throw new FulfilError("NO_INVOICE_ID", "buy-products returned no invoice_id.", { raw: redact(raw, refillInput) });
   }
@@ -145,15 +153,16 @@ export async function fulfil({
   for (;;) {
     raw.invoice = await client.callTool("get-invoice-by-id", { invoice_id: invoiceId });
     invoice = invoiceOf(raw.invoice);
-    log(`invoice ${invoiceId}: ${invoice?.status}`);
-    if (invoice?.status === INVOICE_COMPLETE) break;
-    if (INVOICE_FAILED.has(invoice?.status)) {
-      throw new FulfilError("INVOICE_FAILED", `Invoice ${invoiceId} ended as ${invoice.status}.`, { invoiceId, raw: redact(raw, refillInput) });
+    const status = statusOf(invoice);
+    log(`invoice ${invoiceId}: ${status}`);
+    if (status === INVOICE_COMPLETE) break;
+    if (INVOICE_FAILED.has(status)) {
+      throw new FulfilError("INVOICE_FAILED", `Invoice ${invoiceId} ended as ${status}.`, { invoiceId, raw: redact(raw, refillInput) });
     }
     if (now() + pollIntervalMs > deadline) {
       throw new FulfilError(
         "POLL_TIMEOUT",
-        `Invoice ${invoiceId} still "${invoice?.status}" after ${pollTimeoutMs / 1000}s. Do not buy again; re-check with get-invoice-by-id.`,
+        `Invoice ${invoiceId} still "${status}" after ${pollTimeoutMs / 1000}s. Do not buy again; re-check with get-invoice-by-id.`,
         { invoiceId, raw: redact(raw, refillInput) },
       );
     }
@@ -163,7 +172,7 @@ export async function fulfil({
   return {
     ...result,
     invoiceId,
-    invoiceStatus: invoice.status,
+    invoiceStatus: statusOf(invoice),
     orderStatus: invoice.orders?.[0]?.status ?? null,
     raw: redact(raw, refillInput),
   };

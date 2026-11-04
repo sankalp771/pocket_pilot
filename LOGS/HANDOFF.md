@@ -9,22 +9,16 @@ Branches stack (ADR 013): `main` → `phase-1` → `phase-2`. The latest phase b
 | Phase | Branch | Status | Gate |
 |---|---|---|---|
 | 0 External dependencies | `main` | [VERIFIED] | Passed: tools listed, Airtel `"10"` confirmed, zcash-devtool runs, user wallet has TAZ |
-| 1 Bitrefill rail | `phase-1` | [BUILT], not merged | **Not passed**: needs a real invoice `complete`. Blocked only by the Bitrefill balance being 0 |
-| 2 Zcash rail | `phase-2` (on top of `phase-1`) | [VERIFIED], not merged | **Passed**: PP1 memo round-trip, txid `ed33c8ad…17bb`, 33.6 s to decode (`evidence/2-txid.txt`). Before merge: `evidence/2-explorer.png` (user, browser) **and** `phase-1` merged first |
+| 1 Bitrefill rail | `phase-1`, merged into `main` (`a2976bf`) | [VERIFIED] | **Passed**: invoice `c9e16be2-a031-46d6-80da-016427581a28` `complete`, delivered (`evidence/1-invoice.txt`). Open: `evidence/1-cli-verify.txt` needs the user's e-mail login to the CLI |
+| 2 Zcash rail | `phase-2` (on top of `phase-1`) | [VERIFIED] | **Passed**: PP1 memo round-trip, txid `ed33c8ad…17bb`, 33.6 s to decode (`evidence/2-txid.txt`). `evidence/2-explorer.png` (user, browser) still open |
 | 3–9 | not created | [PLANNED] | See `docs/PLAN.md` §6 |
 
-Real purchases used so far: **0 of 5** per day. User wallet TAZ spent on Phase 2: 2 sends × (10,000 + 10,000 fee) zats; ~0.0996 TAZ left.
+Real purchases used so far: **1 of 5** today (Phase 1, 2026-11-04). Bitrefill balance USD 25 → ≈ 24.89, **not refillable**: one purchase per gate, dry run first, no re-runs. User wallet TAZ spent on Phase 2: 2 sends × (10,000 + 10,000 fee) zats; ~0.0996 TAZ left.
 
 ## Next actions
 
-1. **Phase 1 gate, once the user says Bitrefill is funded** (on `phase-1`):
-   1. `node scripts/mcp-call.mjs get-balances --out evidence/0-bitrefill-balance.txt` and confirm a sub-account covers ~₹11.
-   2. `npm run bitrefill:dry-run` (buys nothing; rewrites `evidence/1-dry-run.txt`).
-   3. `LIVE=1 npm run test:live:bitrefill`. This spends 1 of 5 purchases, writes `evidence/1-invoice.txt`, and refuses to run again once that file exists.
-   4. Run the CLI cross-verify command it prints → `evidence/1-cli-verify.txt`.
-   5. Update `docs/EVIDENCE.md`, `LOGS/DEV_LOG.md`, the Phase 1 status line in `docs/PLAN.md` and `docs/BITREFILL_CREDITS.md`, then merge `phase-1` into `main`.
-   6. Merge `phase-1` forward into `phase-2` (and any later phase branches, in order). Expect small conflicts in the shared logs; keep both sides.
-2. **Phase 2 merge**, after Phase 1 is merged: once the user adds `evidence/2-explorer.png` (screenshot of https://testnet.zcashexplorer.app/transactions/ed33c8ad78d597432f68e7d05d0b2e5ebebb505d2c12842f07a5fd2368fe17bb), mark that EVIDENCE row [VERIFIED] and merge `phase-2` into `main`.
+1. **Phase 1**: done and merged. Only `evidence/1-cli-verify.txt` is open (user: `npx -y @bitrefill/cli login --email …`, `verify`, then `npx -y @bitrefill/cli --json get-invoice-by-id --invoice_id c9e16be2-a031-46d6-80da-016427581a28 > evidence/1-cli-verify.txt`).
+2. **Phase 2 merge**: gate passed; merge `phase-2` into `main` right after `phase-1`. `evidence/2-explorer.png` (screenshot of https://testnet.zcashexplorer.app/transactions/ed33c8ad78d597432f68e7d05d0b2e5ebebb505d2c12842f07a5fd2368fe17bb) is a user task and does not block the gate.
 3. **Phase 3 (offline policy engine)**, only when the user asks: `git checkout phase-2 && git checkout -b phase-3` (stacked, never from `main`). Pure `src/policy/guardrails.js` + `ledger.js`; use `verifyAuthTag` from `src/intent/auth.js` for `BAD_AUTH`, and `decodeIntent` codes (`BAD_MEMO`/`BAD_VERSION`/`BAD_FORMAT`) feed the `BAD_VERSION` slot of the order in PLAN §8. Add its section to `docs/BITREFILL_CREDITS.md` (no credits needed).
 
 ## Working rules (from the user)
