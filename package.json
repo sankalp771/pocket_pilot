@@ -22,7 +22,10 @@
     "test:e2e:rejections": "node tests/live/test3_e2e.mjs --rejections-only",
     "test:e2e:paired": "node tests/live/test3_e2e.mjs --paired-only",
     "mcp:dump": "node scripts/mcp-dump-tools.mjs",
-    "web": "node scripts/web.mjs"
+    "web": "node scripts/web.mjs",
+    "nl:interpret": "node scripts/nl-interpret.mjs",
+    "test:live:nl": "node tests/live/test4_nl.mjs",
+    "check:submission": "node scripts/check-submission.mjs"
   },
   "keywords": [
     "zcash",
@@ -38,6 +41,7 @@
   "author": "PocketPilot Team",
   "license": "MIT",
   "dependencies": {
+    "@anthropic-ai/sdk": "^1.4.0",
     "@modelcontextprotocol/sdk": "^1.32.2",
     "@toon-format/toon": "^4.4.0"
   },

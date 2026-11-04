@@ -21,14 +21,16 @@ export async function authTagAsync(secret, fields, subtle = globalThis.crypto?.s
   return Array.from(mac, (b) => b.toString(16).padStart(2, "0")).join("").slice(0, TAG_HEX_LENGTH);
 }
 
-const FIELDS = {
+// Also used by nl.js to validate what the model returns for a PP1-NL memo.
+export const FIELD_RULES = Object.freeze({
   v: (x) => typeof x === "string",
   p: (x) => typeof x === "string" && /^[a-z0-9_-]{1,16}$/.test(x),
   pv: (x) => typeof x === "string" && /^[0-9]{1,6}$/.test(x),
   to: (x) => typeof x === "string" && /^[a-z0-9_]{1,32}$/.test(x),
   n: (x) => Number.isSafeInteger(x) && x > 0,
   a: (x) => typeof x === "string" && /^[0-9a-f]{16}$/.test(x),
-};
+});
+const FIELDS = FIELD_RULES;
 
 export function buildMemo({ p, pv, to, n }, tag) {
   return JSON.stringify({ v: VERSION, p, pv: String(pv), to, n, a: tag });

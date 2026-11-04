@@ -1,0 +1,22 @@
+$ DRY_RUN=1 node src/cli/agent.js --demo --once     (npm run demo, one pass; DRY_RUN forced; NL_MEMO unset so PP1-NL is off)
+Captured: 2026-11-04T12:36:51Z
+
+[demo] starting: syncing the agent wallet and connecting to Bitrefill's hosted MCP…
+[demo] ─── PocketPilot demo ───
+[demo] Zcash is the private command rail; Bitrefill is the fulfilment rail.
+[demo] Mode: DRY RUN (DRY_RUN=1). Every step runs except buy-products; nothing is bought.
+[demo] Watching agent wallet utest1yka7hy…vq8yehqp on the public NU7 testnet, every 30 s; memos mined at height 4581317 or later.
+[demo] Guardrails (code, not prompts): ₹50/day, ₹50 per purchase, 3 purchases/day, 30 s cooldown, HMAC auth tag, txid + nonce replay check.
+[demo] Today (IST): ₹10.65 of ₹50 spent, 1 of 3 purchases used
+[demo] Alias family_1 → **********77 (resolved here; the number is never on-chain).
+[demo] PP1-NL memos: off (set NL_MEMO=1 and ANTHROPIC_API_KEY to let Claude translate plain-text memos; they are refused as BAD_VERSION until then).
+[demo] In another terminal: npm run send-intent -- --alias family_1 --pv 10
+[agent] skip 181534918ec79f876e0d25934fcedab80c25b96cee99f98c1f8ea2857569e808: mined at 4581198, before watchFromHeight 4581317
+[agent] skip ed33c8ad78d597432f68e7d05d0b2e5ebebb505d2c12842f07a5fd2368fe17bb: mined at 4581208, before watchFromHeight 4581317
+[agent] skip 221649117e4e2f190467c08ec149975c3aaae7aed22f7298f73c0037ae424c05: already in ledger (replay)
+[agent] skip 24ab6231f0c3d1c173a97ce91f4c64ac3d5abcc84def42a2f6700e63eac4d3a5: already in ledger (replay)
+[agent] skip c93d361d7291ddf313058b81ac9446e9edeb8dc9200663da69d4530027e381df: already in ledger (replay)
+[agent] skip 699da94e77a47b53a2ef29a8f985926778fe64b9fd2568d79c8145da3d358d8f: already in ledger (replay)
+[agent] skip 5cb820d6d457d2b3793cfe346eefa5a9c6849f169e9fff19b38e27ac48245f64: already in ledger (replay)
+[agent] pass done: 7 memo(s) seen, 0 new
+[demo] no new mined memo yet; next check in 30 s (blocks are ~25 s apart)

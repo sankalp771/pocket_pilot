@@ -40,7 +40,14 @@ Phases 1–5 were built on stacked `phase-N` branches, all merged into `main`; f
 - `intent/pp1.js`: PP1 rules with no Node built-ins (`decodeIntent`, `buildMemo`, `signingInput`, WebCrypto `authTagAsync`), shared with the browser composer. `schema.js` and `auth.js` re-export from it and keep their APIs.
 - Outside `src/`: `web/` (Noir composer: `composer.js` logic, `app.js` DOM, `index.html`), `scripts/web.mjs` (esbuild bundle + 127.0.0.1 server), `.claude/skills/bitrefill/` (official skill), `.mcp.json`, `.claude/settings.json`.
 
-Unit tests for all phases: `tests/unit/` (`npm test`).
+## Built (Phase 9, on `main`)
+- `intent/nl.js`: PP1-NL memo rules (`{"v":"PP1-NL","t","n","a"}`): tag over `PP1-NL|<t>|<n>`, text ≤ 200 printable ASCII chars with no 8+ digit run, `isNlMemo`, `decodeNlMemo`, `encodeNlIntent`, `toPp1Fields` (model answer → PP1 fields or `NL_UNCLEAR`). `intent/pp1.js` exports `FIELD_RULES` for it.
+- `intent/interpret.js`: `createInterpreter({ apiKey, model })` → `interpret(text, { allowedProducts, allowedPackages })` with `@anthropic-ai/sdk` (`messages.create`, `output_config.format` JSON schema, effort low, default `claude-opus-5-5`); `InterpretError` codes `REFUSED` / `NO_OUTPUT` / `BAD_JSON` mean "unusable text", anything else "retry later".
+- `agent/handleIntent.js`: NL branch before `evaluate`: tag → nonce → model → `toPp1Fields` → `encodeIntent` with the NL nonce → the unchanged guardrails; new outcome `deferred` (model unreachable, nothing recorded). Only active when an `interpreter` is passed.
+- `agent/runtime.js`: builds the interpreter when `config.js` `nlConfig()` says `NL_MEMO=1` (+ key). `agent/narrate.js`: intro line for the NL mode, `nlLines` on outcomes, `deferred` line. `cli/send-intent.js`: `--nl "<text>"`.
+- Outside `src/`: `scripts/nl-interpret.mjs` (`npm run nl:interpret`), `tests/live/test4_nl.mjs` (`npm run test:live:nl`, agent forced into dry run), `scripts/check-submission.mjs` (`npm run check:submission`, Phase 8), `scripts/doctor.mjs` INFO row "PP1-NL memos".
+
+Unit tests for all phases: `tests/unit/` (`npm test`, 151).
 
 ## Old scaffold: removed
 Everything that predated `docs/PLAN.md` has been removed: `bitrefillClient.js`, `tests/test1_bitrefill.js` (Phase 1); `zcashClient.js` (hard-coded fallback txid), `zcashWatcher.js` (simulated txid), `tests/test2_zcash_memo.js` (Phase 2); `guardrails.js` (in-memory only, hard-coded fake phone numbers) (Phase 3); `agent.js` and `tests/test3_connected_loop.js` (Phase 4).

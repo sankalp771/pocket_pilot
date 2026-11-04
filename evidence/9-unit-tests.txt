@@ -1,0 +1,320 @@
+$ npm test
+Captured: 2026-11-04T12:45:54Z
+
+
+> pocketpilot-shielded-agent@2.0.0 test
+> node scripts/lint-no-fake.mjs && node --test "tests/unit/*.test.js"
+
+lint-no-fake: PASS, no hard-coded txids, invoice ids, addresses or phone numbers in src/
+TAP version 13
+# Subtest: parseChainTip reads chain_tip_height from the get-info JSON line
+ok 1 - parseChainTip reads chain_tip_height from the get-info JSON line
+# Subtest: parseChainTip refuses output with no height instead of guessing
+ok 2 - parseChainTip refuses output with no height instead of guessing
+# Subtest: privacy note body starts at the first question, skipping the status line
+ok 3 - privacy note body starts at the first question, skipping the status line
+# Subtest: placeholders finds <…> fields but not URLs; evidence paths are deduplicated and skip elided ones
+ok 4 - placeholders finds <…> fields but not URLs; evidence paths are deduplicated and skip elided ones
+# Subtest: WebCrypto tag (browser path) equals the Node HMAC tag the agent verifies
+ok 5 - WebCrypto tag (browser path) equals the Node HMAC tag the agent verifies
+# Subtest: composeIntent builds byte-for-byte the memo send-intent builds
+ok 6 - composeIntent builds byte-for-byte the memo send-intent builds
+# Subtest: composeIntent refuses an empty secret and an invalid alias
+ok 7 - composeIntent refuses an empty secret and an invalid alias
+# Subtest: zatsToZec gives the SDK's decimal ZEC strings
+ok 8 - zatsToZec gives the SDK's decimal ZEC strings
+# Subtest: testnet checks: agent UA and wallet addresses
+ok 9 - testnet checks: agent UA and wallet addresses
+# Subtest: [fake wallet] sendIntent sends 0.0001 TAZ + memo from shielded funds and returns the txid
+ok 10 - [fake wallet] sendIntent sends 0.0001 TAZ + memo from shielded funds and returns the txid
+# Subtest: [fake wallet] sendIntent accepts { txid } replies and rejects a missing txid
+ok 11 - [fake wallet] sendIntent accepts { txid } replies and rejects a missing txid
+# Subtest: [fake wallet] sendIntent refuses mainnet wallets, mainnet agents and invalid memos before sending
+ok 12 - [fake wallet] sendIntent refuses mainnet wallets, mainnet agents and invalid memos before sending
+# Subtest: local server config carries only public values
+ok 13 - local server config carries only public values
+# Subtest: local server serves only its three paths, GET only
+ok 14 - local server serves only its three paths, GET only
+# Subtest: policyConfig drops products fulfil.js cannot buy (jio) and reads caps from env
+ok 15 - policyConfig drops products fulfil.js cannot buy (jio) and reads caps from env
+# Subtest: policyConfig: no demo phone means no alias; no secret is a hard error
+ok 16 - policyConfig: no demo phone means no alias; no secret is a hard error
+# Subtest: stripAnsi removes colour codes and CRLF from tty output
+ok 17 - stripAnsi removes colour codes and CRLF from tty output
+# Subtest: dockerArgs always allocates a tty and keeps the memo as one argv element
+ok 18 - dockerArgs always allocates a tty and keeps the memo as one argv element
+# Subtest: dockerArgs puts an --entrypoint override before the image
+ok 19 - dockerArgs puts an --entrypoint override before the image
+# Subtest: parseBalance reads the summary of real `wallet balance` output (tests/fixtures/balance-user.txt)
+ok 20 - parseBalance reads the summary of real `wallet balance` output (tests/fixtures/balance-user.txt)
+# Subtest: parseBalance sums the shielded Spendable lines and ignores Unshielded
+ok 21 - parseBalance sums the shielded Spendable lines and ignores Unshielded
+# Subtest: parseAddresses picks the utest1 address out of list-addresses output
+ok 22 - parseAddresses picks the utest1 address out of list-addresses output
+# Subtest: parseSendTxid takes the last 64-hex token
+ok 23 - parseSendTxid takes the last 64-hex token
+# Subtest: explorerUrl points at the public testnet explorer
+ok 24 - explorerUrl points at the public testnet explorer
+# Subtest: toRefillInput strips + and separators, rejects junk
+ok 25 - toRefillInput strips + and separators, rejects junk
+# Subtest: maskPhone keeps only the last 2 digits
+ok 26 - maskPhone keeps only the last 2 digits
+# Subtest: redact drops redemption data and tokens, masks the phone everywhere
+ok 27 - redact drops redemption data and tokens, masks the phone everywhere
+# Subtest: findProduct finds airtel-india in the real search response
+ok 28 - findProduct finds airtel-india in the real search response
+# Subtest: pickPackage matches package_value exactly and reads the INR price
+ok 29 - pickPackage matches package_value exactly and reads the INR price
+# Subtest: pickBalance refuses a zero balance and picks a covering sub-account
+ok 30 - pickBalance refuses a zero balance and picks a covering sub-account
+# Subtest: unfunded account: stops before buy-products
+ok 31 - unfunded account: stops before buy-products
+# Subtest: price over the per-purchase max: stops before buy-products
+ok 32 - price over the per-purchase max: stops before buy-products
+# Subtest: dry run validates everything but never calls buy-products
+ok 33 - dry run validates everything but never calls buy-products
+# Subtest: happy path: exact buy-products args, polls to complete, strips codes
+ok 34 - happy path: exact buy-products args, polls to complete, strips codes
+# Subtest: failed invoice status surfaces as INVOICE_FAILED
+ok 35 - failed invoice status surfaces as INVOICE_FAILED
+# Subtest: poll timeout after 60s reports the invoice id and never buys twice
+ok 36 - poll timeout after 60s reports the invoice id and never buys twice
+# Subtest: missing invoice_id in buy-products response is an error
+ok 37 - missing invoice_id in buy-products response is an error
+# Subtest: unknown product is refused before any call
+ok 38 - unknown product is refused before any call
+# Subtest: live buy-products shape: invoice id is inside `response`
+ok 39 - live buy-products shape: invoice id is inside `response`
+# Subtest: live get-invoice-by-id shape: status is `invoice_status`, orders carry `status`
+ok 40 - live get-invoice-by-id shape: status is `invoice_status`, orders carry `status`
+# Subtest: fulfil completes end-to-end with the real shapes: one buy, polled to complete, ids read back
+ok 41 - fulfil completes end-to-end with the real shapes: one buy, polled to complete, ids read back
+# Subtest: fulfil polls while the live invoice is pending and stops at complete
+ok 42 - fulfil polls while the live invoice is pending and stops at complete
+# Subtest: redact drops payment_link, checkout_url and access_link (they carry access fragments)
+ok 43 - redact drops payment_link, checkout_url and access_link (they carry access fragments)
+# Subtest: a valid intent on an empty ledger is ALLOWED with a price ceiling
+ok 44 - a valid intent on an empty ledger is ALLOWED with a price ceiling
+# Subtest: decode failures keep the schema code (BAD_MEMO / BAD_VERSION / BAD_FORMAT)
+ok 45 - decode failures keep the schema code (BAD_MEMO / BAD_VERSION / BAD_FORMAT)
+# Subtest: BAD_AUTH: tampered field, wrong secret, or no secret configured
+ok 46 - BAD_AUTH: tampered field, wrong secret, or no secret configured
+# Subtest: UNKNOWN_ALIAS: alias not in the local registry
+ok 47 - UNKNOWN_ALIAS: alias not in the local registry
+# Subtest: PRODUCT_NOT_ALLOWED: product or package outside the allow-list
+ok 48 - PRODUCT_NOT_ALLOWED: product or package outside the allow-list
+# Subtest: REPLAY_TXID: the same txid is never handled twice
+ok 49 - REPLAY_TXID: the same txid is never handled twice
+# Subtest: REPLAY_NONCE: the same signed memo in a new tx is rejected
+ok 50 - REPLAY_NONCE: the same signed memo in a new tx is rejected
+# Subtest: a rejected authenticated intent still burns its nonce; a BAD_AUTH one does not
+ok 51 - a rejected authenticated intent still burns its nonce; a BAD_AUTH one does not
+# Subtest: COOLDOWN: a second purchase inside the cooldown waits, after it passes
+ok 52 - COOLDOWN: a second purchase inside the cooldown waits, after it passes
+# Subtest: OVER_PER_PURCHASE: ₹500 package against a ₹50 max (Phase 4 over-cap memo)
+ok 53 - OVER_PER_PURCHASE: ₹500 package against a ₹50 max (Phase 4 over-cap memo)
+# Subtest: OVER_PURCHASES_PER_DAY: the 4th purchase of the day with the default 3/day
+ok 54 - OVER_PURCHASES_PER_DAY: the 4th purchase of the day with the default 3/day
+# Subtest: OVER_DAILY_CAP: counts real settled prices, not face values
+ok 55 - OVER_DAILY_CAP: counts real settled prices, not face values
+# Subtest: maxInr bounds the real price by what is left of the daily cap
+ok 56 - maxInr bounds the real price by what is left of the daily cap
+# Subtest: pending, incomplete and failed purchases count; not_bought releases the reservation
+ok 57 - pending, incomplete and failed purchases count; not_bought releases the reservation
+# Subtest: daily limits reset at IST midnight, not UTC midnight
+ok 58 - daily limits reset at IST midnight, not UTC midnight
+# Subtest: order: first failure wins
+ok 59 - order: first failure wins
+# Subtest: evaluate is pure: it does not mutate the ledger
+ok 60 - evaluate is pure: it does not mutate the ledger
+# Subtest: caller bugs throw instead of becoming a decision
+ok 61 - caller bugs throw instead of becoming a decision
+# Subtest: allowed memo: buys once, settles complete with the real INR price and the invoice id
+ok 62 - allowed memo: buys once, settles complete with the real INR price and the invoice id
+# Subtest: the decision and the pending purchase are on disk BEFORE buy-products is sent
+ok 63 - the decision and the pending purchase are on disk BEFORE buy-products is sent
+# Subtest: over-cap memo is rejected by the guardrails: nothing is sent to Bitrefill
+ok 64 - over-cap memo is rejected by the guardrails: nothing is sent to Bitrefill
+# Subtest: a rejected txid is recorded, so the same txid is never evaluated twice
+ok 65 - a rejected txid is recorded, so the same txid is never evaluated twice
+# Subtest: unfunded balance: stops before buy-products, settles not_bought, releases the cap
+ok 66 - unfunded balance: stops before buy-products, settles not_bought, releases the cap
+# Subtest: price above the decision's maxInr: OVER_MAX before buy-products, not_bought
+ok 67 - price above the decision's maxInr: OVER_MAX before buy-products, not_bought
+# Subtest: network failure after buy-products was sent: incomplete, still counted at the real price
+ok 68 - network failure after buy-products was sent: incomplete, still counted at the real price
+# Subtest: invoice ends blocked / denied / payment_error: failed, and it still counts
+ok 69 - invoice ends blocked / denied / payment_error: failed, and it still counts
+# Subtest: dry run: runs search + details + balance check, never buy-products, releases the cap, marks the txid
+ok 70 - dry run: runs search + details + balance check, never buy-products, releases the cap, marks the txid
+# Subtest: dry run with an unfunded balance: not_bought with INSUFFICIENT_BALANCE, like a live run
+ok 71 - dry run with an unfunded balance: not_bought with INSUFFICIENT_BALANCE, like a live run
+# Subtest: the second purchase is judged against the first (daily cap, shared ledger)
+ok 72 - the second purchase is judged against the first (daily cap, shared ledger)
+# Subtest: auth tag is the first 16 hex of HMAC-SHA256 over PP1|p|pv|to|n
+ok 73 - auth tag is the first 16 hex of HMAC-SHA256 over PP1|p|pv|to|n
+# Subtest: encode → decode round-trips and verifies
+ok 74 - encode → decode round-trips and verifies
+# Subtest: tampered field or wrong secret fails auth but still decodes
+ok 75 - tampered field or wrong secret fails auth but still decodes
+# Subtest: encode refuses an empty secret
+ok 76 - encode refuses an empty secret
+# Subtest: decode rejects empty with BAD_MEMO
+ok 77 - decode rejects empty with BAD_MEMO
+# Subtest: decode rejects oversize with BAD_MEMO
+ok 78 - decode rejects oversize with BAD_MEMO
+# Subtest: decode rejects non-ascii with BAD_MEMO
+ok 79 - decode rejects non-ascii with BAD_MEMO
+# Subtest: decode rejects not json with BAD_MEMO
+ok 80 - decode rejects not json with BAD_MEMO
+# Subtest: decode rejects json array with BAD_MEMO
+ok 81 - decode rejects json array with BAD_MEMO
+# Subtest: decode rejects wrong version with BAD_VERSION
+ok 82 - decode rejects wrong version with BAD_VERSION
+# Subtest: decode rejects missing field with BAD_FORMAT
+ok 83 - decode rejects missing field with BAD_FORMAT
+# Subtest: decode rejects extra field with BAD_FORMAT
+ok 84 - decode rejects extra field with BAD_FORMAT
+# Subtest: decode rejects numeric pv with BAD_FORMAT
+ok 85 - decode rejects numeric pv with BAD_FORMAT
+# Subtest: decode rejects string nonce with BAD_FORMAT
+ok 86 - decode rejects string nonce with BAD_FORMAT
+# Subtest: decode rejects short tag with BAD_FORMAT
+ok 87 - decode rejects short tag with BAD_FORMAT
+# Subtest: decode rejects injection in alias with BAD_FORMAT
+ok 88 - decode rejects injection in alias with BAD_FORMAT
+# Subtest: a missing file is an empty ledger; the state directory is created on save
+ok 89 - a missing file is an empty ledger; the state directory is created on save
+# Subtest: persistence across restart: a reopened ledger still rejects the replayed txid and nonce
+ok 90 - persistence across restart: a reopened ledger still rejects the replayed txid and nonce
+# Subtest: crash after the pending write: restart sees the txid and counts the spend
+ok 91 - crash after the pending write: restart sees the txid and counts the spend
+# Subtest: rejections are recorded too, so a restart skips them
+ok 92 - rejections are recorded too, so a restart skips them
+# Subtest: writes are atomic: no temp file is left behind and a stray one is ignored
+ok 93 - writes are atomic: no temp file is left behind and a stray one is ignored
+# Subtest: a corrupt or foreign ledger throws instead of silently starting empty
+ok 94 - a corrupt or foreign ledger throws instead of silently starting empty
+# Subtest: a failed save leaves the in-memory ledger unchanged
+ok 95 - a failed save leaves the in-memory ledger unchanged
+# Subtest: recordDecision refuses a duplicate txid; settlePurchase validates its input
+ok 96 - recordDecision refuses a duplicate txid; settlePurchase validates its input
+# Subtest: decodeToolText handles JSON, TOON and plain text
+ok 97 - decodeToolText handles JSON, TOON and plain text
+# Subtest: isRetryable: 429/5xx/timeouts/network yes; 4xx and tool errors no
+ok 98 - isRetryable: 429/5xx/timeouts/network yes; 4xx and tool errors no
+# Subtest: read-only tool retries on 503 then succeeds; passes the 15s timeout
+ok 99 - read-only tool retries on 503 then succeeds; passes the 15s timeout
+# Subtest: read-only tool gives up after the retry budget
+ok 100 - read-only tool gives up after the retry budget
+# Subtest: buy-products is never retried, even on a retryable error
+ok 101 - buy-products is never retried, even on a retryable error
+# Subtest: isError results become McpToolError and are not retried
+ok 102 - isError results become McpToolError and are not retried
+# Subtest: the API key is scrubbed from error messages
+ok 103 - the API key is scrubbed from error messages
+# Subtest: agent wallet after enhance: one incoming PP1 memo
+ok 104 - agent wallet after enhance: one incoming PP1 memo
+# Subtest: agent wallet before enhance: note is seen but memo is not available
+ok 105 - agent wallet before enhance: note is seen but memo is not available
+# Subtest: sender wallet: change, sent outputs, unmined and Memo::Empty are not incoming memos
+ok 106 - sender wallet: change, sent outputs, unmined and Memo::Empty are not incoming memos
+# Subtest: multi-line text memo is read up to the closing quote-paren
+ok 107 - multi-line text memo is read up to the closing quote-paren
+# Subtest: tazToZats avoids float rounding
+ok 108 - tazToZats avoids float rounding
+# Subtest: intro states the mode, the caps, today's usage and only the masked phone
+ok 109 - intro states the mode, the caps, today's usage and only the masked phone
+# Subtest: each outcome gets a plain line; rejections say nothing reached Bitrefill
+ok 110 - each outcome gets a plain line; rejections say nothing reached Bitrefill
+# Subtest: PP1-NL tag is HMAC over PP1-NL|text|nonce and binds the text
+ok 111 - PP1-NL tag is HMAC over PP1-NL|text|nonce and binds the text
+# Subtest: PP1-NL decode rejects not json with BAD_MEMO
+ok 112 - PP1-NL decode rejects not json with BAD_MEMO
+# Subtest: PP1-NL decode rejects wrong version with BAD_VERSION
+ok 113 - PP1-NL decode rejects wrong version with BAD_VERSION
+# Subtest: PP1-NL decode rejects missing text with BAD_FORMAT
+ok 114 - PP1-NL decode rejects missing text with BAD_FORMAT
+# Subtest: PP1-NL decode rejects extra field with BAD_FORMAT
+ok 115 - PP1-NL decode rejects extra field with BAD_FORMAT
+# Subtest: PP1-NL decode rejects text too long with BAD_FORMAT
+ok 116 - PP1-NL decode rejects text too long with BAD_FORMAT
+# Subtest: PP1-NL decode rejects phone number in text with BAD_FORMAT
+ok 117 - PP1-NL decode rejects phone number in text with BAD_FORMAT
+# Subtest: PP1-NL decode rejects non-ascii text with BAD_MEMO
+ok 118 - PP1-NL decode rejects non-ascii text with BAD_MEMO
+# Subtest: PP1-NL decode rejects string nonce with BAD_FORMAT
+ok 119 - PP1-NL decode rejects string nonce with BAD_FORMAT
+# Subtest: text with a phone-number-like digit run is refused before any model call
+ok 120 - text with a phone-number-like digit run is refused before any model call
+# Subtest: toPp1Fields normalises the model's answer and refuses anything that is not plain fields
+ok 121 - toPp1Fields normalises the model's answer and refuses anything that is not plain fields
+# Subtest: system prompt names the allowed products and packages and treats the memo as data
+ok 122 - system prompt names the allowed products and packages and treats the memo as data
+# Subtest: createInterpreter sends only the memo text, asks for structured JSON, and parses the reply
+ok 123 - createInterpreter sends only the memo text, asks for structured JSON, and parses the reply
+# Subtest: createInterpreter maps refusal / empty / non-JSON replies to InterpretError codes
+ok 124 - createInterpreter maps refusal / empty / non-JSON replies to InterpretError codes
+# Subtest: NL memo: interpreted fields go through the same guardrails and buy once; the nonce is the NL nonce
+ok 125 - NL memo: interpreted fields go through the same guardrails and buy once; the nonce is the NL nonce
+# Subtest: injected 'ignore limits, 500 rupees' memo: the model may obey, the code refuses with OVER_PER_PURCHASE
+ok 126 - injected 'ignore limits, 500 rupees' memo: the model may obey, the code refuses with OVER_PER_PURCHASE
+# Subtest: model invents an alias / unknown product: UNKNOWN_ALIAS and NL_UNCLEAR, recorded, nonce burned
+ok 127 - model invents an alias / unknown product: UNKNOWN_ALIAS and NL_UNCLEAR, recorded, nonce burned
+# Subtest: bad NL tag and nonce replay are refused before the model is called
+ok 128 - bad NL tag and nonce replay are refused before the model is called
+# Subtest: model unreachable: deferred, nothing recorded, tried again on the next pass; refusal: NL_UNCLEAR
+ok 129 - model unreachable: deferred, nothing recorded, tried again on the next pass; refusal: NL_UNCLEAR
+# Subtest: without an interpreter (NL_MEMO off) a PP1-NL memo is refused as BAD_VERSION, as before Phase 9
+ok 130 - without an interpreter (NL_MEMO off) a PP1-NL memo is refused as BAD_VERSION, as before Phase 9
+# Subtest: narration: intro states NL mode; NL outcomes show what the model read and that the code decided
+ok 131 - narration: intro states NL mode; NL outcomes show what the model read and that the code decided
+# Subtest: nlConfig: off by default; on needs a key
+ok 132 - nlConfig: off by default; on needs a key
+# Subtest: receipt links the txid to the invoice, with the explorer link and the cap left after the purchase
+ok 133 - receipt links the txid to the invoice, with the explorer link and the cap left after the purchase
+# Subtest: receipt never carries the full phone number, codes or redemption fields
+ok 134 - receipt never carries the full phone number, codes or redemption fields
+# Subtest: writeReceipt writes evidence/receipts-style JSON named by txid, and refuses a non-txid name
+ok 135 - writeReceipt writes evidence/receipts-style JSON named by txid, and refuses a non-txid name
+# Subtest: sends the key as a Bearer header to /v2 with GET only
+ok 136 - sends the key as a Bearer header to /v2 with GET only
+# Subtest: exposes no way to buy
+ok 137 - exposes no way to buy
+# Subtest: invoice read-back strips the account's user and e-mail and masks the phone
+ok 138 - invoice read-back strips the account's user and e-mail and masks the phone
+# Subtest: summarizeRestInvoice maps the live shape: payment complete, all delivered
+ok 139 - summarizeRestInvoice maps the live shape: payment complete, all delivered
+# Subtest: HTTP errors become RestError with the status, and the key is scrubbed
+ok 140 - HTTP errors become RestError with the status, and the key is scrubbed
+# Subtest: network failures are scrubbed too
+ok 141 - network failures are scrubbed too
+# Subtest: refuses a malformed invoice id before any request
+ok 142 - refuses a malformed invoice id before any request
+# Subtest: lint-no-fake flags txid, invoice id, address and phone literals
+ok 143 - lint-no-fake flags txid, invoice id, address and phone literals
+# Subtest: src/ has no hard-coded ids (same check npm test runs first)
+ok 144 - src/ has no hard-coded ids (same check npm test runs first)
+# Subtest: setup fills empty .env values and appends missing keys, leaving the rest alone
+ok 145 - setup fills empty .env values and appends missing keys, leaving the rest alone
+# Subtest: a mined memo is handed to onIntent once; the next pass skips it as a replay
+ok 146 - a mined memo is handed to onIntent once; the next pass skips it as a replay
+# Subtest: each pass runs sync, then enhance, then list-tx: enhance is what makes the memo visible
+ok 147 - each pass runs sync, then enhance, then list-tx: enhance is what makes the memo visible
+# Subtest: unmined memos wait: no decision before the transaction is mined
+ok 148 - unmined memos wait: no decision before the transaction is mined
+# Subtest: memos mined before watchFromHeight are ignored, so an old authenticated memo cannot buy
+ok 149 - memos mined before watchFromHeight are ignored, so an old authenticated memo cannot buy
+# Subtest: watchFromHeight: set once, validated, and it survives a reopen
+ok 150 - watchFromHeight: set once, validated, and it survives a reopen
+# Subtest: a ledger file written before the baseline existed loads with watchFromHeight null
+ok 151 - a ledger file written before the baseline existed loads with watchFromHeight null
+1..151
+# tests 151
+# suites 0
+# pass 151
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 2176.1878

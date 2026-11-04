@@ -18,6 +18,7 @@ export async function run({ once = false, demo = false, log = console.log } = {}
     say(introLines({
       cfg: agent.cfg, ledgerData: agent.ledger.data, dryRun: agent.dryRun, intervalSeconds,
       agentUa: requireEnv("AGENT_UA"), phoneMasked: maskPhone(process.env.DEMO_PHONE_E164),
+      nlModel: agent.interpreter?.model ?? null,
     }));
   }
   try {

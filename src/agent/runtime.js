@@ -1,7 +1,8 @@
 // Wires the watcher, guardrails and fulfilment into one agent. Used by the CLI and the live test.
-import { policyConfig, ledgerPath, requireEnv, numberEnv, bitrefillConfig, dryRunEnabled } from "../config.js";
+import { policyConfig, ledgerPath, requireEnv, numberEnv, bitrefillConfig, dryRunEnabled, nlConfig } from "../config.js";
 import { openLedger } from "../policy/ledger.js";
 import { connectBitrefill } from "../bitrefill/mcpClient.js";
+import { createInterpreter } from "../intent/interpret.js";
 import * as zdt from "../zcash/devtool.js";
 import { pollOnce } from "./watcher.js";
 import { handleIntent } from "./handleIntent.js";
@@ -27,12 +28,16 @@ export async function createAgent({ log = console.log, dryRun = dryRunEnabled() 
   const ledger = openLedger(ledgerPath());
   await ensureWatchBaseline(ledger, { log });
   const client = await connectBitrefill({ ...bitrefillConfig(), log });
+  // Phase 9, optional: PP1-NL memos go to Claude for translation only when NL_MEMO=1.
+  const nl = nlConfig();
+  const interpreter = nl.enabled ? createInterpreter({ apiKey: nl.apiKey, model: nl.model }) : null;
 
   return {
     cfg,
     ledger,
     client,
     dryRun,
+    interpreter,
     async poll() {
       return pollOnce({
         zdt,
@@ -40,7 +45,7 @@ export async function createAgent({ log = console.log, dryRun = dryRunEnabled() 
         minHeight: ledger.data.watchFromHeight ?? 0,
         log,
         onIntent: async (m) => {
-          const outcome = await handleIntent({ txid: m.txid, memo: m.memo, client, ledger, cfg, phone, dryRun, log });
+          const outcome = await handleIntent({ txid: m.txid, memo: m.memo, client, ledger, cfg, phone, dryRun, interpreter, log });
           if (outcome.outcome === "complete") {
             const receipt = buildReceipt({ txid: m.txid, intent: outcome.intent, result: outcome.result, ledgerData: ledger.data, cfg });
             log(`[agent] receipt → ${writeReceipt(receipt)}`);

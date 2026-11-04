@@ -7,7 +7,7 @@
 import { spawnSync } from "node:child_process";
 import { existsSync, writeFileSync } from "node:fs";
 import { join, resolve } from "node:path";
-import { ROOT, bitrefillConfig, dryRunEnabled, ledgerPath, numberEnv, policyConfig } from "../src/config.js";
+import { ROOT, bitrefillConfig, dryRunEnabled, ledgerPath, nlConfig, numberEnv, policyConfig } from "../src/config.js";
 import { connectBitrefill } from "../src/bitrefill/mcpClient.js";
 import { PRODUCTS, maskPhone, pickBalance, pickPackage, toRefillInput } from "../src/bitrefill/fulfil.js";
 import { usage } from "../src/policy/guardrails.js";
@@ -44,6 +44,10 @@ function local() {
     add("PASS", "Guardrails + ledger", `₹${u.spentTodayInr}/₹${cfg.dailyCapInr} and ${u.purchasesToday}/${cfg.maxPurchasesPerDay} purchases used today (IST); products ${cfg.allowedProducts.join(",") || "none"}`);
   } catch (err) { fail("Guardrails + ledger", err); }
   add("INFO", "Mode", dryRunEnabled() ? "DRY_RUN=1: the agent stops before buy-products" : "LIVE: an allowed memo buys a real top-up");
+  try {
+    const nl = nlConfig();
+    add("INFO", "PP1-NL memos", nl.enabled ? `on: ${nl.model} translates signed text; guardrails still decide` : "off (NL_MEMO=1 + ANTHROPIC_API_KEY to enable; optional)");
+  } catch (err) { fail("PP1-NL memos", err); }
 
   const docker = spawnSync("docker", ["version", "--format", "{{.Server.Version}}"], { encoding: "utf8", windowsHide: true });
   if (docker.status !== 0) { add("FAIL", "Docker", "not reachable: start Docker Desktop"); return false; }

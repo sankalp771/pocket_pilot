@@ -46,6 +46,15 @@ export function policyConfig() {
 // DRY_RUN=1: the agent runs every step except buy-products. .env.example ships with it on.
 export const dryRunEnabled = () => process.env.DRY_RUN?.trim() === "1";
 
+// Phase 9, off by default: NL_MEMO=1 lets the agent hand PP1-NL memos to Claude for translation.
+// Without it (or without a key) such memos are rejected as BAD_VERSION, as before.
+export function nlConfig() {
+  const enabled = process.env.NL_MEMO?.trim() === "1";
+  const apiKey = process.env.ANTHROPIC_API_KEY?.trim() || "";
+  if (enabled && !apiKey) throw new Error("NL_MEMO=1 needs ANTHROPIC_API_KEY in .env (or unset NL_MEMO).");
+  return { enabled, apiKey, model: process.env.NL_MODEL?.trim() || "claude-opus-5-5" };
+}
+
 export function ledgerPath() {
   return process.env.LEDGER_PATH?.trim() || join(ROOT, "state", "ledger.json");
 }
