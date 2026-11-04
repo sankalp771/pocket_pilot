@@ -37,7 +37,8 @@ See docs/PLAN.md §6 for the phase list. Items move up only with evidence.
 Branches (ADR 013): one per phase, **stacked** (`main` → `phase-1` → `phase-2` → `phase-3` → `phase-4`), merged into `main` in order after each gate passes.
 - `phase-1`, `phase-2`, `phase-3`: **gates passed**, merged into `main` (`a2976bf`, `5f64d0a`, `13d57c5`). evidence/2-explorer.png is the user's browser screenshot and stays open.
 - `phase-4` (on top of `phase-3`): **gate passed** (evidence/4-e2e.txt, evidence/4-rejections.txt), merged into `main`.
-- `phase-5` (on top of `phase-4`): **gate passed** (evidence/5-fresh-clone-timing.txt). Merges into `main` next, when the user says so.
+- `phase-5` (on top of `phase-4`): **gate passed** (evidence/5-fresh-clone-timing.txt), merged into `main` (`ad78198`).
+- From Phase 6 on: no phase branches, work directly on `main` (ADR 019, user decision).
 
 Leftovers:
 - [x] Bitrefill balance > 0: USD 25.00, not refillable (spend rule in CLAUDE.md) — evidence/0-bitrefill-balance.txt

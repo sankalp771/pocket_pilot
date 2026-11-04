@@ -1,8 +1,8 @@
 # Handoff: start here in a new chat
 
-Read in this order: this file → `CLAUDE.md` (session rules, including the no-refill spend rule) → `docs/BITREFILL_CREDITS.md` (which phases need Bitrefill credits and the exact funded steps) → `LOGS/DEV_LOG.md` (what is done, with evidence) → `docs/PLAN.md` §2 (verified facts) and §6 (phases and gates) → `LOGS/DECISIONS.md` (ADRs 001–018). Then run `git branch -a` and `git log --oneline --graph --all` to confirm the state below.
+Read in this order: this file → `CLAUDE.md` (session rules, including the no-refill spend rule) → `docs/BITREFILL_CREDITS.md` (which phases need Bitrefill credits and the exact funded steps) → `LOGS/DEV_LOG.md` (what is done, with evidence) → `docs/PLAN.md` §2 (verified facts) and §6 (phases and gates) → `LOGS/DECISIONS.md` (ADRs 001–019). Then run `git log --oneline --graph -15` to confirm the state below.
 
-Branches stack (ADR 013): `main` → `phase-1` → `phase-2` → `phase-3` → `phase-4` → `phase-5`. Phases 1–4 are merged into `main` in order (`main` = `phase-4`). Phase 5 passed its gate on `phase-5` (pushed) and is **not merged yet**: merge `phase-5` into `main` when the user says so. The next phase branch (`phase-6`) is cut from `phase-5`, never from `main`.
+**Work on `main`** (ADR 019, user, after Phase 5): no new phase branches; commit straight to `main` and push it. Phases 1–5 were built on stacked `phase-N` branches (ADR 013) and are all merged into `main` in order (Phase 5: `ad78198`); those branches stay on `origin` as history.
 
 ## Where things stand
 
@@ -13,8 +13,8 @@ Branches stack (ADR 013): `main` → `phase-1` → `phase-2` → `phase-3` → `
 | 2 Zcash rail | `phase-2`, merged (`5f64d0a`) | [VERIFIED] | **Passed**: PP1 memo round-trip, txid `ed33c8ad…17bb`, 33.6 s to decode (`evidence/2-txid.txt`). `evidence/2-explorer.png` (user, browser) still open |
 | 3 Policy engine | `phase-3`, merged (`13d57c5`) | [VERIFIED] | **Passed**: `npm test` green (`evidence/3-unit-tests.txt`) |
 | 4 Connected agent | `phase-4`, merged | [VERIFIED] | **Passed**: memo txid `699da94e…8d8f` → agent → invoice `ccdd51a2-1d65-46ed-811b-81cb478638f0` `complete`, receipt `evidence/receipts/699da94e…8d8f.json` (`evidence/4-e2e.txt`); 3 on-chain rejections + replay-safe restart (`evidence/4-rejections.txt`); `npm test` 99 pass |
-| 5 Easy | `phase-5`, not merged | [VERIFIED] | **Passed**: fresh clone → README only → first memo `d10cc01e…139d` detected in 10 min 9 s, `DRY_RUN=1`, nothing bought (`evidence/5-fresh-clone-timing.txt`); doctor all PASS (`evidence/5-doctor.txt`); `npm test` lint + 110 pass |
-| 6–9 | not created | [PLANNED] | See `docs/PLAN.md` §6 |
+| 5 Easy | `phase-5`, merged (`ad78198`) | [VERIFIED] | **Passed**: fresh clone → README only → first memo `d10cc01e…139d` detected in 10 min 9 s, `DRY_RUN=1`, nothing bought (`evidence/5-fresh-clone-timing.txt`); doctor all PASS (`evidence/5-doctor.txt`); `npm test` lint + 110 pass |
+| 6–9 | `main` (no branches) | [PLANNED] | See `docs/PLAN.md` §6 |
 
 **Real purchases used: 2 of 5** today (Phase 5 used none) (2026-11-04: Phase 1 `c9e16be2…`, Phase 4 `ccdd51a2…`). Bitrefill balance USD 25 → ≈ 24.78 (≈ $0.13 per ₹10 top-up). **The balance will not be refilled** (user, 2026-11-04): one purchase per gate that needs one, read-only dry run first, never re-run a step whose evidence exists, never retry `buy-products`. Remaining allocation per ADR 011: Phase 8 video (1), reserve (1), stage demo (1).
 
@@ -24,15 +24,14 @@ Local state that later phases depend on: `state/ledger.json` (gitignored) holds 
 
 ## Next actions
 
-1. **Merge `phase-5` into `main`** when the user approves (gate passed, all earlier gates passed): `git checkout main && git merge --no-ff phase-5 && git push origin main`, then back to `phase-5`.
-2. **Phase 6 (Bitrefill breadth + Noir bonus)**, only when the user asks: `git checkout phase-5 && git checkout -b phase-6`. No purchase needed (`docs/BITREFILL_CREDITS.md`).
-3. **User tasks, any time** (browser; the explorer returns 403 to scripts): `evidence/4-explorer.png` ← https://testnet.zcashexplorer.app/transactions/699da94e77a47b53a2ef29a8f985926778fe64b9fd2568d79c8145da3d358d8f (submission txid); `evidence/2-explorer.png` ← https://testnet.zcashexplorer.app/transactions/ed33c8ad78d597432f68e7d05d0b2e5ebebb505d2c12842f07a5fd2368fe17bb; `evidence/4-bitrefill-order.png` ← log in at https://www.bitrefill.com/account/ and screenshot order `ccdd51a2…38f0` (delivered) with the phone number masked; `evidence/1-cli-verify.txt` (`npx -y @bitrefill/cli login --email …`, `verify`, then `npx -y @bitrefill/cli --json get-invoice-by-id --invoice_id ccdd51a2-1d65-46ed-811b-81cb478638f0 > evidence/1-cli-verify.txt`, also read-only).
-4. **Stadium submission txid**: use `699da94e77a47b53a2ef29a8f985926778fe64b9fd2568d79c8145da3d358d8f` (Ironwood output to the agent UA, linked to a real invoice).
+1. **Phase 6 (Bitrefill breadth + Noir bonus)**, only when the user asks, on `main`. No purchase needed (`docs/BITREFILL_CREDITS.md`).
+2. **User tasks, any time** (browser; the explorer returns 403 to scripts): `evidence/4-explorer.png` ← https://testnet.zcashexplorer.app/transactions/699da94e77a47b53a2ef29a8f985926778fe64b9fd2568d79c8145da3d358d8f (submission txid); `evidence/2-explorer.png` ← https://testnet.zcashexplorer.app/transactions/ed33c8ad78d597432f68e7d05d0b2e5ebebb505d2c12842f07a5fd2368fe17bb; `evidence/4-bitrefill-order.png` ← log in at https://www.bitrefill.com/account/ and screenshot order `ccdd51a2…38f0` (delivered) with the phone number masked; `evidence/1-cli-verify.txt` (`npx -y @bitrefill/cli login --email …`, `verify`, then `npx -y @bitrefill/cli --json get-invoice-by-id --invoice_id ccdd51a2-1d65-46ed-811b-81cb478638f0 > evidence/1-cli-verify.txt`, also read-only).
+3. **Stadium submission txid**: use `699da94e77a47b53a2ef29a8f985926778fe64b9fd2568d79c8145da3d358d8f` (Ironwood output to the agent UA, linked to a real invoice).
 
 ## Working rules (from the user)
 
-- **One branch per phase, stacked**: cut each new phase branch from the previous phase branch, never from `main`; merge into `main` in order, each only after its gate and all earlier gates pass with evidence (ADR 013). When an earlier branch gets new commits, merge it forward into each later branch (conflicts land in the shared logs; keep both sides).
-- **Keep `docs/BITREFILL_CREDITS.md` current** for every phase: whether credits are needed, plus the funded gate steps. Commit small and often on the phase branch, and **push it yourself** after committing. No force-pushes; `main` is pushed only by an in-order gated merge.
+- **Work directly on `main`** (ADR 019): no new phase branches. Commit small and often and **push `main` yourself** after committing. No force-pushes.
+- **Keep `docs/BITREFILL_CREDITS.md` current** for every phase: whether credits are needed, plus the funded gate steps. A phase that needs credits is not [VERIFIED] until its one funded step has run with evidence.
 - **Stop at each phase boundary**: finish the phase, update logs and this file, then wait for the user.
 - **Evidence or it didn't happen**: a DEV_LOG line needs an `evidence/` file; `docs/EVIDENCE.md` is the ledger. No mocks presented as results.
 - **Never print or commit** the API key, `INTENT_SECRET`, the full phone number (mask to last 2 digits), redemption codes, or the `#…` access fragments of Bitrefill links. `.env`, `wallets/` and `state/` are gitignored. Scan the staged diff for the key, the secret and the phone before every commit.

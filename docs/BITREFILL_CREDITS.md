@@ -2,9 +2,9 @@
 
 We build phase by phase without waiting for Bitrefill credits. This file is the single place that says, for every phase in `docs/PLAN.md` §6, **whether the gate needs a funded Bitrefill balance** and, if it does, **the exact steps to pass that gate once funding arrives**.
 
-Rule (also in `CLAUDE.md`): whenever a phase is built or its gate commands change, update its section here in the same commit. A phase that needs credits stays unmerged until its funded steps below have been run and their evidence exists.
+Rule (also in `CLAUDE.md`): whenever a phase is built or its gate commands change, update its section here in the same commit. A phase that needs credits is not marked [VERIFIED] until its funded steps below have been run and their evidence exists.
 
-Branches stack (ADR 013): each phase branch is cut from the previous one (`main` → `phase-1` → `phase-2` → …), and they merge into `main` in order. So an unfunded phase holds back the `main` merge of every later phase, but not their building or their own gates. Run each funded step on **its own phase branch**, then merge that branch forward into every later phase branch, in order.
+Branches: Phases 1–5 were built on stacked `phase-N` branches (ADR 013) and are all merged into `main`. From Phase 6 on, work happens directly on `main` (ADR 019), so funded steps run on `main` too. The `git checkout phase-N` lines in the sections below are history: they show where each step ran.
 
 Status key: **[PLANNED]** = commands not built yet, **[BUILT]** = commands exist but haven't been run funded, **[VERIFIED]** = gate passed, evidence linked.
 
@@ -19,11 +19,11 @@ Status key: **[PLANNED]** = commands not built yet, **[BUILT]** = commands exist
 | 2 Zcash rail | `phase-2` (on `phase-1`) | No (testnet TAZ only) | 0 | [VERIFIED] (explorer PNG pending) |
 | 3 Policy engine | `phase-3` (on `phase-2`) | No (offline) | 0 | [VERIFIED] |
 | 4 Connected agent | `phase-4` (on `phase-3`) | **Yes** (paired purchase only) | 1 (spent) | [VERIFIED]: invoice `ccdd51a2…38f0` complete, linked to txid `699da94e…8d8f` |
-| 5 Easy (setup/doctor/demo) | `phase-5` (on `phase-4`) | No (`DRY_RUN=1`; `doctor` reads the balance) | 0 | [VERIFIED]: fresh clone → detected memo in 10 min 9 s, nothing bought |
-| 6 Bitrefill breadth + Noir bonus | not created | No | 0 | [PLANNED] |
-| 7 Continuing + Needed | not created | No | 0 | [PLANNED] |
-| 8 Docs, video, submission | not created | **Yes** (video purchase) | 1 | [PLANNED] |
-| 9 Optional NL memo | not created | No (needs a Claude API key instead) | 0 | [PLANNED] |
+| 5 Easy (setup/doctor/demo) | `phase-5`, merged | No (`DRY_RUN=1`; `doctor` reads the balance) | 0 | [VERIFIED]: fresh clone → detected memo in 10 min 9 s, nothing bought |
+| 6 Bitrefill breadth + Noir bonus | `main` | No | 0 | [PLANNED] |
+| 7 Continuing + Needed | `main` | No | 0 | [PLANNED] |
+| 8 Docs, video, submission | `main` | **Yes** (video purchase) | 1 | [PLANNED] |
+| 9 Optional NL memo | `main` | No (needs a Claude API key instead) | 0 | [PLANNED] |
 | Reserve + live stage demo | — | **Yes** | 2 | — |
 
 Total: 5 real purchases, matching the 5 phone top-ups per account per day limit (ADR 011). Code defaults are `MAX_PURCHASES_PER_DAY=3` and `DAILY_CAP_INR=50`; raise them to 5 and 60 only on demo day.
@@ -110,7 +110,7 @@ LIVE=1 npm run test:e2e:paired             # dry-run preflight (buys nothing) �
 - Cross-verify the invoice id printed in `evidence/4-e2e.txt` with `npx -y @bitrefill/cli --json get-invoice-by-id --invoice_id <id>` if you want a second source; it is read-only.
 - Done after the run: Phase 4 rows [VERIFIED] in `docs/EVIDENCE.md`, `LOGS/DEV_LOG.md`, `docs/PLAN.md` §6 and this table updated, `phase-4` merged into `main`.
 
-### Phase 5: no credits needed [VERIFIED on `phase-5`]
+### Phase 5: no credits needed [VERIFIED on `phase-5`, merged into `main`]
 Gate: README timed from a fresh clone to the first detected memo (`evidence/5-fresh-clone-timing.txt`). **No funded step and no purchase**: the gate ran with `DRY_RUN=1`, the default in `.env.example`, so the agent runs search, details and the balance check (all read-only) and stops before `buy-products` (ADR 018). Bitrefill calls in this phase: `tools/list` and `get-product-details` (doctor), `search-products` and `get-product-details` (agent). Purchases used after this phase: still **2 of 5**.
 
 To re-check without spending, on any machine:
