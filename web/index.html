@@ -3,57 +3,182 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; connect-src 'self'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; connect-src 'self'; img-src 'self' data:">
+  <meta name="color-scheme" content="dark light">
   <title>PocketPilot · Noir Intent Composer (testnet)</title>
   <style>
-    body { font: 15px/1.5 system-ui, sans-serif; max-width: 44rem; margin: 2rem auto; padding: 0 1rem; color: #1a1a1a; }
-    h1 { font-size: 1.4rem; margin-bottom: .2rem; }
-    .sub { color: #555; margin-top: 0; }
-    fieldset { border: 1px solid #ddd; border-radius: 8px; margin: 1rem 0; padding: .8rem 1rem 1rem; }
-    legend { font-weight: 600; padding: 0 .3rem; }
-    label { display: block; margin: .6rem 0 .2rem; font-weight: 500; }
-    input, select { width: 100%; box-sizing: border-box; padding: .45rem; font: inherit; border: 1px solid #bbb; border-radius: 6px; }
-    button { margin-top: .8rem; padding: .5rem 1rem; font: inherit; border: 0; border-radius: 6px; background: #1f4fd1; color: #fff; cursor: pointer; }
-    button:disabled { background: #9aa8cf; cursor: not-allowed; }
-    code, pre { font-family: ui-monospace, monospace; font-size: .85rem; }
-    pre { background: #f4f4f4; padding: .6rem; border-radius: 6px; white-space: pre-wrap; word-break: break-all; }
-    .hint { color: #666; font-size: .85rem; margin: .2rem 0 0; }
-    .ok { color: #11692b; } .err { color: #a11; }
+    :root {
+      --bg: #0b0f1a;
+      --bg-elev: #121a2b;
+      --bg-card: #151f33;
+      --line: #223049;
+      --text: #e8edf7;
+      --muted: #94a3bd;
+      --gold: #f4b728;        /* Zcash */
+      --gold-ink: #1a1200;
+      --coral: #ff5c3d;       /* Bitrefill */
+      --mint: #3ddc97;
+      --ring: rgba(244, 183, 40, .35);
+      --radius: 14px;
+    }
+    @media (prefers-color-scheme: light) {
+      :root {
+        --bg: #f6f7fb; --bg-elev: #ffffff; --bg-card: #ffffff; --line: #dfe4ee;
+        --text: #0f172a; --muted: #5b6b85; --ring: rgba(244, 183, 40, .45);
+      }
+    }
+    * { box-sizing: border-box; }
+    html { background: var(--bg); }
+    body {
+      margin: 0; color: var(--text);
+      font: 15px/1.55 ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Inter, sans-serif;
+      background:
+        radial-gradient(60rem 30rem at 10% -10%, rgba(244,183,40,.16), transparent 60%),
+        radial-gradient(50rem 26rem at 110% 0%, rgba(255,92,61,.14), transparent 60%),
+        var(--bg);
+      min-height: 100vh;
+    }
+    .wrap { max-width: 46rem; margin: 0 auto; padding: 2.2rem 1.2rem 3rem; }
+
+    header { display: flex; align-items: center; gap: .9rem; margin-bottom: 1.4rem; }
+    .mark {
+      width: 44px; height: 44px; border-radius: 12px; flex: 0 0 auto;
+      background: linear-gradient(135deg, var(--gold), #ffd36b);
+      display: grid; place-items: center; box-shadow: 0 8px 24px rgba(244,183,40,.25);
+    }
+    .mark svg { width: 26px; height: 26px; }
+    .brand { line-height: 1.15; }
+    .brand b { font-size: 1.25rem; letter-spacing: .01em; }
+    .brand small { display: block; color: var(--muted); font-size: .82rem; margin-top: .15rem; }
+    .net {
+      margin-left: auto; font-size: .74rem; font-weight: 600; letter-spacing: .08em; text-transform: uppercase;
+      color: var(--gold); border: 1px solid var(--gold); border-radius: 999px; padding: .25rem .6rem; white-space: nowrap;
+    }
+
+    .rail {
+      display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: .6rem;
+      background: var(--bg-elev); border: 1px solid var(--line); border-radius: var(--radius);
+      padding: .8rem 1rem; margin-bottom: 1.4rem; font-size: .88rem;
+    }
+    .rail .node { display: flex; align-items: center; gap: .55rem; }
+    .rail .dot { width: 10px; height: 10px; border-radius: 50%; flex: 0 0 auto; }
+    .rail .zc { background: var(--gold); box-shadow: 0 0 0 4px rgba(244,183,40,.18); }
+    .rail .br { background: var(--coral); box-shadow: 0 0 0 4px rgba(255,92,61,.18); }
+    .rail .arrow { color: var(--muted); font-size: 1.1rem; }
+    .rail .node span { color: var(--muted); display: block; font-size: .78rem; }
+
+    .step {
+      background: var(--bg-card); border: 1px solid var(--line); border-radius: var(--radius);
+      padding: 1.1rem 1.25rem 1.25rem; margin: 0 0 1rem;
+    }
+    .step h2 { display: flex; align-items: center; gap: .7rem; font-size: 1rem; margin: 0 0 .7rem; }
+    .step h2 .n {
+      width: 26px; height: 26px; border-radius: 50%; display: grid; place-items: center;
+      background: var(--gold); color: var(--gold-ink); font-size: .82rem; font-weight: 700;
+    }
+    label { display: block; margin: .8rem 0 .3rem; font-weight: 600; font-size: .9rem; }
+    input, select {
+      width: 100%; padding: .6rem .7rem; font: inherit; color: var(--text);
+      background: var(--bg-elev); border: 1px solid var(--line); border-radius: 10px; outline: none;
+      transition: border-color .15s, box-shadow .15s;
+    }
+    input:focus, select:focus { border-color: var(--gold); box-shadow: 0 0 0 4px var(--ring); }
+    input::placeholder { color: var(--muted); opacity: .8; }
+    #agent { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: .85rem; }
+
+    button {
+      margin-top: .9rem; padding: .62rem 1.1rem; font: inherit; font-weight: 600; border: 0; border-radius: 10px;
+      background: var(--gold); color: var(--gold-ink); cursor: pointer;
+      box-shadow: 0 6px 18px rgba(244,183,40,.22); transition: transform .08s, filter .15s, box-shadow .15s;
+    }
+    button:hover:not(:disabled) { filter: brightness(1.06); }
+    button:active:not(:disabled) { transform: translateY(1px); }
+    button:disabled { background: var(--line); color: var(--muted); cursor: not-allowed; box-shadow: none; }
+    #send { background: var(--coral); color: #fff; box-shadow: 0 6px 18px rgba(255,92,61,.25); }
+    #send:disabled { background: var(--line); color: var(--muted); box-shadow: none; }
+
+    code, pre { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: .84rem; }
+    pre {
+      background: var(--bg-elev); border: 1px solid var(--line); border-left: 3px solid var(--gold);
+      padding: .7rem .8rem; border-radius: 10px; white-space: pre-wrap; word-break: break-all; margin: .9rem 0 0;
+    }
+    .hint { color: var(--muted); font-size: .84rem; margin: .3rem 0 0; }
+    .status { margin: 0; padding: .55rem .75rem; border-radius: 10px; background: var(--bg-elev); border: 1px solid var(--line); font-size: .92rem; }
+    .ok { color: var(--mint); border-color: rgba(61,220,151,.4); }
+    .err { color: #ff8a73; border-color: rgba(255,92,61,.45); }
+    #result { margin-top: .8rem; }
+    #result:empty { display: none; }
+    #result a { color: var(--gold); font-weight: 600; }
+    #result code { word-break: break-all; }
+
+    .note {
+      display: flex; gap: .7rem; align-items: flex-start; font-size: .84rem; color: var(--muted);
+      border: 1px dashed var(--line); border-radius: var(--radius); padding: .8rem 1rem; margin-top: 1.2rem;
+    }
+    .note strong { color: var(--text); }
+    footer { color: var(--muted); font-size: .78rem; margin-top: 1.6rem; text-align: center; }
+    footer a { color: var(--muted); }
   </style>
 </head>
 <body>
-  <h1>Noir Intent Composer</h1>
-  <p class="sub">Signs a PocketPilot PP1 intent in your browser and sends it from Noir Wallet as an encrypted memo to the agent, on the Zcash <strong>testnet</strong>.</p>
+  <div class="wrap">
+    <header>
+      <div class="mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#1a1200" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 3l8 4.5v9L12 21l-8-4.5v-9L12 3z"/>
+          <path d="M9 9h6l-6 6h6"/>
+        </svg>
+      </div>
+      <div class="brand">
+        <b>PocketPilot</b>
+        <small>Noir Intent Composer · a shielded memo is the command</small>
+      </div>
+      <span class="net">Zcash testnet</span>
+    </header>
 
-  <fieldset>
-    <legend>1 · Wallet</legend>
-    <p id="wallet-status">Looking for Noir Wallet…</p>
-    <button id="connect" disabled>Connect Noir Wallet</button>
-  </fieldset>
+    <div class="rail" aria-label="How it works">
+      <div class="node"><i class="dot zc"></i><div>Zcash NU7 testnet<span>private, signed command rail</span></div></div>
+      <div class="arrow">→</div>
+      <div class="node"><i class="dot br"></i><div>Bitrefill hosted MCP<span>fulfilment rail, paid from balance</span></div></div>
+    </div>
 
-  <fieldset>
-    <legend>2 · Intent</legend>
-    <label for="agent">Agent address</label>
-    <input id="agent" autocomplete="off" spellcheck="false" placeholder="utest1…">
-    <p class="hint">From <code>AGENT_UA</code> in <code>.env</code>, filled in by the local server.</p>
-    <label for="pv">Package (₹)</label>
-    <select id="pv"></select>
-    <label for="alias">Recipient alias</label>
-    <input id="alias" value="family_1" autocomplete="off" spellcheck="false">
-    <p class="hint">An alias, never a phone number. The agent resolves it locally.</p>
-    <label for="secret">Intent secret</label>
-    <input id="secret" type="password" autocomplete="off" placeholder="INTENT_SECRET from .env">
-    <p class="hint">Used once to compute the auth tag in this tab, then cleared. Never stored or sent anywhere.</p>
-    <button id="compose" disabled>Compose memo</button>
-    <pre id="memo" hidden></pre>
-  </fieldset>
+    <section class="step">
+      <h2><span class="n">1</span>Wallet</h2>
+      <p id="wallet-status" class="status">Looking for Noir Wallet…</p>
+      <button id="connect" disabled>Connect Noir Wallet</button>
+    </section>
 
-  <fieldset>
-    <legend>3 · Send</legend>
-    <p class="hint" id="amount-hint"></p>
-    <button id="send" disabled>Send with Noir Wallet</button>
-    <p id="result"></p>
-  </fieldset>
+    <section class="step">
+      <h2><span class="n">2</span>Intent</h2>
+      <label for="agent">Agent address</label>
+      <input id="agent" autocomplete="off" spellcheck="false" placeholder="utest1…">
+      <p class="hint">From <code>AGENT_UA</code> in <code>.env</code>, filled in by the local server.</p>
+      <label for="pv">Package (₹)</label>
+      <select id="pv"></select>
+      <label for="alias">Recipient alias</label>
+      <input id="alias" value="family_1" autocomplete="off" spellcheck="false">
+      <p class="hint">An alias, never a phone number. The agent resolves it locally.</p>
+      <label for="secret">Intent secret</label>
+      <input id="secret" type="password" autocomplete="off" placeholder="INTENT_SECRET from .env">
+      <p class="hint">Used once to compute the auth tag in this tab, then cleared. Never stored or sent anywhere.</p>
+      <button id="compose" disabled>Compose memo</button>
+      <pre id="memo" hidden></pre>
+    </section>
+
+    <section class="step">
+      <h2><span class="n">3</span>Send</h2>
+      <p class="hint" id="amount-hint"></p>
+      <button id="send" disabled>Send with Noir Wallet</button>
+      <p id="result" class="status"></p>
+    </section>
+
+    <div class="note">
+      <span aria-hidden="true">⚠</span>
+      <div><strong>A valid memo is a real instruction.</strong> If the agent is running without <code>DRY_RUN=1</code>, an allowed memo buys a real top-up from the Bitrefill balance. The guardrails (caps, replay, HMAC) run in code on the agent, not in this page.</div>
+    </div>
+
+    <footer>Nothing leaves this page except the shielded transaction you approve in Noir Wallet. · <a href="https://github.com/sankalp771/zc_trial" rel="noopener">source</a></footer>
+  </div>
 
   <script type="module" src="bundle.js"></script>
 </body>
