@@ -1,6 +1,6 @@
 # Tech Stack
 
-Status: rows are [PLANNED] until their code exists and is verified. Built so far (see `docs/EVIDENCE.md`): hosted MCP client + fulfil (Phase 1, unfunded), zcash-devtool wrapper + PP1 memo + HMAC tag (Phase 2, verified on testnet), guardrails + JSON ledger (Phase 3, verified offline).
+Status: rows are [PLANNED] until their code exists and is verified. Built so far (see `docs/EVIDENCE.md`): hosted MCP client + fulfil (Phase 1, verified with a real delivered top-up), zcash-devtool wrapper + PP1 memo + HMAC tag (Phase 2, verified on testnet), guardrails + JSON ledger (Phase 3, verified offline), connected agent + receipt (Phase 4, rejections proven on-chain; paired purchase per `docs/BITREFILL_CREDITS.md`).
 
 ## Runtime
 

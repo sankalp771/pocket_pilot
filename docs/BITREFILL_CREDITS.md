@@ -15,7 +15,7 @@ Status key: **[PLANNED]** = commands not built yet, **[BUILT]** = commands exist
 | Phase | Branch | Needs Bitrefill credits for its gate? | Purchases (of 5/day) | Gate status |
 |---|---|---|---|---|
 | 0 External dependencies | `main` | No (balance check is read-only) | 0 | [VERIFIED] |
-| 1 Bitrefill rail | `phase-1` | **Yes** | 1 | [BUILT], waiting on funding |
+| 1 Bitrefill rail | `phase-1`, merged | **Yes** | 1 (spent) | [VERIFIED]: invoice `c9e16be2…1a28` complete |
 | 2 Zcash rail | `phase-2` (on `phase-1`) | No (testnet TAZ only) | 0 | [VERIFIED] (explorer PNG pending) |
 | 3 Policy engine | `phase-3` (on `phase-2`) | No (offline) | 0 | [VERIFIED] |
 | 4 Connected agent | `phase-4` (on `phase-3`) | **Yes** (paired purchase only) | 1 | [BUILT]; rejections + restart [VERIFIED] unfunded |
@@ -57,8 +57,10 @@ Pass: at least one sub-account is worth ≥ ₹11 (× the purchases you're about
 ### Phase 0: no credits needed [VERIFIED]
 The gate only lists tools and reads product details. Re-run the balance check above after funding so `evidence/0-bitrefill-balance.txt` shows the funded state.
 
-### Phase 1: needs credits, purchase 1 of 5 [BUILT on `phase-1`]
-Gate: a real invoice id with `status: complete`.
+### Phase 1: needs credits, purchase 1 of 5 [VERIFIED on `phase-1`, merged into `main`]
+Gate: a real invoice id with `invoice_status: complete`.
+
+**Done 2026-11-04**: the steps below were run once with the funded account. Invoice `c9e16be2-a031-46d6-80da-016427581a28`, paid USD 0.11 from the USD balance, order `delivered` in 19 s (`evidence/1-invoice-error.txt` has the `buy-products` reply, `evidence/1-invoice.txt` the read-back). The live run reported `NO_INVOICE_ID` because the reply shape differed from the docs; it was **not** re-run, the parser was fixed, and `node tests/live/test1_bitrefill.mjs --verify-invoice <id>` (read-only) produced the evidence. `evidence/1-cli-verify.txt` is still open: the CLI logs in by e-mail code, so the user runs it. Don't run the `LIVE=1` step again; it refuses while `evidence/1-invoice.txt` exists.
 
 ```bash
 git checkout phase-1
