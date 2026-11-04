@@ -13,6 +13,7 @@ Fill every `<…>` only from a file in `evidence/`. Do not submit with placehold
 
 ## Privacy track
 - **Txid (64 hex, Ironwood output):** `699da94e77a47b53a2ef29a8f985926778fe64b9fd2568d79c8145da3d358d8f` (from `evidence/4-e2e.txt`; the memo that triggered the purchase below) — explorer https://testnet.zcashexplorer.app/transactions/699da94e77a47b53a2ef29a8f985926778fe64b9fd2568d79c8145da3d358d8f
+- **Viewing key (optional):** the agent wallet UFVK from `evidence/8-viewing-key.txt` (view-only; shows every memo the agent received, including the rejected ones). **Wallet birth height:** `4578224`.
 - **Privacy note:** paste `docs/PRIVACY_NOTE.md` (≤3000 chars).
 - **30-day milestone (one sentence):** Move the agent to a view-only wallet that syncs over Tor, make the Noir Wallet composer the default sender, and publish the PP1 memo-intent spec, with our zcash-devtool memo docs merged upstream.
 - **Supporting links:** https://github.com/sankalp771/zc_trial/blob/main/docs/ROADMAP.md, https://github.com/zcash/zcash-devtool/pull/271 (upstream docs PR, `evidence/7-pr-url.txt`), https://github.com/bitrefill/agents/issues/18 (issue, `evidence/7-issue-url.txt`), `docs/VALIDATION.md` (only once it has real rows)

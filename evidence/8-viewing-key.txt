@@ -1,0 +1,5 @@
+Stadium optional fields: viewing key + birth height of the agent wallet (the wallet that received every PP1 memo).
+Captured: 2026-11-04 with `scripts/zdt.sh wallet -w /wallets/agent list-accounts` (UFVK cannot spend; UIVK and mnemonic not recorded here).
+
+UFVK: uviewtest1adnh3y6zx533vuphymdngzeee3pjtg6k4mrpwpmhwdztfmz3c43hcqwvt8t4fem067ctdjlmwwz82zv99dxwkkuuht8mxsr753lpqy6k29jqcejr7hmsnhpypc0gnuhrlvpj4y9226rcnshxcvttef49els86kk0cv5l4ktvut3spw3gelefm4eng2svfdvrnzs4wh6w6yejcttg2q7y454c9zxwwl8usd7ywl2yfdqxnrg2nnulycmeste94av4krhhv60sr25a5tsaeua67lmhepucg0lcknqtn9uum4cgve6q7f7mr045klrsc9x3xxt0g4qgecjrve8vmy77z8xjtzwhswel0p2e7shpa24d9g849s3eyqllncaqn0hxzgnkv2r4kf7wg37s0tx3xcmjn663wkjuuggx3sa4zy8t09slgph6e5z29lvy434plst39c9nfrjy5y0vd9gnf8lknqyk8aker6uw222x72ydgazfav3gpsdc
+Birth height: 4578224 (wallet birthday; first payment to it was mined at 4581198, txid 18153491…e808)
