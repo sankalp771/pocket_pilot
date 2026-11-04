@@ -1,0 +1,9 @@
+Phase 1 — Bitrefill rail DRY RUN (nothing bought)
+Captured: 2026-11-04T06:21:09.098Z
+Product: airtel / package_value "10" / recipient **********77 / per-purchase max ₹50
+
+Steps:
+  search-products: "Airtel" in IN
+  get-product-details: airtel-india
+
+Stopped: INSUFFICIENT_BALANCE: No Bitrefill balance covers ₹10.66 (have: BTC ≈ ₹0.00, EUR ≈ ₹0.00, USD ≈ ₹0.00). Fund the account first.

@@ -1,0 +1,27 @@
+Phase 1 — offline unit tests (npm test). Fixtures are real Phase 0 responses; fakes replace only the network. Not purchase evidence.
+Captured: 2026-11-04T06:21:41Z
+
+ok 1 - toRefillInput strips + and separators, rejects junk
+ok 2 - maskPhone keeps only the last 2 digits
+ok 3 - redact drops redemption data and tokens, masks the phone everywhere
+ok 4 - findProduct finds airtel-india in the real search response
+ok 5 - pickPackage matches package_value exactly and reads the INR price
+ok 6 - pickBalance refuses a zero balance and picks a covering sub-account
+ok 7 - unfunded account: stops before buy-products
+ok 8 - price over the per-purchase max: stops before buy-products
+ok 9 - dry run validates everything but never calls buy-products
+ok 10 - happy path: exact buy-products args, polls to complete, strips codes
+ok 11 - failed invoice status surfaces as INVOICE_FAILED
+ok 12 - poll timeout after 60s reports the invoice id and never buys twice
+ok 13 - missing invoice_id in buy-products response is an error
+ok 14 - unknown product is refused before any call
+ok 15 - decodeToolText handles JSON, TOON and plain text
+ok 16 - isRetryable: 429/5xx/timeouts/network yes; 4xx and tool errors no
+ok 17 - read-only tool retries on 503 then succeeds; passes the 15s timeout
+ok 18 - read-only tool gives up after the retry budget
+ok 19 - buy-products is never retried, even on a retryable error
+ok 20 - isError results become McpToolError and are not retried
+ok 21 - the API key is scrubbed from error messages
+# tests 21
+# pass 21
+# fail 0
