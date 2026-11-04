@@ -1,0 +1,5 @@
+# Phase 7: upstream PR to zcash/zcash-devtool (opened by the agent with the user's go-ahead)
+# Command: gh pr create --repo zcash/zcash-devtool --head sankalp771:walkthrough-memos --body-file <docs/upstream/zcash-devtool-pr.md body>
+# Read back: gh pr view 271 --repo zcash/zcash-devtool
+{"additions":67,"author":"sankalp771","commits":["8ccab61 walkthrough: send a memo, then read it with enhance and list-tx"],"createdAt":"2026-11-04T10:59:31Z","deletions":0,"files":["doc/walkthrough.md"],"head":"sankalp771:walkthrough-memos","number":271,"state":"OPEN","title":"walkthrough: send a memo, then read it with enhance and list-tx","url":"https://github.com/zcash/zcash-devtool/pull/271"}
+# Checked on testnet: evidence/7-walkthrough-run.txt

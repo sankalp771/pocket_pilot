@@ -10,7 +10,7 @@ Read in this order: this file → `CLAUDE.md` (session rules, including the no-r
 |---|---|---|
 | 0–5 | [VERIFIED] | Passed. Works: memo txid `699da94e…8d8f` → invoice `ccdd51a2…38f0` `complete` (`evidence/4-e2e.txt`). Easy: fresh clone → first memo in 10 min 9 s (`evidence/5-fresh-clone-timing.txt`). User items still open: `evidence/2-explorer.png`, `4-explorer.png`, `4-bitrefill-order.png`, `1-cli-verify.txt` |
 | 6 Bitrefill breadth + Noir | [BUILT] | Skill, REST fallback, composer done. **Open: the real Noir send** (user, browser) → `evidence/6-noir-txid.txt` + `6-noir.png`; bonus not claimed until then |
-| 7 Continuing + Needed | [BUILT] | Walkthrough PR for `zcash/zcash-devtool` written and run on testnet (`evidence/7-walkthrough-run.txt`); issue for `bitrefill/agents` drafted; 30-day milestone in `docs/ROADMAP.md`. **Open: publishing (user login + go-ahead) and validation conversations (user)** |
+| 7 Continuing + Needed | [BUILT] | Published and open: PR https://github.com/zcash/zcash-devtool/pull/271, issue https://github.com/bitrefill/agents/issues/18 (`evidence/7-pr-url.txt`, `7-issue-url.txt`); 30-day milestone `docs/ROADMAP.md`. **Open: validation conversations (user)** |
 | 8 Docs, privacy note, video, submission | [PLANNED] | Video = purchase 3 of 5 |
 | 9 Optional NL memo | [PLANNED] | Only after Phase 8 is submitted |
 
@@ -20,9 +20,7 @@ User wallet: ≈ 0.0986 TAZ after 7 sends (each 10,000 + 10,000 fee zats).
 
 ## Next actions
 
-1. **Finish Phase 7 (user):**
-   - `gh auth login` (the stored token is invalid), then say go: the agent opens the zcash-devtool PR from `D:\tmp\zcash-devtool-upstream` branch `walkthrough-memos` (commit `8ccab61`) and files the bitrefill/agents issue, then writes `evidence/7-pr-url.txt` / `7-issue-url.txt` and flips the rows. Commands and texts: `docs/UPSTREAM.md`, `docs/upstream/`. If `D:\tmp` is cleaned, re-create the branch with `git am docs/upstream/zcash-devtool-walkthrough-memos.patch` on a fresh clone.
-   - 3+ conversations (Zcash mentor, Bitrefill mentor, an attendee who tops up family phones) → rows in `docs/VALIDATION.md` (questions are there). Only real words.
+1. **Finish Phase 7 (user):** 3+ conversations (Zcash mentor, Bitrefill mentor, an attendee who tops up family phones) → rows in `docs/VALIDATION.md` (questions are there). Only real words. Also watch PR #271 and issue #18 for review comments (`gh pr view 271 --repo zcash/zcash-devtool --comments`); changes go on `sankalp771/zcash-devtool` branch `walkthrough-memos` (`docs/UPSTREAM.md`).
 2. **Phase 6 Noir send** (user, browser, no purchase): steps in `docs/BITREFILL_CREDITS.md` Phase 6. Run the agent with `DRY_RUN=1`.
 3. **Phase 8**, only when the user asks.
 4. Stadium submission txid: `699da94e77a47b53a2ef29a8f985926778fe64b9fd2568d79c8145da3d358d8f`.
@@ -56,9 +54,8 @@ User wallet: ≈ 0.0986 TAZ after 7 sends (each 10,000 + 10,000 fee zats).
 - `.env`: Bitrefill key, `DEMO_PHONE_E164` (ends in 77), `AGENT_UA`, `INTENT_SECRET`.
 - `wallets/user`, `wallets/agent`; `wallets/walkthrough` (Phase 7 throwaway, holds 10,000 zats, safe to delete).
 - `state/ledger.json`: `watchFromHeight` 4581317, 4 decisions, 1 complete purchase. **Keep it.**
-- `D:\tmp\zcash-devtool-upstream` (Phase 7 PR branch), `D:\tmp\pp-judge` (Phase 5 fresh clone, safe to delete).
+- `D:\tmp\zcash-devtool-upstream` (Phase 7 PR branch; remote `fork` = `sankalp771/zcash-devtool`), `D:\tmp\pp-judge` (Phase 5 fresh clone, safe to delete).
 
 ## Open decisions for the user
 
 - Commit `9f621ac` (planning scaffold, dated 2026-11-03 15:31 IST, before the Nov 4 11:00 IST start): ask an organizer, or rebuild history in a fresh repo. The agent won't alter commit timestamps.
-- Go-ahead to publish the Phase 7 PR and issue under your GitHub account.

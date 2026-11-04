@@ -1,0 +1,5 @@
+# Phase 7: issue on bitrefill/agents from the Phase 1 buy-products envelope friction (filed with the user's go-ahead)
+# Command: gh issue create --repo bitrefill/agents --body-file <docs/upstream/bitrefill-agents-issue.md body>
+# Read back: gh issue view 18 --repo bitrefill/agents
+{"author":"sankalp771","createdAt":"2026-11-04T10:59:36Z","number":18,"state":"OPEN","title":"MCP `buy-products` replies inside `{ response, agent_instructions }`, unlike the read tools; mcp.md doesn't say so","url":"https://github.com/bitrefill/agents/issues/18"}
+# Source evidence: evidence/1-invoice-error.txt, tests/fixtures/buy-products.json. Related open PR: bitrefill/agents#14 (does not cover this).

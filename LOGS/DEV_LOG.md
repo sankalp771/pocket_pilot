@@ -37,6 +37,7 @@ Rules: no schedule, no estimates, no "in progress". A line is added only when th
 - [x] Phase 6: Noir composer built (`web/`, `npm run web`), PP1 rules moved to `src/intent/pp1.js` for the browser, WebCrypto tag equal to the Node tag; `npm test` 127 pass — evidence/6-unit-tests.txt; page runs in headless Edge without the extension — evidence/6-composer-no-wallet.png
 - [x] Phase 7: zcash-devtool walkthrough gap confirmed on upstream `main` (`0b3436bb`: no `send --memo`, no `list-tx`/`enhance`); new "Sending and Reading Memos" section written and every block run on testnet (send txid 6db4cbf8…5358 to a throwaway wallet, not the agent) — evidence/7-walkthrough-run.txt, docs/upstream/zcash-devtool-walkthrough-memos.patch
 - [x] Phase 7: bitrefill/agents issue drafted from the Phase 1 `buy-products` envelope friction; checked against open PR #14, which already fixes our `/mcp/<key>`, 12-tool and `invoice_status` items, so those are not re-filed — docs/upstream/bitrefill-agents-issue.md, docs/UPSTREAM.md
+- [x] Phase 7: published with the user's go-ahead: zcash/zcash-devtool PR #271 (walkthrough memos) and bitrefill/agents issue #18 (`buy-products` envelope), both open — evidence/7-pr-url.txt, evidence/7-issue-url.txt
 - [x] Phase 7: 30-day milestone (view-only UFVK agent, Tor sync, Noir as default sender, PP1 spec, upstream landed) with a "done when" per item — docs/ROADMAP.md
 
 ## Not done (everything else)
