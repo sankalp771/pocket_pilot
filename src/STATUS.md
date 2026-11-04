@@ -1,6 +1,6 @@
 # src/ status
 
-Branches stack: `phase-4` is built on `phase-3`, which is built on `phase-2`, which is built on `phase-1`, which is built on `main`.
+Branches stack: `phase-5` is built on `phase-4`, which is built on `phase-3`, which is built on `phase-2`, which is built on `phase-1`, which is built on `main`.
 
 ## Built (Phase 1, branch `phase-1`)
 - `config.js`: loads `.env`, fail-fast accessors. No mock fallbacks.
@@ -28,6 +28,12 @@ Branches stack: `phase-4` is built on `phase-3`, which is built on `phase-2`, wh
 - `policy/ledger.js` gained `watchFromHeight`; `zcash/devtool.js` gained `chainTipHeight`; `bitrefill/fulfil.js` attaches the quoted price to errors after `buy-products` may have been sent.
 - Live test: `tests/live/test3_e2e.mjs` (`test:e2e:rejections` for the no-purchase part, `test:e2e:paired` for the purchase, `test:e2e` for both). Both halves ran and passed (`evidence/4-rejections.txt`, `evidence/4-e2e.txt`).
 - Removed in Phase 4: the old CommonJS `agent.js` and `tests/test3_connected_loop.js` (both mock-only, both broken under `"type":"module"`).
+
+## Built (Phase 5, branch `phase-5`)
+- `agent/narrate.js`: plain-language lines for `npm run demo` (`cli/agent.js --demo`): mode, caps, today's usage, masked alias, one line per outcome.
+- `agent/handleIntent.js`: `dryRun` (`DRY_RUN=1`, default in `.env.example`): every step except `buy-products`; outcome `dry_run`, settled `not_bought` (ADR 018). `config.js`: `dryRunEnabled()`.
+- `zcash/devtool.js`: `parseBalance` and `parseAddresses` (against real output, `tests/fixtures/balance-user.txt`), `listAddresses`, `initWallet` (output withheld: it can show the mnemonic), `--entrypoint` support in `dockerArgs`.
+- Outside `src/`: `scripts/setup.mjs`, `scripts/doctor.mjs`, `scripts/faucet.mjs`, `scripts/lint-no-fake.mjs` (first step of `npm test`).
 
 Unit tests for all phases: `tests/unit/` (`npm test`).
 

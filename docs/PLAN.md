@@ -2,7 +2,7 @@
 
 Status key used across this repo: **[PLANNED]** = not started, **[BUILT]** = code exists and runs, **[VERIFIED]** = evidence file exists in `evidence/` and a row exists in `EVIDENCE.md`. Nothing may be called done without **[VERIFIED]**.
 
-Current overall status: Phases 0–4 **[VERIFIED]**; Phases 5–9 **[PLANNED]**. The loop works end to end on real rails: PP1 memo txid `699da94e…8d8f` on the public testnet → agent → Bitrefill invoice `ccdd51a2…38f0` `complete`, linked in `evidence/receipts/699da94e…8d8f.json` (`evidence/4-e2e.txt`). Three rejections proven on-chain (`evidence/4-rejections.txt`). Purchases used: 2 of 5. Per-phase status lines are in §6; `docs/EVIDENCE.md` is the source of truth.
+Current overall status: Phases 0–5 **[VERIFIED]** (Phase 5 on branch `phase-5`, not yet merged); Phases 6–9 **[PLANNED]**. A fresh clone reached its first detected memo in 10 min 9 s (`evidence/5-fresh-clone-timing.txt`). The loop works end to end on real rails: PP1 memo txid `699da94e…8d8f` on the public testnet → agent → Bitrefill invoice `ccdd51a2…38f0` `complete`, linked in `evidence/receipts/699da94e…8d8f.json` (`evidence/4-e2e.txt`). Three rejections proven on-chain (`evidence/4-rejections.txt`). Purchases used: 2 of 5. Per-phase status lines are in §6; `docs/EVIDENCE.md` is the source of truth.
 
 ---
 
@@ -86,6 +86,7 @@ docker/zcash-devtool.Dockerfile
 scripts/zdt.ps1, zdt.sh      docker run wrapper for zcash-devtool
 scripts/setup.mjs            npm i → docker build → init wallets → print UA + faucet links
 scripts/doctor.mjs           PASS/FAIL table: key, MCP reachable, tools present, balance, image, wallets synced, TAZ balance
+scripts/faucet.mjs           zcash-faucet in node:24-slim for the user wallet (Phase 5)
 scripts/mcp-dump-tools.mjs   writes docs/mcp-tools-schema.json
 scripts/lint-no-fake.mjs
 src/config.js                env load + fail-fast validation
@@ -102,7 +103,8 @@ src/agent/watcher.js         sync → enhance → list-tx; mined text memos, eac
 src/agent/handleIntent.js    evaluate → record → fulfil (maxInr) → settle (ADR 017)
 src/agent/receipt.js         evidence/receipts/<txid>.json for complete purchases
 src/agent/runtime.js         createAgent: wiring + watchFromHeight baseline on first run
-src/cli/agent.js             npm start (loop) / --once; npm run demo is Phase 5
+src/agent/narrate.js         plain-language lines for npm run demo (Phase 5)
+src/cli/agent.js             npm start (loop) / --once / --demo (npm run demo)
 src/cli/send-intent.js
 tests/unit/*.test.js         node:test, offline
 tests/fixtures/list-tx.txt   real captured output
@@ -162,6 +164,7 @@ Each phase ends with a gate and named evidence files. Phases are ordered by risk
 - `setup.mjs`, `doctor.mjs`, `npm run demo`, `docs/DEMO_SCRIPT.md`.
 - README quickstart timed from a fresh clone into `D:\tmp\pp-judge` → `evidence/5-fresh-clone-timing.txt`.
 - `lint-no-fake.mjs` wired into `npm test`.
+**Status: gate PASSED on branch `phase-5`** (no purchase). Fresh clone of `phase-5` into `D:\tmp\pp-judge`, README Quickstart only: clone 3 s → `npm run setup` 28 s (pulls the prebuilt image `docker.io/sankalp771/pocketpilot-zcash-devtool:1`, ADR 018) → `npm run faucet` 260 s → `npm run doctor` until TAZ spendable 227 s → `npm run demo` + `send-intent` → memo `d10cc01e…139d` detected and decided 71 s after the send; **10 min 9 s** in total (`evidence/5-fresh-clone-timing.txt`, which also lists what was warmer than a judge's machine; cold estimate ~13-15 min). `DRY_RUN=1` is the `.env.example` default, so the run bought nothing. `npm run doctor` all PASS on the dev box (`evidence/5-doctor.txt`); `npm test` = lint-no-fake + 110 unit tests (`evidence/5-unit-tests.txt`). Also added: `npm run faucet`, `DRY_RUN`, ADR 018.
 
 ### Phase 6 — Bitrefill breadth + Bonus
 - Install the official skill in-repo; cite which `safeguards.md` rules we follow (dedicated low-balance account; cryptographic pre-authorisation + code caps instead of chat confirmation; codes never logged).

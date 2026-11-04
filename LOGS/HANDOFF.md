@@ -1,8 +1,8 @@
 # Handoff: start here in a new chat
 
-Read in this order: this file → `CLAUDE.md` (session rules, including the no-refill spend rule) → `docs/BITREFILL_CREDITS.md` (which phases need Bitrefill credits and the exact funded steps) → `LOGS/DEV_LOG.md` (what is done, with evidence) → `docs/PLAN.md` §2 (verified facts) and §6 (phases and gates) → `LOGS/DECISIONS.md` (ADRs 001–017). Then run `git branch -a` and `git log --oneline --graph --all` to confirm the state below.
+Read in this order: this file → `CLAUDE.md` (session rules, including the no-refill spend rule) → `docs/BITREFILL_CREDITS.md` (which phases need Bitrefill credits and the exact funded steps) → `LOGS/DEV_LOG.md` (what is done, with evidence) → `docs/PLAN.md` §2 (verified facts) and §6 (phases and gates) → `LOGS/DECISIONS.md` (ADRs 001–018). Then run `git branch -a` and `git log --oneline --graph --all` to confirm the state below.
 
-Branches stack (ADR 013): `main` → `phase-1` → `phase-2` → `phase-3` → `phase-4`. Phases 1–4 have all passed their gates and are merged into `main` in order; `main` and `phase-4` point at the same commit. The next phase branch (`phase-5`) is cut from `phase-4`, never from `main`.
+Branches stack (ADR 013): `main` → `phase-1` → `phase-2` → `phase-3` → `phase-4` → `phase-5`. Phases 1–4 are merged into `main` in order (`main` = `phase-4`). Phase 5 passed its gate on `phase-5` (pushed) and is **not merged yet**: merge `phase-5` into `main` when the user says so. The next phase branch (`phase-6`) is cut from `phase-5`, never from `main`.
 
 ## Where things stand
 
@@ -13,9 +13,10 @@ Branches stack (ADR 013): `main` → `phase-1` → `phase-2` → `phase-3` → `
 | 2 Zcash rail | `phase-2`, merged (`5f64d0a`) | [VERIFIED] | **Passed**: PP1 memo round-trip, txid `ed33c8ad…17bb`, 33.6 s to decode (`evidence/2-txid.txt`). `evidence/2-explorer.png` (user, browser) still open |
 | 3 Policy engine | `phase-3`, merged (`13d57c5`) | [VERIFIED] | **Passed**: `npm test` green (`evidence/3-unit-tests.txt`) |
 | 4 Connected agent | `phase-4`, merged | [VERIFIED] | **Passed**: memo txid `699da94e…8d8f` → agent → invoice `ccdd51a2-1d65-46ed-811b-81cb478638f0` `complete`, receipt `evidence/receipts/699da94e…8d8f.json` (`evidence/4-e2e.txt`); 3 on-chain rejections + replay-safe restart (`evidence/4-rejections.txt`); `npm test` 99 pass |
-| 5–9 | not created | [PLANNED] | See `docs/PLAN.md` §6 |
+| 5 Easy | `phase-5`, not merged | [VERIFIED] | **Passed**: fresh clone → README only → first memo `d10cc01e…139d` detected in 10 min 9 s, `DRY_RUN=1`, nothing bought (`evidence/5-fresh-clone-timing.txt`); doctor all PASS (`evidence/5-doctor.txt`); `npm test` lint + 110 pass |
+| 6–9 | not created | [PLANNED] | See `docs/PLAN.md` §6 |
 
-**Real purchases used: 2 of 5** today (2026-11-04: Phase 1 `c9e16be2…`, Phase 4 `ccdd51a2…`). Bitrefill balance USD 25 → ≈ 24.78 (≈ $0.13 per ₹10 top-up). **The balance will not be refilled** (user, 2026-11-04): one purchase per gate that needs one, read-only dry run first, never re-run a step whose evidence exists, never retry `buy-products`. Remaining allocation per ADR 011: Phase 8 video (1), reserve (1), stage demo (1).
+**Real purchases used: 2 of 5** today (Phase 5 used none) (2026-11-04: Phase 1 `c9e16be2…`, Phase 4 `ccdd51a2…`). Bitrefill balance USD 25 → ≈ 24.78 (≈ $0.13 per ₹10 top-up). **The balance will not be refilled** (user, 2026-11-04): one purchase per gate that needs one, read-only dry run first, never re-run a step whose evidence exists, never retry `buy-products`. Remaining allocation per ADR 011: Phase 8 video (1), reserve (1), stage demo (1).
 
 User wallet TAZ: 6 sends so far × (10,000 + 10,000 fee) zats; ≈ 0.0988 TAZ left (hundreds of intents).
 
@@ -23,9 +24,10 @@ Local state that later phases depend on: `state/ledger.json` (gitignored) holds 
 
 ## Next actions
 
-1. **Phase 5 (Easy)**, only when the user asks: `git checkout phase-4 && git checkout -b phase-5`. Build `scripts/setup.mjs`, `scripts/doctor.mjs` (read-only `get-balances` → warning, not failure, when empty), `npm run demo` (= `npm start` plus narration), `docs/DEMO_SCRIPT.md`, `scripts/lint-no-fake.mjs` wired into `npm test` (note: `tests/fixtures/*.json` and `evidence/` legitimately contain real ids; the lint covers `src/` only). Gate: README quickstart timed from a fresh clone into `D:\tmp\pp-judge` → `evidence/5-fresh-clone-timing.txt`. No purchase needed. Add its section to `docs/BITREFILL_CREDITS.md`.
-2. **User tasks, any time** (browser; the explorer returns 403 to scripts): `evidence/4-explorer.png` ← https://testnet.zcashexplorer.app/transactions/699da94e77a47b53a2ef29a8f985926778fe64b9fd2568d79c8145da3d358d8f (submission txid); `evidence/2-explorer.png` ← https://testnet.zcashexplorer.app/transactions/ed33c8ad78d597432f68e7d05d0b2e5ebebb505d2c12842f07a5fd2368fe17bb; `evidence/4-bitrefill-order.png` ← log in at https://www.bitrefill.com/account/ and screenshot order `ccdd51a2…38f0` (delivered) with the phone number masked; `evidence/1-cli-verify.txt` (`npx -y @bitrefill/cli login --email …`, `verify`, then `npx -y @bitrefill/cli --json get-invoice-by-id --invoice_id ccdd51a2-1d65-46ed-811b-81cb478638f0 > evidence/1-cli-verify.txt`, also read-only).
-3. **Stadium submission txid**: use `699da94e77a47b53a2ef29a8f985926778fe64b9fd2568d79c8145da3d358d8f` (Ironwood output to the agent UA, linked to a real invoice).
+1. **Merge `phase-5` into `main`** when the user approves (gate passed, all earlier gates passed): `git checkout main && git merge --no-ff phase-5 && git push origin main`, then back to `phase-5`.
+2. **Phase 6 (Bitrefill breadth + Noir bonus)**, only when the user asks: `git checkout phase-5 && git checkout -b phase-6`. No purchase needed (`docs/BITREFILL_CREDITS.md`).
+3. **User tasks, any time** (browser; the explorer returns 403 to scripts): `evidence/4-explorer.png` ← https://testnet.zcashexplorer.app/transactions/699da94e77a47b53a2ef29a8f985926778fe64b9fd2568d79c8145da3d358d8f (submission txid); `evidence/2-explorer.png` ← https://testnet.zcashexplorer.app/transactions/ed33c8ad78d597432f68e7d05d0b2e5ebebb505d2c12842f07a5fd2368fe17bb; `evidence/4-bitrefill-order.png` ← log in at https://www.bitrefill.com/account/ and screenshot order `ccdd51a2…38f0` (delivered) with the phone number masked; `evidence/1-cli-verify.txt` (`npx -y @bitrefill/cli login --email …`, `verify`, then `npx -y @bitrefill/cli --json get-invoice-by-id --invoice_id ccdd51a2-1d65-46ed-811b-81cb478638f0 > evidence/1-cli-verify.txt`, also read-only).
+4. **Stadium submission txid**: use `699da94e77a47b53a2ef29a8f985926778fe64b9fd2568d79c8145da3d358d8f` (Ironwood output to the agent UA, linked to a real invoice).
 
 ## Working rules (from the user)
 
@@ -55,6 +57,11 @@ Local state that later phases depend on: `state/ledger.json` (gitignored) holds 
 - **Daily caps vs real prices** (ADR 016): the ledger stores real prices (≈ ₹10.65), so 5 purchases need `DAILY_CAP_INR=60` as well as `MAX_PURCHASES_PER_DAY=5`. Every `buy-products` attempt counts, including failed and timed-out ones.
 - **Local `.env` still says `ALLOWED_PRODUCTS=airtel,jio`**: harmless, `policyConfig()` drops Jio. `.env.example` says `airtel` and adds `ALLOWED_PACKAGES`, `LEDGER_PATH`, `WATCH_FROM_HEIGHT`.
 - **Bash tool + `cat >` without a heredoc hangs** (waits on stdin). Use heredocs or the Write tool.
+- **`DRY_RUN`** (ADR 018): `.env.example` ships `DRY_RUN=1`; the dev `.env` has **no** `DRY_RUN`, so `npm start` / `npm run demo` here are LIVE. Prefix `DRY_RUN=1` (a shell variable beats `.env`) for any run that must not buy. A txid handled in dry-run mode is in the ledger and never buys later.
+- **Prebuilt image**: `docker.io/sankalp771/pocketpilot-zcash-devtool:1` (public, linux/amd64, digest `3665fec6…` = the Phase 0 build). `setup` pulls it and tags it `pocketpilot/zcash-devtool`. `docker rmi` leaves layers in Docker Desktop's content store, so a re-pull on this box is not a cold download.
+- **`wallet balance` output** is a Rust debug dump followed by summary lines (`Balance:`, `Sapling/Orchard/Ironwood Spendable:`); `parseBalance` reads the summary. Spendable is 0 until the wallet is synced; doctor syncs first.
+- **Fresh TAZ needs ~4 min of confirmations** before it is spendable (Phase 5: faucet drip 0.1 TAZ received at doctor run 3, spendable at run 9, 20 s apart). The faucet's 24 h limit appears to be per address: a new address got a drip ~22.5 h after our Phase 0 drip.
+- **Don't run `doctor` while the agent is running**: both sync the same wallet DB.
 
 ## Environment
 
@@ -64,6 +71,7 @@ Local-only state (not in git; a fresh clone must recreate it):
 - `.env`: Bitrefill key, `DEMO_PHONE_E164` (ends in 77), `AGENT_UA`, `INTENT_SECRET` (64 random hex, generated in Phase 2; sender and agent share it on this machine).
 - `wallets/user`, `wallets/agent`: wallet DBs and age keys. User UA is in `evidence/0-wallets.txt`.
 - `state/ledger.json`: see "Local state" above.
+- `D:\tmp\pp-judge`: the Phase 5 fresh clone, with its own wallets (user ≈ 0.0998 TAZ after one intent), its own `.env` (`DRY_RUN=1`, copies of the key and phone) and ledger. Safe to delete; nothing else uses it.
 
 ## Open decisions for the user
 

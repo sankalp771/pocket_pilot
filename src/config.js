@@ -43,6 +43,9 @@ export function policyConfig() {
   };
 }
 
+// DRY_RUN=1: the agent runs every step except buy-products. .env.example ships with it on.
+export const dryRunEnabled = () => process.env.DRY_RUN?.trim() === "1";
+
 export function ledgerPath() {
   return process.env.LEDGER_PATH?.trim() || join(ROOT, "state", "ledger.json");
 }

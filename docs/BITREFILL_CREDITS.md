@@ -19,7 +19,7 @@ Status key: **[PLANNED]** = commands not built yet, **[BUILT]** = commands exist
 | 2 Zcash rail | `phase-2` (on `phase-1`) | No (testnet TAZ only) | 0 | [VERIFIED] (explorer PNG pending) |
 | 3 Policy engine | `phase-3` (on `phase-2`) | No (offline) | 0 | [VERIFIED] |
 | 4 Connected agent | `phase-4` (on `phase-3`) | **Yes** (paired purchase only) | 1 (spent) | [VERIFIED]: invoice `ccdd51a2…38f0` complete, linked to txid `699da94e…8d8f` |
-| 5 Easy (setup/doctor/demo) | not created | No for the gate; `doctor` shows the balance | 0 | [PLANNED] |
+| 5 Easy (setup/doctor/demo) | `phase-5` (on `phase-4`) | No (`DRY_RUN=1`; `doctor` reads the balance) | 0 | [VERIFIED]: fresh clone → detected memo in 10 min 9 s, nothing bought |
 | 6 Bitrefill breadth + Noir bonus | not created | No | 0 | [PLANNED] |
 | 7 Continuing + Needed | not created | No | 0 | [PLANNED] |
 | 8 Docs, video, submission | not created | **Yes** (video purchase) | 1 | [PLANNED] |
@@ -110,8 +110,17 @@ LIVE=1 npm run test:e2e:paired             # dry-run preflight (buys nothing) �
 - Cross-verify the invoice id printed in `evidence/4-e2e.txt` with `npx -y @bitrefill/cli --json get-invoice-by-id --invoice_id <id>` if you want a second source; it is read-only.
 - Done after the run: Phase 4 rows [VERIFIED] in `docs/EVIDENCE.md`, `LOGS/DEV_LOG.md`, `docs/PLAN.md` §6 and this table updated, `phase-4` merged into `main`.
 
-### Phase 5: no credits needed for the gate [PLANNED]
-Gate: README timed from a fresh clone to the first detected memo (`evidence/5-fresh-clone-timing.txt`). `npm run doctor` reports the Bitrefill balance read-only; an empty balance should show as a warning, not block the timing run. **Update when built.**
+### Phase 5: no credits needed [VERIFIED on `phase-5`]
+Gate: README timed from a fresh clone to the first detected memo (`evidence/5-fresh-clone-timing.txt`). **No funded step and no purchase**: the gate ran with `DRY_RUN=1`, the default in `.env.example`, so the agent runs search, details and the balance check (all read-only) and stops before `buy-products` (ADR 018). Bitrefill calls in this phase: `tools/list` and `get-product-details` (doctor), `search-products` and `get-product-details` (agent). Purchases used after this phase: still **2 of 5**.
+
+To re-check without spending, on any machine:
+```bash
+npm run doctor                 # read-only; an empty balance is WARN "Bitrefill balance", not FAIL
+DRY_RUN=1 npm run demo         # terminal 1 (DRY_RUN=1 on the command line overrides .env)
+npm run send-intent -- --alias family_1 --pv 10   # terminal 2: testnet TAZ only
+```
+- **The dev box `.env` has no `DRY_RUN` line, so `npm run demo` and `npm start` there are LIVE** and an allowed memo buys a real top-up. That is intended for the Phase 8 video and the stage demo; for anything else, put `DRY_RUN=1` in front of the command.
+- A txid handled in dry-run mode is marked in the ledger and never buys later, so switching to `DRY_RUN=0` needs a new memo.
 
 ### Phase 6: no credits needed [PLANNED]
 Skill install, REST fallback docs, Noir composer (testnet TAZ only).
@@ -120,7 +129,7 @@ Skill install, REST fallback docs, Noir composer (testnet TAZ only).
 Upstream PR, issue, validation conversations.
 
 ### Phase 8: needs credits, purchase 3 of 5 [PLANNED]
-The demo video shows one real end-to-end purchase per `docs/DEMO_SCRIPT.md`. Run the Phase 4 e2e flow on camera. No PII on screen.
+The demo video shows one real end-to-end purchase per `docs/DEMO_SCRIPT.md`: `npm run demo` (LIVE: no `DRY_RUN` in the dev `.env`) plus one `send-intent --pv 10` on camera. Rehearse with `DRY_RUN=1 npm run demo` only. No PII on screen.
 
 ### Phase 9: no Bitrefill credits [PLANNED]
 Uses the same guardrails and fulfilment path; needs a Claude API key. A purchase is only needed if you choose to demo it end to end (take it from the reserve).

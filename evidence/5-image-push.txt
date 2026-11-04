@@ -1,0 +1,20 @@
+Phase 5: prebuilt zcash-devtool image published (ADR 018)
+Captured: 2026-11-04T09:01:02Z
+
+Image built in Phase 0 from docker/zcash-devtool.Dockerfile (evidence/0-docker-build.txt; cargo step 1,349 s).
+
+$ docker tag pocketpilot/zcash-devtool docker.io/sankalp771/pocketpilot-zcash-devtool:1
+$ docker push docker.io/sankalp771/pocketpilot-zcash-devtool:1
+44136fa355b3: Mounted from moby/buildkit
+f4eeaf6cbad4: Pushed
+e3d887e8eb64: Pushed
+80fd29e1fb6a: Pushed
+3c5439d0ae62: Pushed
+4e7c701c732e: Pushed
+1: digest: sha256:3665fec6cf2979223d228d40b96da61edfb2b39957e8d9300f75549d571944d6 size: 856
+
+Digest matches the local image id (docker image ls: 3665fec6cf29) and the Phase 0 build's
+"exporting manifest list sha256:3665fec6…" line.
+
+Anonymous pull check (no Docker credentials, token from auth.docker.io with pull scope):
+GET https://registry-1.docker.io/v2/sankalp771/pocketpilot-zcash-devtool/manifests/1 -> HTTP 200

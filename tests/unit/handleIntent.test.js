@@ -166,6 +166,29 @@ test("invoice ends blocked / denied / payment_error: failed, and it still counts
   assert.equal(usage(ledger.data, NOON_IST, CFG).purchasesToday, 1);
 });
 
+test("dry run: runs search + details + balance check, never buy-products, releases the cap, marks the txid", async () => {
+  const { ledger } = setup();
+  const client = fakeClient(happyHandlers());
+  const out = await handleIntent({ txid: TX1, memo: memo(111), client, ledger, cfg: CFG, phone: PHONE, dryRun: true, nowMs: NOON_IST });
+
+  assert.equal(out.outcome, "dry_run");
+  assert.equal(out.code, "DRY_RUN");
+  assert.deepEqual(client.names(), ["search-products", "get-product-details"]);
+  assert.equal(out.result.priceInr, 10.59);
+  assert.equal(ledger.data.purchases[0].status, "not_bought");
+  assert.equal(usage(ledger.data, NOON_IST, CFG).purchasesToday, 0);
+  const again = await handleIntent({ txid: TX1, memo: memo(111), client, ledger, cfg: CFG, phone: PHONE, dryRun: false, nowMs: NOON_IST });
+  assert.equal(again.outcome, "replay", "a txid seen in dry-run mode never buys later");
+});
+
+test("dry run with an unfunded balance: not_bought with INSUFFICIENT_BALANCE, like a live run", async () => {
+  const { ledger } = setup();
+  const client = fakeClient(happyHandlers(DETAILS_UNFUNDED));
+  const out = await handleIntent({ txid: TX1, memo: memo(112), client, ledger, cfg: CFG, phone: PHONE, dryRun: true, nowMs: NOON_IST });
+  assert.equal(out.outcome, "not_bought");
+  assert.equal(out.code, "INSUFFICIENT_BALANCE");
+});
+
 test("the second purchase is judged against the first (daily cap, shared ledger)", async () => {
   const { ledger } = setup();
   const client = fakeClient(happyHandlers());

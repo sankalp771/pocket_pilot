@@ -1,5 +1,5 @@
 // Wires the watcher, guardrails and fulfilment into one agent. Used by the CLI and the live test.
-import { policyConfig, ledgerPath, requireEnv, numberEnv, bitrefillConfig } from "../config.js";
+import { policyConfig, ledgerPath, requireEnv, numberEnv, bitrefillConfig, dryRunEnabled } from "../config.js";
 import { openLedger } from "../policy/ledger.js";
 import { connectBitrefill } from "../bitrefill/mcpClient.js";
 import * as zdt from "../zcash/devtool.js";
@@ -21,7 +21,7 @@ export async function ensureWatchBaseline(ledger, { log = () => {} } = {}) {
   return height;
 }
 
-export async function createAgent({ log = console.log } = {}) {
+export async function createAgent({ log = console.log, dryRun = dryRunEnabled() } = {}) {
   const cfg = policyConfig();
   const phone = requireEnv("DEMO_PHONE_E164");
   const ledger = openLedger(ledgerPath());
@@ -32,6 +32,7 @@ export async function createAgent({ log = console.log } = {}) {
     cfg,
     ledger,
     client,
+    dryRun,
     async poll() {
       return pollOnce({
         zdt,
@@ -39,7 +40,7 @@ export async function createAgent({ log = console.log } = {}) {
         minHeight: ledger.data.watchFromHeight ?? 0,
         log,
         onIntent: async (m) => {
-          const outcome = await handleIntent({ txid: m.txid, memo: m.memo, client, ledger, cfg, phone, log });
+          const outcome = await handleIntent({ txid: m.txid, memo: m.memo, client, ledger, cfg, phone, dryRun, log });
           if (outcome.outcome === "complete") {
             const receipt = buildReceipt({ txid: m.txid, intent: outcome.intent, result: outcome.result, ledgerData: ledger.data, cfg });
             log(`[agent] receipt → ${writeReceipt(receipt)}`);

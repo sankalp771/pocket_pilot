@@ -1,6 +1,6 @@
 # Architecture
 
-Status: [VERIFIED] end to end (`docs/EVIDENCE.md` is the source of truth). Bitrefill fulfilment with a real delivered top-up (§5, Phase 1); PP1 memo round-trip on testnet (§3, Phase 2); guardrails + ledger offline (§4, Phase 3); the whole loop §2 on real rails: memo txid `699da94e…8d8f` → agent → invoice `ccdd51a2…38f0` `complete`, receipt in `evidence/receipts/` (§6), three rejections refused on-chain and a replay-safe restart (§7) (Phase 4, `evidence/4-e2e.txt`, `evidence/4-rejections.txt`).
+Status: [VERIFIED] end to end (`docs/EVIDENCE.md` is the source of truth). Bitrefill fulfilment with a real delivered top-up (§5, Phase 1); PP1 memo round-trip on testnet (§3, Phase 2); guardrails + ledger offline (§4, Phase 3); the whole loop §2 on real rails: memo txid `699da94e…8d8f` → agent → invoice `ccdd51a2…38f0` `complete`, receipt in `evidence/receipts/` (§6), three rejections refused on-chain and a replay-safe restart (§7) (Phase 4, `evidence/4-e2e.txt`, `evidence/4-rejections.txt`). The same loop from a fresh clone with new wallets in `DRY_RUN=1` mode, detected 71 s after the send (Phase 5, `evidence/5-fresh-clone-timing.txt`).
 
 ## 1. Roles
 
@@ -63,11 +63,12 @@ Ledger (`state/ledger.json`, gitignored): `{ version, decisions[{txid, code, atM
 ## 5. Bitrefill fulfilment
 
 1. `search-products { query:"Airtel", country:"IN", intent }` → candidate product ids.
-2. `get-product-details { product_id }` → assert `package_value === pv` exists, `recipient_type` requires a phone, read price.
+2. `get-product-details { product_id, currency:"INR" }` → assert `package_value === pv` exists, `recipient_type` requires a phone, read the INR price, check it is ≤ `maxInr`, and pick a balance sub-account (BTC/EUR/USD) whose `account_balances` INR equivalent covers it.
+   With `DRY_RUN=1` the flow stops here: nothing is bought (ADR 018).
 3. `buy-products { cart_items:[{ product_id, package_value: pv, refill_input: phone }], payment_method:"balance" }` → invoice id (balance payments confirm automatically).
-4. `get-invoice-by-id { invoice_id }` every 3 s, up to 60 s, until `status === "complete"`. Top-up orders report `status: delivered` and carry no code.
+4. `get-invoice-by-id { invoice_id }` every 3 s, up to 60 s, until `invoice_status === "complete"` (the live field name; `status` in older docs). Top-up orders report `status: delivered` and carry no code.
 
-Every error after step 1 carries the quoted price, so the ledger counts an attempt at its real cost. Settlement (`src/agent/handleIntent.js`) follows ADR 016 and ADR 017: no `buy-products` sent → `not_bought` (cap released); `buy-products` sent and the invoice ended `blocked` / `denied` / `payment_error` → `failed`; `buy-products` sent but no complete invoice → `incomplete`; `complete` → `complete`.
+Every error after step 1 carries the quoted price, so the ledger counts an attempt at its real cost. Settlement (`src/agent/handleIntent.js`) follows ADR 016 and ADR 017: no `buy-products` sent → `not_bought` (cap released); `buy-products` sent and the invoice ended `blocked` / `denied` / `payment_error` → `failed`; `buy-products` sent but no complete invoice → `incomplete`; `complete` → `complete`. A dry run settles `not_bought` (outcome `dry_run`): the cap is released, but the txid stays in the ledger, so it never buys later.
 
 ## 6. Receipt
 
@@ -86,6 +87,8 @@ Every error after step 1 carries the quoted price, so the ledger counts an attem
 | MCP rate limit (429) | exponential backoff; 3 s poll interval |
 | Process crash mid-purchase | ledger written before `buy-products` (purchase `pending`); restart skips the txid and still counts the spend (tested offline, Phase 3) |
 | Corrupt ledger file | load throws; the agent refuses to start with an empty ledger |
+| Accidental spend on a first run or rehearsal | `.env.example` ships `DRY_RUN=1`: the agent stops before `buy-products`; switching to live is an explicit `DRY_RUN=0` (ADR 018) |
+| Hard-coded or fabricated ids in code | `scripts/lint-no-fake.mjs` fails `npm test` on txid / UUID / `inv_` / unified-address / phone literals in `src/` |
 
 ## 8. What is revealed to whom
 
