@@ -4,10 +4,10 @@ Captured: 2026-11-04
 PASS  Privacy note length                                2832 of 3000 characters (from "**1." on)
 PASS  Privacy note questions                             4 of 4 present
 WARN  Submission placeholders                            still open: <URL>
-PASS  docs/EVIDENCE.md evidence paths ([VERIFIED] rows)  39 paths, all on disk
+PASS  docs/EVIDENCE.md evidence paths ([VERIFIED] rows)  40 paths, all on disk
 WARN  docs/FEEDBACK.md evidence paths                    not on disk: evidence/1-cli-verify.txt
-PASS  README.md evidence paths                           15 paths, all on disk
-WARN  docs/SUBMISSION.md evidence paths                  not on disk: evidence/8-video-url.txt, evidence/1-cli-verify.txt, evidence/9-nl.txt
+PASS  README.md evidence paths                           17 paths, all on disk
+WARN  docs/SUBMISSION.md evidence paths                  not on disk: evidence/8-video-url.txt, evidence/1-cli-verify.txt
 PASS  Secrets                                            4 secret(s) from .env searched in docs/, LOGS/, evidence/, src/, scripts/, tests/, web/, README.md: none found
 
 All submission checks pass (3 WARN: documented future files)

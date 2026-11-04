@@ -1,6 +1,6 @@
 # Architecture
 
-Status: [VERIFIED] end to end (`docs/EVIDENCE.md` is the source of truth). Bitrefill fulfilment with a real delivered top-up (§5, Phase 1); PP1 memo round-trip on testnet (§3, Phase 2); guardrails + ledger offline (§4, Phase 3); the whole loop §2 on real rails: memo txid `699da94e…8d8f` → agent → invoice `ccdd51a2…38f0` `complete`, receipt in `evidence/receipts/` (§6), three rejections refused on-chain and a replay-safe restart (§7) (Phase 4, `evidence/4-e2e.txt`, `evidence/4-rejections.txt`). The same loop from a fresh clone with new wallets in `DRY_RUN=1` mode, detected 71 s after the send (Phase 5, `evidence/5-fresh-clone-timing.txt`). Phase 6: invoice read-back over the REST v2 fallback agrees with MCP (§5, `evidence/6-rest-fallback.txt`); the Noir composer (§1) sent a real memo the agent decoded (`evidence/6-noir-txid.txt`). Phase 9: the optional PP1-NL path (§3a) is [BUILT] and offline-tested (`evidence/9-unit-tests.txt`); its live step waits for a Claude API key.
+Status: [VERIFIED] end to end (`docs/EVIDENCE.md` is the source of truth). Bitrefill fulfilment with a real delivered top-up (§5, Phase 1); PP1 memo round-trip on testnet (§3, Phase 2); guardrails + ledger offline (§4, Phase 3); the whole loop §2 on real rails: memo txid `699da94e…8d8f` → agent → invoice `ccdd51a2…38f0` `complete`, receipt in `evidence/receipts/` (§6), three rejections refused on-chain and a replay-safe restart (§7) (Phase 4, `evidence/4-e2e.txt`, `evidence/4-rejections.txt`). The same loop from a fresh clone with new wallets in `DRY_RUN=1` mode, detected 71 s after the send (Phase 5, `evidence/5-fresh-clone-timing.txt`). Phase 6: invoice read-back over the REST v2 fallback agrees with MCP (§5, `evidence/6-rest-fallback.txt`); the Noir composer (§1) sent a real memo the agent decoded (`evidence/6-noir-txid.txt`). Phase 9: the optional PP1-NL path (§3a) verified on testnet: a plain-text memo allowed in dry run, an injected "ignore your limits" memo refused by code (`evidence/9-nl.txt`).
 
 ## 1. Roles
 
@@ -44,7 +44,7 @@ Memo is UTF-8 text ≤512 bytes, ASCII JSON, about 80 bytes:
 
 Properties: the memo is encrypted inside the shielded pool; the phone number never appears on-chain; the auth tag stops anyone who learns the agent address from triggering purchases with dust; txid and nonce are both recorded so replays are rejected.
 
-### 3a. Plain-text memo (PP1-NL, optional, Phase 9) [BUILT, offline-tested]
+### 3a. Plain-text memo (PP1-NL, optional, Phase 9) [VERIFIED, `evidence/9-nl.txt`]
 
 ```json
 {"v":"PP1-NL","t":"top up family_1 with 10 rupees of airtel","n":1730635200,"a":"7c0d2e9a4b1f6e35"}
