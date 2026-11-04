@@ -1,0 +1,16 @@
+{
+  "txid": "5cccda0c0fde0e199f0e33e86c7d9faebcfdc1c857eaf178f62f83adadd2c7cd",
+  "explorerUrl": "https://testnet.zcashexplorer.app/transactions/5cccda0c0fde0e199f0e33e86c7d9faebcfdc1c857eaf178f62f83adadd2c7cd",
+  "product": "airtel",
+  "packageValue": "10",
+  "alias": "family_1",
+  "nonce": 1793800426,
+  "invoiceId": "09712af1-d68d-4639-9fe9-3fa3f09049c5",
+  "invoiceStatus": "complete",
+  "orderStatus": "delivered",
+  "priceInr": 10.66,
+  "phoneMasked": "**********77",
+  "remainingCapInr": 28.69,
+  "purchasesToday": 2,
+  "issuedAt": "2026-11-04T13:57:15.172Z"
+}

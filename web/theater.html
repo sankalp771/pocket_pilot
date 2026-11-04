@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self'; connect-src 'self'">
+  <title>PocketPilot demo</title>
+  <style>
+    :root { --bg:#0b0f1a; --card:#121a2b; --line:#223049; --text:#e8edf7; --muted:#94a3bd; --gold:#f4b728; --coral:#ff5c3d; --mint:#3ddc97; }
+    * { box-sizing: border-box; }
+    html, body { height: 100%; margin: 0; background: var(--bg); color: var(--text); font: 18px/1.45 ui-sans-serif, system-ui, "Segoe UI", Roboto, sans-serif; overflow: hidden; cursor: none; }
+    body { background: radial-gradient(70rem 30rem at 0% -10%, rgba(244,183,40,.14), transparent 60%), radial-gradient(60rem 30rem at 110% 0%, rgba(255,92,61,.12), transparent 60%), var(--bg); }
+    .wrap { display: grid; grid-template-rows: 64px 1fr 34px; height: 100vh; padding: 14px 22px; gap: 12px; }
+    header { display: flex; align-items: center; gap: 14px; }
+    .mark { width: 40px; height: 40px; border-radius: 11px; background: linear-gradient(135deg, var(--gold), #ffd36b); display: grid; place-items: center; }
+    .mark svg { width: 24px; height: 24px; }
+    header b { font-size: 1.35rem; }
+    header small { color: var(--muted); margin-left: 8px; }
+    .net { margin-left: auto; font-size: .74rem; letter-spacing: .09em; text-transform: uppercase; color: var(--gold); border: 1px solid var(--gold); border-radius: 999px; padding: 5px 12px; }
+    .clock { font-family: ui-monospace, Consolas, monospace; color: var(--muted); margin-left: 14px; min-width: 5ch; }
+    main { display: grid; grid-template-columns: 58fr 42fr; gap: 14px; min-height: 0; }
+    .pane { background: var(--card); border: 1px solid var(--line); border-radius: 14px; display: flex; flex-direction: column; min-height: 0; overflow: hidden; }
+    .pane h2 { margin: 0; padding: 10px 16px; font-size: .8rem; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); border-bottom: 1px solid var(--line); display: flex; gap: 10px; align-items: center; }
+    .pane h2 i { width: 9px; height: 9px; border-radius: 50%; background: var(--gold); display: inline-block; }
+    .pane h2 i.c { background: var(--coral); }
+    pre { margin: 0; padding: 12px 16px; flex: 1; overflow: hidden; font: 16px/1.5 ui-monospace, Consolas, "Cascadia Mono", monospace; white-space: pre-wrap; word-break: break-all; }
+    pre .demo { color: #fff; }
+    pre .ok { color: var(--mint); font-weight: 600; }
+    pre .bad { color: #ff8a73; font-weight: 600; }
+    pre .dim { color: var(--muted); }
+    pre .nl { color: var(--gold); }
+    .right { display: grid; grid-template-rows: auto 1fr; gap: 14px; min-height: 0; }
+    .caption { background: linear-gradient(160deg, #1a2440, #121a2b); border: 1px solid var(--line); border-left: 5px solid var(--gold); border-radius: 14px; padding: 18px 22px; min-height: 190px; }
+    .caption .k { font-size: .74rem; letter-spacing: .09em; text-transform: uppercase; color: var(--gold); }
+    .caption h1 { margin: 6px 0 8px; font-size: 1.7rem; line-height: 1.15; }
+    .caption p { margin: 0; font-size: 1.12rem; color: #d6dcea; }
+    .stack { display: grid; grid-template-rows: 1fr auto; gap: 14px; min-height: 0; }
+    .media { display: none; background: var(--card); border: 1px solid var(--line); border-radius: 14px; overflow: hidden; max-height: 46%; }
+    .media.on { display: block; }
+    .media img { width: 100%; height: 100%; object-fit: contain; object-position: top; display: block; }
+    .media pre { font-size: 14px; }
+    footer { display: flex; align-items: center; gap: 18px; color: var(--muted); font-size: .86rem; }
+    footer .dot { width: 9px; height: 9px; border-radius: 50%; display: inline-block; margin-right: 6px; }
+    .mode { font-weight: 700; color: var(--coral); }
+    .mode.dry { color: var(--mint); }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="mark"><svg viewBox="0 0 24 24" fill="none" stroke="#1a1200" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9L12 3z"/><path d="M9 9h6l-6 6h6"/></svg></div>
+      <b>PocketPilot</b><small>Shielded Intent-to-Commerce Agent · Free Society Hackathon, Mumbai</small>
+      <span class="net">Zcash NU7 testnet · Bitrefill hosted MCP</span>
+      <span class="clock" id="clock">0:00</span>
+    </header>
+    <main>
+      <section class="pane"><h2><i></i>Terminal 1 · the agent (<span id="mode" class="mode">LIVE</span>)</h2><pre id="agent"></pre></section>
+      <div class="right">
+        <div class="caption"><div class="k" id="k">Beat</div><h1 id="title">Starting…</h1><p id="body"></p></div>
+        <div class="stack">
+          <section class="pane"><h2><i class="c"></i>Terminal 2 · the sender</h2><pre id="sender"></pre></section>
+          <div class="media" id="media"></div>
+        </div>
+      </div>
+    </main>
+    <footer>
+      <span><span class="dot" style="background:var(--gold)"></span>Zcash: private, signed command rail</span>
+      <span><span class="dot" style="background:var(--coral)"></span>Bitrefill: fulfilment rail, paid from balance</span>
+      <span style="margin-left:auto">Guardrails in code: ₹50/day · ₹50 per purchase · 3/day · cooldown · HMAC auth · replay check</span>
+    </footer>
+  </div>
+  <script src="theater.js"></script>
+</body>
+</html>

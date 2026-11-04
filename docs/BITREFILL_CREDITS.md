@@ -22,7 +22,7 @@ Status key: **[PLANNED]** = commands not built yet, **[BUILT]** = commands exist
 | 5 Easy (setup/doctor/demo) | `phase-5`, merged | No (`DRY_RUN=1`; `doctor` reads the balance) | 0 | [VERIFIED]: fresh clone → detected memo in 10 min 9 s, nothing bought |
 | 6 Bitrefill breadth + Noir bonus | `main` | No (REST/MCP read-only calls; Noir send is testnet TAZ only, agent in `DRY_RUN=1`) | 0 | [VERIFIED]: skill + REST fallback verified; Noir v1.0.41 send decoded by the agent in dry run, nothing bought |
 | 7 Continuing + Needed | `main` | No (testnet TAZ only) | 0 | [BUILT]: PR zcash/zcash-devtool#271 + issue bitrefill/agents#18 published; validation open (user) |
-| 8 Docs, video, submission | `main` | **Yes** (video purchase only; the docs part needs none) | 1 | [BUILT]: docs final and checked (`evidence/8-submission-check.txt`); video + Stadium draft are the user's, purchase not yet made |
+| 8 Docs, video, submission | `main` | **Yes** (video purchase only; the docs part needs none) | 1 (spent) | [VERIFIED]: video recorded with the purchase on camera, invoice `09712af1…49c5` complete (`evidence/8-video-run.txt`); Stadium draft + video URL are the user's |
 | 9 Optional NL memo | `main` | No (needs a Claude API key instead) | 0 | [VERIFIED]: interpreter (`evidence/9-interpret.txt`) and two testnet memos decided by code in dry run (`evidence/9-nl.txt`), nothing bought |
 | Reserve + live stage demo | — | **Yes** | 2 | — |
 
@@ -140,10 +140,12 @@ No funded step and no purchase. Bitrefill calls in this phase are all reads: RES
 ### Phase 7: no credits needed [BUILT on `main`]
 No Bitrefill call at all: the zcash-devtool docs check spent testnet TAZ only (one 10,000-zat send to a throwaway wallet, not the agent, `evidence/7-walkthrough-run.txt`), and the Bitrefill issue is built from Phase 1 evidence that already exists. Purchases used after this phase: still **2 of 5**. PR zcash/zcash-devtool#271 and issue bitrefill/agents#18 are published (`docs/UPSTREAM.md`). Left to finish it (user, no credits): the validation conversations (`docs/VALIDATION.md`).
 
-### Phase 8: needs credits, purchase 3 of 5 [BUILT; purchase not made]
-The docs part is done without credits: final `PRIVACY_NOTE.md`, `FEEDBACK.md`, `SUBMISSION.md`, `DEMO_SCRIPT.md` (with the recording checklist) and `npm run check:submission` (`evidence/8-submission-check.txt`), all read-only. Purchases used after this: still **2 of 5**.
+### Phase 8: needs credits, purchase 3 of 5 [VERIFIED]
+The docs part is done without credits: final `PRIVACY_NOTE.md`, `FEEDBACK.md`, `SUBMISSION.md`, `DEMO_SCRIPT.md` (with the recording checklist) and `npm run check:submission` (`evidence/8-submission-check.txt`), all read-only.
 
-The one funded step is the video: it shows one real end-to-end purchase per `docs/DEMO_SCRIPT.md`, done by the user on camera. In order:
+**Done 2026-11-04**: the video was recorded by `npm run demo:record` (agent LIVE on screen, captions instead of voice) with the user's go-ahead. Memo `5cccda0c…c7cd` → invoice `09712af1-d68d-4639-9fe9-3fa3f09049c5` complete, ₹10.66, receipt `evidence/receipts/5cccda0c…c7cd.json`; ₹500 memo `bfea5e56…f152` refused on-chain (`evidence/8-video-run.txt`). Purchases used after this phase: **3 of 5** (balance ≈ USD 24.65). `demo:record` now refuses a LIVE run while `evidence/8-video-run.txt` exists (`FORCE_PURCHASE=1` to override; don't). A first take aborted after sending its ₹10 memo and before any purchase; the retake used `--pending-tx` so that same memo was bought, not a second one.
+
+The manual alternative (user on camera) stays valid for a stage demo, in order:
 ```bash
 node scripts/mcp-call.mjs get-balances --out evidence/0-bitrefill-balance.txt   # read-only
 npm run doctor                                   # all PASS, "Mode: LIVE", TAZ for 2 intents
@@ -177,4 +179,4 @@ Before the stage demo: `get-balances` (read-only), then set `MAX_PURCHASES_PER_D
 1. ~~Fund the account~~ done 2026-11-04 (USD 25, not refillable).
 2. ~~Phase 1 funded step → merge → forward merges~~ done (`a2976bf`).
 3. ~~Phase 4 funded step → merge~~ done (`383957b`).
-4. Still ahead: Phase 8 video (purchase 3, user on camera), reserve (4), stage demo (5). Before each: `get-balances` (read-only), then the one `LIVE=1` run, then record it in `docs/EVIDENCE.md` and the count in `LOGS/HANDOFF.md` ("Real purchases used"). Phase 9's gate needs a Claude key, not credits.
+4. ~~Phase 8 video (purchase 3)~~ done (`evidence/8-video-run.txt`). Still ahead: reserve (4), stage demo (5). Before each: `get-balances` (read-only), then the one `LIVE=1` run, then record it in `docs/EVIDENCE.md` and the count in `LOGS/HANDOFF.md` ("Real purchases used"). Phase 9's gate needs a Claude key, not credits.

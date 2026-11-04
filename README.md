@@ -23,7 +23,7 @@ Zcash is the private, pre-authorised **command rail**. Bitrefill is the **fulfil
 | Bitrefill invoice id (`complete`) | `ccdd51a2-1d65-46ed-811b-81cb478638f0`: Airtel India ₹10 (₹10.65), paid from balance, order `delivered`, bought by the agent for the txid above ([evidence/receipts/699da94e…8d8f.json](evidence/receipts/699da94e77a47b53a2ef29a8f985926778fe64b9fd2568d79c8145da3d358d8f.json)) |
 | Rejections on-chain | `2216…4c05` over-cap, `24ab…d3a5` unknown alias, `c93d…81df` bad auth ([evidence/4-rejections.txt](evidence/4-rejections.txt)) |
 | Earlier rail checks | memo round-trip `ed33c8ad…17bb` ([evidence/2-txid.txt](evidence/2-txid.txt)); direct purchase `c9e16be2…1a28` ([evidence/1-invoice.txt](evidence/1-invoice.txt)) |
-| Demo video | _not yet_ |
+| Demo video | recorded (3 min 27 s, purchase on camera: txid `5cccda0c…c7cd` → invoice `09712af1…49c5` complete, [evidence/8-video-run.txt](evidence/8-video-run.txt)); URL to follow after upload |
 
 ## Quickstart [VERIFIED]
 

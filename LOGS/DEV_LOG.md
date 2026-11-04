@@ -45,6 +45,7 @@ Rules: no schedule, no estimates, no "in progress". A line is added only when th
 - [x] Phase 9: PP1-NL memo path built (`src/intent/nl.js`, `src/intent/interpret.js`, NL branch in `handleIntent.js`, `send-intent --nl`, `npm run nl:interpret`, `test:live:nl`), off by default, tag + nonce checked before any model call, model answer judged by the unchanged guardrails (ADR 022); 24 offline tests with a labelled fake model, `npm test` 151 pass — evidence/9-unit-tests.txt
 - [x] Phase 9: narrated dry-run pass and `doctor` with PP1-NL off: intro line says off, 7 old memos skipped (incl. the Noir txid), nothing bought — evidence/9-demo-once.txt
 - [x] Phase 9 gate: with the user's Claude key, interpreter checked on 4 texts (ALLOWED / OVER_PER_PURCHASE / UNKNOWN_ALIAS / NL_UNCLEAR, no chain) — evidence/9-interpret.txt; then two PP1-NL memos on testnet (099237a4…549d allowed in dry run, 30681965…cd48 injected "ignore limits" refused OVER_PER_PURCHASE), restart replayed nothing, nothing bought — evidence/9-nl.txt
+- [x] Phase 8 gate: demo video recorded by `scripts/demo-record.mjs` (real agent LIVE + real senders in a captioned full-screen page, ffmpeg screen capture, 3 min 27 s): memo 5cccda0c…c7cd bought on camera, invoice 09712af1…49c5 complete ₹10.66 (purchase 3 of 5), ₹500 memo bfea5e56…f152 refused OVER_PER_PURCHASE; first take aborted before buying (second wallet not yet spendable), retake reused the pending memo — evidence/8-video-run.txt, evidence/receipts/5cccda0c…c7cd.json, evidence/8-video-rehearsal.txt
 - [x] Phase 8: user manual `docs/MANUAL.md` written and its §4–5 walkthrough run in dry run (₹10 allowed and stopped before buy-products, ₹500 refused OVER_PER_PURCHASE, DNS blip retried) — evidence/8-manual-run.txt
 - [x] Phase 8: composer page restyled (Zcash gold / Bitrefill coral, step cards, spend warning), rendered in headless Edge — evidence/ui/composer.png
 - [x] Phase 8: submission docs final (PRIVACY_NOTE ≤ 3000 chars incl. the PP1-NL sentence, FEEDBACK final, SUBMISSION with only the video URL open, DEMO_SCRIPT recording checklist) and checked by `npm run check:submission`, which also scans every committed text file for `.env` secrets — evidence/8-submission-check.txt
@@ -64,6 +65,6 @@ Leftovers:
 - [ ] Confirm `DEMO_PHONE_E164` (ends in 77) is an Airtel prepaid line. No MCP tool checks the operator. (The Phase 1 top-up was `delivered`, which is as close as Bitrefill gets to confirming it.)
 - [x] Phase 0.7 repo exists and commits are being made after hack start (first: `8362122`, 2026-11-04 11:28 IST). `9f621ac` predates the start: open user decision, see LOGS/HANDOFF.md.
 - [ ] evidence/2-explorer.png (done by the user; explorer returns 403 to scripts).
-- [ ] Phase 8 video (purchase 3 of 5, user on camera) → evidence/8-video-url.txt; Stadium draft → evidence/8-stadium.png.
+- [ ] Video URL after upload → evidence/8-video-url.txt + docs/SUBMISSION.md; Stadium draft → evidence/8-stadium.png.
 
 Handoff for a new session: **LOGS/HANDOFF.md**.

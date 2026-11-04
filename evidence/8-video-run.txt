@@ -1,0 +1,131 @@
+Phase 8 demo recording (LIVE: purchase 3 of 5) by scripts/demo-record.mjs
+Captured: 2026-11-04; video D:\hackathon winner\zc_trial\video\pocketpilot-demo-2026-11-04-13-56.mp4 (4.8 MB), duration ≈ 208 s
+memo 1 (₹10): 5cccda0c0fde0e199f0e33e86c7d9faebcfdc1c857eaf178f62f83adadd2c7cd  https://testnet.zcashexplorer.app/transactions/5cccda0c0fde0e199f0e33e86c7d9faebcfdc1c857eaf178f62f83adadd2c7cd
+memo 2 (₹500): bfea5e5621697ad9887adceb8018b8d8906b914675dfcf847de956249f23f152  https://testnet.zcashexplorer.app/transactions/bfea5e5621697ad9887adceb8018b8d8906b914675dfcf847de956249f23f152
+
+Timeline:
+   0.0 s  recording to D:\hackathon winner\zc_trial\video\pocketpilot-demo-2026-11-04-13-56.mp4
+   0.0 s  caption: A shielded Zcash memo is the private command.
+   0.0 s  agent started (LIVE) on camera; pending memo 5cccda0c0fde0e199f0e33e86c7d9faebcfdc1c857eaf178f62f83adadd2c7cd
+  12.1 s  caption: A ₹10 intent is already on-chain: 0.0001 TAZ plus an encrypted memo.
+  42.1 s  caption: A second memo asks for ₹500.
+  64.5 s  send 2 (₹500, /wallets/walkthrough): txid bfea5e5621697ad9887adceb8018b8d8906b914675dfcf847de956249f23f152
+  64.5 s  caption: Waiting for the next block…
+  64.5 s  caption: Bought. Invoice complete, order delivered.
+ 163.4 s  caption: Refused by code: OVER_PER_PURCHASE.
+ 177.4 s  caption: The same memo from Noir Wallet, in the browser.
+ 191.4 s  caption: What stays private, and what is next.
+ 205.4 s  stopping the recording
+
+Agent output (terminal 1):
+[demo] starting: syncing the agent wallet and connecting to Bitrefill's hosted MCP…
+[demo] ─── PocketPilot demo ───
+[demo] Zcash is the private command rail; Bitrefill is the fulfilment rail.
+[demo] Mode: LIVE. An allowed memo buys a real top-up from the Bitrefill balance.
+[demo] Watching agent wallet utest1yka7hy…vq8yehqp on the public NU7 testnet, every 30 s; memos mined at height 4581317 or later.
+[demo] Guardrails (code, not prompts): ₹50/day, ₹50 per purchase, 3 purchases/day, 30 s cooldown, HMAC auth tag, txid + nonce replay check.
+[demo] Today (IST): ₹10.65 of ₹50 spent, 1 of 3 purchases used
+[demo] Alias family_1 → **********77 (resolved here; the number is never on-chain).
+[demo] PP1-NL memos: off (set NL_MEMO=1 and ANTHROPIC_API_KEY to let Claude translate plain-text memos; they are refused as BAD_VERSION until then).
+[demo] In another terminal: npm run send-intent -- --alias family_1 --pv 10
+[agent] skip 181534918ec79f876e0d25934fcedab80c25b96cee99f98c1f8ea2857569e808: mined at 4581198, before watchFromHeight 4581317
+[agent] skip ed33c8ad78d597432f68e7d05d0b2e5ebebb505d2c12842f07a5fd2368fe17bb: mined at 4581208, before watchFromHeight 4581317
+[agent] skip 221649117e4e2f190467c08ec149975c3aaae7aed22f7298f73c0037ae424c05: already in ledger (replay)
+[agent] skip 24ab6231f0c3d1c173a97ce91f4c64ac3d5abcc84def42a2f6700e63eac4d3a5: already in ledger (replay)
+[agent] skip c93d361d7291ddf313058b81ac9446e9edeb8dc9200663da69d4530027e381df: already in ledger (replay)
+[agent] skip 699da94e77a47b53a2ef29a8f985926778fe64b9fd2568d79c8145da3d358d8f: already in ledger (replay)
+[agent] skip 5cb820d6d457d2b3793cfe346eefa5a9c6849f169e9fff19b38e27ac48245f64: already in ledger (replay)
+[agent] skip 099237a4add25de0004a40132c5b1f86e829f6a2c7084086bfbe374b2735549d: already in ledger (replay)
+[agent] skip 30681965a1eb531c9845d8026b1a55456376b8696d43acc72a39fc53bc8bcd48: already in ledger (replay)
+[agent] skip 2e2ec4190529c0ad566d7c10b6ceae51013b0797c378c35d28da8beccc1ea79b: already in ledger (replay)
+[agent] skip b7857231f8bd1cdc001f29d9ca24c54a1f7d35ba5907df0d5753e9de587b8ef9: already in ledger (replay)
+search-products: "Airtel" in IN
+get-product-details: airtel-india
+package "10" costs ₹10.66; paying from USD balance
+buy-products: airtel-india "10" → **********77
+invoice 09712af1-d68d-4639-9fe9-3fa3f09049c5 created; polling every 3s for up to 60s
+invoice 09712af1-d68d-4639-9fe9-3fa3f09049c5: unpaid
+invoice 09712af1-d68d-4639-9fe9-3fa3f09049c5: payment_confirmed
+invoice 09712af1-d68d-4639-9fe9-3fa3f09049c5: payment_confirmed
+invoice 09712af1-d68d-4639-9fe9-3fa3f09049c5: payment_confirmed
+invoice 09712af1-d68d-4639-9fe9-3fa3f09049c5: payment_confirmed
+invoice 09712af1-d68d-4639-9fe9-3fa3f09049c5: payment_confirmed
+invoice 09712af1-d68d-4639-9fe9-3fa3f09049c5: complete
+[agent] 5cccda0c0fde0e199f0e33e86c7d9faebcfdc1c857eaf178f62f83adadd2c7cd complete: invoice 09712af1-d68d-4639-9fe9-3fa3f09049c5, ₹10.66
+[agent] receipt → D:\hackathon winner\zc_trial\evidence\receipts\5cccda0c0fde0e199f0e33e86c7d9faebcfdc1c857eaf178f62f83adadd2c7cd.json
+[agent] pass done: 12 memo(s) seen, 1 new
+[demo] ✓ 5cccda0c0f…add2c7cd bought: invoice 09712af1-d68d-4639-9fe9-3fa3f09049c5 is complete (order delivered), ₹10.66.
+[demo]   Receipt evidence/receipts/5cccda0c0fde0e199f0e33e86c7d9faebcfdc1c857eaf178f62f83adadd2c7cd.json links the public txid to the invoice. Explorer: https://testnet.zcashexplorer.app/transactions/5cccda0c0fde0e199f0e33e86c7d9faebcfdc1c857eaf178f62f83adadd2c7cd
+[demo] Today (IST): ₹21.31 of ₹50 spent, 2 of 3 purchases used
+[agent] skip 181534918ec79f876e0d25934fcedab80c25b96cee99f98c1f8ea2857569e808: mined at 4581198, before watchFromHeight 4581317
+[agent] skip ed33c8ad78d597432f68e7d05d0b2e5ebebb505d2c12842f07a5fd2368fe17bb: mined at 4581208, before watchFromHeight 4581317
+[agent] skip 221649117e4e2f190467c08ec149975c3aaae7aed22f7298f73c0037ae424c05: already in ledger (replay)
+[agent] skip 24ab6231f0c3d1c173a97ce91f4c64ac3d5abcc84def42a2f6700e63eac4d3a5: already in ledger (replay)
+[agent] skip c93d361d7291ddf313058b81ac9446e9edeb8dc9200663da69d4530027e381df: already in ledger (replay)
+[agent] skip 699da94e77a47b53a2ef29a8f985926778fe64b9fd2568d79c8145da3d358d8f: already in ledger (replay)
+[agent] skip 5cb820d6d457d2b3793cfe346eefa5a9c6849f169e9fff19b38e27ac48245f64: already in ledger (replay)
+[agent] skip 099237a4add25de0004a40132c5b1f86e829f6a2c7084086bfbe374b2735549d: already in ledger (replay)
+[agent] skip 30681965a1eb531c9845d8026b1a55456376b8696d43acc72a39fc53bc8bcd48: already in ledger (replay)
+[agent] skip 2e2ec4190529c0ad566d7c10b6ceae51013b0797c378c35d28da8beccc1ea79b: already in ledger (replay)
+[agent] skip b7857231f8bd1cdc001f29d9ca24c54a1f7d35ba5907df0d5753e9de587b8ef9: already in ledger (replay)
+[agent] skip 5cccda0c0fde0e199f0e33e86c7d9faebcfdc1c857eaf178f62f83adadd2c7cd: already in ledger (replay)
+[agent] pass done: 12 memo(s) seen, 0 new
+[demo] no new mined memo yet; next check in 30 s (blocks are ~25 s apart)
+[agent] skip 181534918ec79f876e0d25934fcedab80c25b96cee99f98c1f8ea2857569e808: mined at 4581198, before watchFromHeight 4581317
+[agent] skip ed33c8ad78d597432f68e7d05d0b2e5ebebb505d2c12842f07a5fd2368fe17bb: mined at 4581208, before watchFromHeight 4581317
+[agent] skip 221649117e4e2f190467c08ec149975c3aaae7aed22f7298f73c0037ae424c05: already in ledger (replay)
+[agent] skip 24ab6231f0c3d1c173a97ce91f4c64ac3d5abcc84def42a2f6700e63eac4d3a5: already in ledger (replay)
+[agent] skip c93d361d7291ddf313058b81ac9446e9edeb8dc9200663da69d4530027e381df: already in ledger (replay)
+[agent] skip 699da94e77a47b53a2ef29a8f985926778fe64b9fd2568d79c8145da3d358d8f: already in ledger (replay)
+[agent] skip 5cb820d6d457d2b3793cfe346eefa5a9c6849f169e9fff19b38e27ac48245f64: already in ledger (replay)
+[agent] skip 099237a4add25de0004a40132c5b1f86e829f6a2c7084086bfbe374b2735549d: already in ledger (replay)
+[agent] skip 30681965a1eb531c9845d8026b1a55456376b8696d43acc72a39fc53bc8bcd48: already in ledger (replay)
+[agent] skip 2e2ec4190529c0ad566d7c10b6ceae51013b0797c378c35d28da8beccc1ea79b: already in ledger (replay)
+[agent] skip b7857231f8bd1cdc001f29d9ca24c54a1f7d35ba5907df0d5753e9de587b8ef9: already in ledger (replay)
+[agent] skip 5cccda0c0fde0e199f0e33e86c7d9faebcfdc1c857eaf178f62f83adadd2c7cd: already in ledger (replay)
+[agent] pass done: 12 memo(s) seen, 0 new
+[demo] no new mined memo yet; next check in 30 s (blocks are ~25 s apart)
+[agent] skip 181534918ec79f876e0d25934fcedab80c25b96cee99f98c1f8ea2857569e808: mined at 4581198, before watchFromHeight 4581317
+[agent] skip ed33c8ad78d597432f68e7d05d0b2e5ebebb505d2c12842f07a5fd2368fe17bb: mined at 4581208, before watchFromHeight 4581317
+[agent] skip 221649117e4e2f190467c08ec149975c3aaae7aed22f7298f73c0037ae424c05: already in ledger (replay)
+[agent] skip 24ab6231f0c3d1c173a97ce91f4c64ac3d5abcc84def42a2f6700e63eac4d3a5: already in ledger (replay)
+[agent] skip c93d361d7291ddf313058b81ac9446e9edeb8dc9200663da69d4530027e381df: already in ledger (replay)
+[agent] skip 699da94e77a47b53a2ef29a8f985926778fe64b9fd2568d79c8145da3d358d8f: already in ledger (replay)
+[agent] skip 5cb820d6d457d2b3793cfe346eefa5a9c6849f169e9fff19b38e27ac48245f64: already in ledger (replay)
+[agent] skip 099237a4add25de0004a40132c5b1f86e829f6a2c7084086bfbe374b2735549d: already in ledger (replay)
+[agent] skip 30681965a1eb531c9845d8026b1a55456376b8696d43acc72a39fc53bc8bcd48: already in ledger (replay)
+[agent] skip 2e2ec4190529c0ad566d7c10b6ceae51013b0797c378c35d28da8beccc1ea79b: already in ledger (replay)
+[agent] skip b7857231f8bd1cdc001f29d9ca24c54a1f7d35ba5907df0d5753e9de587b8ef9: already in ledger (replay)
+[agent] skip 5cccda0c0fde0e199f0e33e86c7d9faebcfdc1c857eaf178f62f83adadd2c7cd: already in ledger (replay)
+[agent] bfea5e5621697ad9887adceb8018b8d8906b914675dfcf847de956249f23f152 rejected: OVER_PER_PURCHASE: ₹500 exceeds the per-purchase max ₹50
+[agent] pass done: 13 memo(s) seen, 1 new
+[demo] ✗ bfea5e5621…9f23f152 refused by code: OVER_PER_PURCHASE (₹500 exceeds the per-purchase max ₹50). Nothing was sent to Bitrefill.
+[demo] Today (IST): ₹21.31 of ₹50 spent, 2 of 3 purchases used
+[agent] skip 181534918ec79f876e0d25934fcedab80c25b96cee99f98c1f8ea2857569e808: mined at 4581198, before watchFromHeight 4581317
+[agent] skip ed33c8ad78d597432f68e7d05d0b2e5ebebb505d2c12842f07a5fd2368fe17bb: mined at 4581208, before watchFromHeight 4581317
+[agent] skip 221649117e4e2f190467c08ec149975c3aaae7aed22f7298f73c0037ae424c05: already in ledger (replay)
+[agent] skip 24ab6231f0c3d1c173a97ce91f4c64ac3d5abcc84def42a2f6700e63eac4d3a5: already in ledger (replay)
+[agent] skip c93d361d7291ddf313058b81ac9446e9edeb8dc9200663da69d4530027e381df: already in ledger (replay)
+[agent] skip 699da94e77a47b53a2ef29a8f985926778fe64b9fd2568d79c8145da3d358d8f: already in ledger (replay)
+[agent] skip 5cb820d6d457d2b3793cfe346eefa5a9c6849f169e9fff19b38e27ac48245f64: already in ledger (replay)
+[agent] skip 099237a4add25de0004a40132c5b1f86e829f6a2c7084086bfbe374b2735549d: already in ledger (replay)
+[agent] skip 30681965a1eb531c9845d8026b1a55456376b8696d43acc72a39fc53bc8bcd48: already in ledger (replay)
+[agent] skip 2e2ec4190529c0ad566d7c10b6ceae51013b0797c378c35d28da8beccc1ea79b: already in ledger (replay)
+[agent] skip b7857231f8bd1cdc001f29d9ca24c54a1f7d35ba5907df0d5753e9de587b8ef9: already in ledger (replay)
+[agent] skip 5cccda0c0fde0e199f0e33e86c7d9faebcfdc1c857eaf178f62f83adadd2c7cd: already in ledger (replay)
+[agent] skip bfea5e5621697ad9887adceb8018b8d8906b914675dfcf847de956249f23f152: already in ledger (replay)
+[agent] pass done: 13 memo(s) seen, 0 new
+[demo] no new mined memo yet; next check in 30 s (blocks are ~25 s apart)
+
+Sender output (terminal 2):
+$ npm run send-intent -- --alias family_1 --pv 10   (sent a moment ago)
+[send-intent] memo: {"v":"PP1","p":"airtel","pv":"10","to":"family_1","n":…,"a":…}  (88 bytes, encrypted on-chain)
+[send-intent] txid 5cccda0c0fde0e199f0e33e86c7d9faebcfdc1c857eaf178f62f83adadd2c7cd
+[send-intent] explorer https://testnet.zcashexplorer.app/transactions/5cccda0c0fde0e199f0e33e86c7d9faebcfdc1c857eaf178f62f83adadd2c7cd
+$ (second wallet) send-intent --alias family_1 --pv 500
+[send-intent] memo (89 bytes): {"v":"PP1","p":"airtel","pv":"500","to":"family_1","n":1793800635,"a":"2df70c35b8ebe483"}
+[send-intent] syncing wallet 2...
+[send-intent] sending 10000 zats to agent utest1yka7hy…8yehqp
+[send-intent] txid bfea5e5621697ad9887adceb8018b8d8906b914675dfcf847de956249f23f152
+[send-intent] explorer https://testnet.zcashexplorer.app/transactions/bfea5e5621697ad9887adceb8018b8d8906b914675dfcf847de956249f23f152
+

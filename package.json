@@ -24,6 +24,7 @@
     "mcp:dump": "node scripts/mcp-dump-tools.mjs",
     "web": "node scripts/web.mjs",
     "nl:interpret": "node scripts/nl-interpret.mjs",
+    "demo:record": "node scripts/demo-record.mjs",
     "test:live:nl": "node tests/live/test4_nl.mjs",
     "check:submission": "node scripts/check-submission.mjs"
   },
